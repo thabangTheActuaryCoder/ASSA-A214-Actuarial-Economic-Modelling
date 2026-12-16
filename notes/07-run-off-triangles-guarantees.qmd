@@ -1,0 +1,54 @@
+# Run-Off Triangles & Benefit Guarantees {#sec-07-run-off-triangles-guarantees}
+
+::: {.chapter-meta}
+[ASSA A214 Syllabus 4.2 – 4.3]{.assa-pill}
+[CM2 / CT8]{.assa-pill .assa-pill-slate}
+[[Lecture Slides (PDF)](slides-pdf/L07_RunOff_Triangles_Guarantees.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.callout-note}
+## Chapter Status: Ready for Content
+This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+:::
+
+## 2027 Syllabus Objectives Checklist
+
+- [ ] **4.2.1–4.2.3 Development factors, Basic Chain Ladder, and Inflation-Adjusted Chain Ladder.**
+- [ ] **4.2.4–4.2.7 Average Cost Per Claim (ACPC), Bornhuetter–Ferguson, statistical reserving models, and underlying assumptions.**
+- [ ] **4.3 Valuing basic benefit guarantees using Monte Carlo simulation techniques.**
+
+## Core Theory, Definitions & Proofs
+
+::: {#thm-07-run-off-triangles-guarantees-placeholder}
+## Key Result (To Be Completed)
+Add the foundational theorem or formula for **Run-Off Triangles & Benefit Guarantees** here.
+:::
+
+::: {.proof}
+Add step-by-step derivation or first-principles proof here.
+:::
+
+## Visual Intuition & Diagrams
+
+*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+
+## Worked Exam-Style Examples
+
+::: {.exam-box}
+**Worked Example 7.1 (Template).**
+Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
+:::
+
+## Recurring Questions, Examiner Traps & MCQ Patterns
+
+::: {.callout-warning}
+## ASSA / IFoA Examiner's Report Notes
+- Record high-frequency exam triggers for **Run-Off Triangles & Benefit Guarantees** here.
+- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+:::
+
+## Computational Lab (Python / R)
+
+```python
+# Add reproducible numerical verification or Paper B simulation code here
+```

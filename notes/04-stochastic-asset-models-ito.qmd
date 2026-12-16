@@ -1,0 +1,54 @@
+# Stochastic Asset Models, Brownian Motion & Itô Calculus {#sec-04-stochastic-asset-models-ito}
+
+::: {.chapter-meta}
+[ASSA A214 Syllabus 3.4]{.assa-pill}
+[CM2 / CT8]{.assa-pill .assa-pill-slate}
+[[Lecture Slides (PDF)](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.callout-note}
+## Chapter Status: Ready for Content
+This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+:::
+
+## 2027 Syllabus Objectives Checklist
+
+- [ ] **3.4.1 Continuous-time log-normal security price model and empirical evidence.**
+- [ ] **3.4.2–3.4.3 Standard Brownian motion (Wiener process), SDEs, Itô integral, diffusion & mean-reverting processes.**
+- [ ] **3.4.4–3.4.6 Statement & application of Itô's Lemma; solving Geometric Brownian Motion (GBM) and Ornstein–Uhlenbeck SDEs.**
+
+## Core Theory, Definitions & Proofs
+
+::: {#thm-04-stochastic-asset-models-ito-placeholder}
+## Key Result (To Be Completed)
+Add the foundational theorem or formula for **Stochastic Asset Models, Brownian Motion & Itô Calculus** here.
+:::
+
+::: {.proof}
+Add step-by-step derivation or first-principles proof here.
+:::
+
+## Visual Intuition & Diagrams
+
+*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+
+## Worked Exam-Style Examples
+
+::: {.exam-box}
+**Worked Example 4.1 (Template).**
+Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
+:::
+
+## Recurring Questions, Examiner Traps & MCQ Patterns
+
+::: {.callout-warning}
+## ASSA / IFoA Examiner's Report Notes
+- Record high-frequency exam triggers for **Stochastic Asset Models, Brownian Motion & Itô Calculus** here.
+- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+:::
+
+## Computational Lab (Python / R)
+
+```python
+# Add reproducible numerical verification or Paper B simulation code here
+```

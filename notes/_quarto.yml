@@ -1,0 +1,72 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - "slides-pdf/*.pdf"
+
+book:
+  title: "ASSA Subject A214: Actuarial Economic Modelling"
+  subtitle: "Intermediate Technical Study Notes & Python/Excel Lab · Khalanga Actuarial Series"
+  author: "Thabang Bongani Junior Baloyi"
+  date: "2027"
+  page-navigation: true
+  search: true
+  repo-url: https://github.com/thabangTheActuaryCoder/ASSA-A214-Actuarial-Economic-Modelling
+  repo-subdir: "notes"
+  repo-branch: main
+  repo-actions: [edit, source, issue]
+  sidebar:
+    logo: images/khalanga-crest.png
+    style: docked
+    search: true
+    collapse-level: 2
+    border: true
+  page-footer:
+    left: "Khalanga Actuarial Series · ASSA Subject A214 — Actuarial Economic Modelling (2027 Syllabus)"
+    right: "Built with Quarto · 2027"
+  chapters:
+    - index.qmd
+    - part: "Part I: Rational Economic Theory & Investment Risk (20%)"
+      chapters:
+        - 01-emh-utility-theory.qmd
+        - 02-measures-of-investment-risk.qmd
+    - part: "Part II: Asset Valuations (30%)"
+      chapters:
+        - 03-portfolio-theory-capm-factors.qmd
+        - 04-stochastic-asset-models-ito.qmd
+        - 05-term-structure-credit-risk.qmd
+    - part: "Part III: Liability Valuations (20%)"
+      chapters:
+        - 06-ruin-theory.qmd
+        - 07-run-off-triangles-guarantees.qmd
+    - part: "Part IV: Option Theory (30%)"
+      chapters:
+        - 08-option-bounds-binomial-trees.qmd
+        - 09-black-scholes-greeks-hedging.qmd
+    - part: "Part V: Past-Paper & Exam Mastery"
+      chapters:
+        - 10-past-papers-and-paper-b.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/assa-light.scss]
+      dark: [darkly, theme/assa-dark.scss]
+    css: theme/styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    html-math-method: mathjax
+    smooth-scroll: true
+    link-external-newwindow: true

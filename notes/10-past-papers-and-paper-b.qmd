@@ -1,0 +1,54 @@
+# Past-Paper Patterns, MCQ Traps & Paper B Modelling {#sec-10-past-papers-and-paper-b}
+
+::: {.chapter-meta}
+[ASSA A214 Syllabus All (CM2A + CM2B)]{.assa-pill}
+[CM2 / CT8]{.assa-pill .assa-pill-slate}
+[[Lecture Slides (PDF)](slides-pdf/L10_Past_Papers_Paper_B.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.callout-note}
+## Chapter Status: Ready for Content
+This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+:::
+
+## 2027 Syllabus Objectives Checklist
+
+- [ ] **Paper A (CM2A) recurring derivations (Itô's Lemma, Black–Scholes PDE, Lundberg R, Chain Ladder/BF).**
+- [ ] **Paper B (CM2B) practical spreadsheet/Python simulation templates (binomial trees, ruin simulation, run-off triangles).**
+- [ ] **Zero-partial-credit conceptual & MCQ distractor patterns.**
+
+## Core Theory, Definitions & Proofs
+
+::: {#thm-10-past-papers-and-paper-b-placeholder}
+## Key Result (To Be Completed)
+Add the foundational theorem or formula for **Past-Paper Patterns, MCQ Traps & Paper B Modelling** here.
+:::
+
+::: {.proof}
+Add step-by-step derivation or first-principles proof here.
+:::
+
+## Visual Intuition & Diagrams
+
+*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+
+## Worked Exam-Style Examples
+
+::: {.exam-box}
+**Worked Example 10.1 (Template).**
+Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
+:::
+
+## Recurring Questions, Examiner Traps & MCQ Patterns
+
+::: {.callout-warning}
+## ASSA / IFoA Examiner's Report Notes
+- Record high-frequency exam triggers for **Past-Paper Patterns, MCQ Traps & Paper B Modelling** here.
+- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+:::
+
+## Computational Lab (Python / R)
+
+```python
+# Add reproducible numerical verification or Paper B simulation code here
+```

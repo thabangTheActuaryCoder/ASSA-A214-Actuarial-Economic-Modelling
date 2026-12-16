@@ -1,0 +1,54 @@
+# Efficient Markets & Expected Utility Theory {#sec-01-emh-utility-theory}
+
+::: {.chapter-meta}
+[ASSA A214 Syllabus 1.1 – 1.2]{.assa-pill}
+[CM2 / CT8]{.assa-pill .assa-pill-slate}
+[[Lecture Slides (PDF)](slides-pdf/L01_EMH_Utility_Theory.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.callout-note}
+## Chapter Status: Ready for Content
+This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+:::
+
+## 2027 Syllabus Objectives Checklist
+
+- [ ] **1.1.1–1.1.2 Three forms of the Efficient Markets Hypothesis (weak, semi-strong, strong) and empirical evidence.**
+- [ ] **1.2.1–1.2.3 Utility functions, expected utility axioms, non-satiation, risk aversion/neutrality/seeking, ARA & RRA.**
+- [ ] **1.2.4–1.2.7 Common utility functions (quadratic, log, power, exponential), state-dependent utility, and insurance pricing via utility.**
+
+## Core Theory, Definitions & Proofs
+
+::: {#thm-01-emh-utility-theory-placeholder}
+## Key Result (To Be Completed)
+Add the foundational theorem or formula for **Efficient Markets & Expected Utility Theory** here.
+:::
+
+::: {.proof}
+Add step-by-step derivation or first-principles proof here.
+:::
+
+## Visual Intuition & Diagrams
+
+*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+
+## Worked Exam-Style Examples
+
+::: {.exam-box}
+**Worked Example 1.1 (Template).**
+Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
+:::
+
+## Recurring Questions, Examiner Traps & MCQ Patterns
+
+::: {.callout-warning}
+## ASSA / IFoA Examiner's Report Notes
+- Record high-frequency exam triggers for **Efficient Markets & Expected Utility Theory** here.
+- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+:::
+
+## Computational Lab (Python / R)
+
+```python
+# Add reproducible numerical verification or Paper B simulation code here
+```

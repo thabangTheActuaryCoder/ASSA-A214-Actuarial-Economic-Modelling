@@ -1,0 +1,38 @@
+# Preface {.unnumbered}
+
+::: {.assa-banner}
+::: {.assa-banner-crest}
+![](images/khalanga-crest.png)
+:::
+::: {.assa-banner-text}
+## ASSA Subject A214 — Actuarial Economic Modelling
+
+**Khalanga Actuarial Series** · Intermediate Technical Examination (2027 Syllabus) · Actuarial Society of South Africa (ASSA)
+:::
+:::
+
+Welcome to the interactive study notes and computational companion for **Subject A214 — Actuarial Economic Modelling** (CM2 / CT8) of the **Actuarial Society of South Africa (ASSA)**, structured 100% to the **2027 Syllabus** [@assa2027a214].
+
+::: {.callout-note}
+## Assessment Format & Curriculum Links
+- **Examinations:** Paper A (CM2A, 3h 20m online) + Paper B (CM2B, 1h 50m practical modelling)
+- **Skill Split:** 5% Knowledge · 75% Application · 20% Higher Order
+- **Curriculum Links:** Builds on **A111**, **A112**, **A211**, **A212**, and **A213**; leads directly into **A311**, **N311**, **F105** (Finance & Investment), and **F106** (ERM).
+:::
+
+## Syllabus Roadmap & Lecture Slides
+
+| Part | Chapter | 2027 Syllabus | Slides |
+| :--- | :--- | :--- | :---: |
+| **Part I: Rational Economic Theory & Investment Risk (20%)** | 1. Efficient Markets & Expected Utility Theory | 1.1 – 1.2 | [PDF](slides-pdf/L01_EMH_Utility_Theory.pdf) |
+| **Part I: Rational Economic Theory & Investment Risk (20%)** | 2. Measures of Investment Risk & Insurance Economics | 2.1 – 2.2 | [PDF](slides-pdf/L02_Measures_of_Investment_Risk.pdf) |
+| **Part II: Asset Valuations (30%)** | 3. Mean-Variance Portfolio Theory, CAPM & Factor Models | 3.1 – 3.3 | [PDF](slides-pdf/L03_Portfolio_Theory_CAPM_Factors.pdf) |
+| **Part II: Asset Valuations (30%)** | 4. Stochastic Asset Models, Brownian Motion & Itô Calculus | 3.4 | [PDF](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf) |
+| **Part II: Asset Valuations (30%)** | 5. Interest-Rate Models & Credit Risk | 3.5 – 3.6 | [PDF](slides-pdf/L05_Term_Structure_Credit_Risk.pdf) |
+| **Part III: Liability Valuations (20%)** | 6. Ruin Theory & Reinsurance Optimisation | 4.1 | [PDF](slides-pdf/L06_Ruin_Theory.pdf) |
+| **Part III: Liability Valuations (20%)** | 7. Run-Off Triangles & Benefit Guarantees | 4.2 – 4.3 | [PDF](slides-pdf/L07_RunOff_Triangles_Guarantees.pdf) |
+| **Part IV: Option Theory (30%)** | 8. Arbitrage, Option Bounds & Binomial Lattices | 5.1 – 5.2 | [PDF](slides-pdf/L08_Option_Bounds_Binomial_Trees.pdf) |
+| **Part IV: Option Theory (30%)** | 9. Black–Scholes PDE, Martingales & Greeks | 5.3 | [PDF](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf) |
+| **Part V: Past-Paper & Exam Mastery** | 10. Past-Paper Patterns, MCQ Traps & Paper B Modelling | All (CM2A + CM2B) | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
+
+*Prepared under the Khalanga Crest for ASSA Actuarial Candidates.*

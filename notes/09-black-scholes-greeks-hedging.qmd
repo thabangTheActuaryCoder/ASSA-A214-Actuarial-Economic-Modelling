@@ -1,0 +1,54 @@
+# Black–Scholes PDE, Martingales & Greeks {#sec-09-black-scholes-greeks-hedging}
+
+::: {.chapter-meta}
+[ASSA A214 Syllabus 5.3]{.assa-pill}
+[CM2 / CT8]{.assa-pill .assa-pill-slate}
+[[Lecture Slides (PDF)](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.callout-note}
+## Chapter Status: Ready for Content
+This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+:::
+
+## 2027 Syllabus Objectives Checklist
+
+- [ ] **5.3.1–5.3.2 Martingale Representation Theorem; derivation of Black–Scholes and Garman–Kohlhagen PDEs.**
+- [ ] **5.3.3–5.3.5 Martingale & deflator pricing/hedging of derivatives; closed-form Black–Scholes valuation.**
+- [ ] **5.3.6–5.3.7 Validity of Black–Scholes assumptions; Delta, Gamma, Vega, Theta, Rho (the Greeks).**
+
+## Core Theory, Definitions & Proofs
+
+::: {#thm-09-black-scholes-greeks-hedging-placeholder}
+## Key Result (To Be Completed)
+Add the foundational theorem or formula for **Black–Scholes PDE, Martingales & Greeks** here.
+:::
+
+::: {.proof}
+Add step-by-step derivation or first-principles proof here.
+:::
+
+## Visual Intuition & Diagrams
+
+*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+
+## Worked Exam-Style Examples
+
+::: {.exam-box}
+**Worked Example 9.1 (Template).**
+Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
+:::
+
+## Recurring Questions, Examiner Traps & MCQ Patterns
+
+::: {.callout-warning}
+## ASSA / IFoA Examiner's Report Notes
+- Record high-frequency exam triggers for **Black–Scholes PDE, Martingales & Greeks** here.
+- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+:::
+
+## Computational Lab (Python / R)
+
+```python
+# Add reproducible numerical verification or Paper B simulation code here
+```
