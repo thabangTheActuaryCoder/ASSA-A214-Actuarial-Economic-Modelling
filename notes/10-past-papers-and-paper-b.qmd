@@ -49,8 +49,8 @@ Every single chapter of the **2019 ActEd CM2 Combined Materials Pack (Ch. 1–21
 6. **Allow short-selling unless forbidden:** When $\rho = +1$ and $\sigma_A \neq \sigma_B$, $x_A > 1, x_B < 0$ achieves **zero variance** (CM2A Sep 2024 Q6).
 7. **State *why*, not just *how*, in directional questions:** On CM2A Sep 2024 Q10, candidates who wrote "call value increases" without explaining *why* (higher intrinsic/time value or lower PV of strike) lost half the marks.
 8. **Use exact discrete Poisson for small claim counts:** Don't jump to Normal approximations in ruin/aggregate claims when $\lambda t$ is small (CM2A Sep 2024 Q7).
-9. **Show intermediate algebraic steps clearly in typed/written exams:** Examiners award full follow-through method marks even after an early arithmetic slip — *only* if your reasoning is visible.
-10. **Tie commentary back to the specific scenario:** Generic textbook paragraphs on "interest rates" or "insurability" without referencing the question's facts lose easy application marks (CM2A Apr 2025 Q2 & Q3).
+9. **Show intermediate algebraic steps clearly on screen:** IFoA CM2 Examiners' Reports specifically warn that digital algebraic rearrangement (in Word/online editors) causes avoidable slips; equation editors are not required, but transparent line-by-line steps secure full follow-through method marks.
+10. **Tie commentary directly to the scenario (and check short-horizon VaR scaling):** Generic memorised textbook lists earn minimal credit; link model limitations directly to the scenario, and double-check $\sqrt{\Delta t}$ volatility scaling on short-horizon VaR questions (free past papers & reports are also accessible without membership via **IFoA VLE guest access** and the open **IAI Examiners' Report portal**).
 
 ---
 
