@@ -35,4 +35,6 @@ Welcome to the interactive study notes and computational companion for **Subject
 | **Part IV: Option Theory (30%)** | 9. Black–Scholes PDE, Martingales & Greeks | 5.3 | [PDF](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf) |
 | **Part V: Past-Paper & Exam Mastery** | 10. Past-Paper Patterns, MCQ Traps & Paper B Modelling | All (CM2A + CM2B) | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
 
-*Prepared under the Khalanga Crest for ASSA Actuarial Candidates.*
+> *"All models are wrong, but some are useful."* — George E. P. Box
+
+*Prepared under the Khalanga Crest for ASSA Actuarial Candidates · Released under the [MIT License](https://github.com/thabangTheActuaryCoder/ASSA-A214-Actuarial-Economic-Modelling/blob/main/LICENSE).*
