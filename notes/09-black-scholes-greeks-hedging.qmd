@@ -72,6 +72,14 @@ $$d_1 = \frac{\ln(S_t / K) + \left(r - q + \tfrac{1}{2}\sigma^2\right)\tau}{\sig
 - **Risk-Neutral Interpretation of $d_2$ and $d_1$:** $\Phi(d_2) = \mathbb{Q}(S_T > K)$ is the risk-neutral probability that the call finishes in the money; $e^{-q\tau}\Phi(d_1) = \Delta_c$ is the exact replicating share holding!
 - **Implied Volatility & Volatility Smile/Skew (2019 CM2 Ch. 15.4):** Because $\sigma$ is the *only* unobservable Black–Scholes input and $\mathcal{V} = \partial c/\partial \sigma > 0$ strictly everywhere, any observed market option price $c_{\text{mkt}}$ maps to a unique **implied volatility** $\sigma_{\text{imp}}$ solved numerically (e.g. Newton–Raphson / Brent). In real equity markets, $\sigma_{\text{imp}}(K)$ is **not flat**: deep out-of-the-money puts trade at sharply higher implied volatility than ATM/OTM calls (**volatility skew/smirk**), reflecting market crash-aversion and fat-tailed returns! For Example 9.1 below, if the market quoted $c_{\text{mkt}} = \text{R}6.50$ instead of $\text{R}5.7224$, the implied volatility would be $\sigma_{\text{imp}} = \mathbf{27.79\%}$ (above the $25\%$ historical input).
 
+::: {.callout-tip}
+## Two Hardest Archive Tricks From CM2A Sept 2023 (Q9 & Q10 — Pricing From First Principles!)
+1. **Pricing Power / Exotic Payoff $X = S_T^2$ (CM2A Sept 2023 Q10 — only strongest candidates solved!):** Under $\mathbb{Q}$ ($q=0$), $S_T = S_0\exp\!\big((r-\frac{1}{2}\sigma^2)T + \sigma\tilde{W}_T\big)$, so:
+   $$V_0 = e^{-rT}\mathbb{E}_{\mathbb{Q}}[S_T^2] = e^{-rT} S_0^2 e^{(2r-\sigma^2)T}\underbrace{\mathbb{E}_{\mathbb{Q}}\!\big[e^{2\sigma\tilde{W}_T}\big]}_{e^{\frac{1}{2}(2\sigma)^2 T} = e^{2\sigma^2 T}} = \mathbf{S_0^2 e^{(r + \sigma^2)T}}!$$
+   *(Notice the convexity boost $+\sigma^2 T$! Using $S_0 = 100, r = 5\%, \sigma = 20\%, T = 1$: $V_0 = 10\,000\,e^{0.09} = \mathbf{R10\,941.74}$.)*
+2. **Capped Participation Payoff = Long Call Spread (CM2A Sept 2023 Q9):** Any capped linear payoff $\min\!\big(\max(S_T - K_1, 0),\; K_2 - K_1\big)$ decomposes identically into **Long European Call$(K_1)$ MINUS Short European Call$(K_2)$** — price each leg with Black–Scholes and subtract!
+:::
+
 ---
 
 ## 9.4 The Greeks & Dynamic Hedging (2019 CM2 Ch. 13)
@@ -221,4 +229,5 @@ def bs_call(vol):
     return S * np.exp(-q * T) * norm.cdf(dd1) - K * np.exp(-r * T) * norm.cdf(dd2)
 iv = brentq(lambda v: bs_call(v) - 6.50, 0.01, 2.0)
 print(f"Implied Volatility (for c_mkt = R6.50) -> sigma_imp = {iv:.4%}")
+print(f"CM2A Sep 2023 Q10 Power Payoff S_1^2 (S0=100, r=5%, sig=20%) -> V0 = R{100**2 * np.exp(0.05 + 0.20**2):,.2f}")
 ```

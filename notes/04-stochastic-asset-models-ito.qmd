@@ -101,6 +101,11 @@ $$d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + dX_t\,dY_t.$$
    Integrating from $0$ to $t$ and dividing by $e^{\alpha t}$ yields the exact Gaussian distribution:
    $$X_t = X_0 e^{-\alpha t} + \theta(1 - e^{-\alpha t}) + \sigma\int_0^t e^{-\alpha(t-s)}\,dB_s \sim \mathcal{N}\!\left(X_0 e^{-\alpha t} + \theta(1 - e^{-\alpha t}),\; \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha t}\right)\right).$$
 
+::: {.callout-warning}
+## Archive Trick — Instant Martingale Drift Test (CM2A Sept 2023 Q7 — Hardest Question!)
+A continuous Itô process $dX_t = \mu_t\,dt + \sigma_t\,dW_t$ is a local martingale **if and only if its $dt$ drift coefficient $\mu_t$ is identically zero**! In **CM2A Sept 2023 Q7**, candidates were asked whether the integrated Brownian motion $A_t = \int_0^t W_s\,ds$ is a martingale. Writing $dA_t = W_t\,dt + 0\,dW_t$ shows immediately that $A_t$ has a **non-zero drift ($W_t\,dt$)** and therefore is **NOT a martingale**!
+:::
+
 ---
 
 ## 4.3 Lognormal Model, Empirical Critiques & the Wilkie Model (2019 CM2 Ch. 11)

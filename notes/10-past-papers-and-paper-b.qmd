@@ -27,15 +27,27 @@ Every single chapter of the **2019 ActEd CM2 Combined Materials Pack (Ch. 1–21
 
 ---
 
-## 10.1 ASSA A214 / IFoA CM2A Past-Paper Crosswalk (2020–2025)
+## 10.1 Multi-Year Repeated Question Tracker & Past-Paper Diagnostics (2020–2025)
+
+Auditing open past papers and Chief Examiners' Reports across **2020–2025** (CM2A Sep 2023 [pass mark 57], CM2A Sep 2024 [pass mark 60], CM2A Apr 2025 [pass mark 61], CM2B Apr 2025 [pass mark 61] — all accessible without IFoA membership via your **ASSA Learning Platform** enrolment key `Papers`, **IFoA VLE guest access**, and the open **IAI archive** at `actuariesindia.org`) shows **six core exam patterns that repeat every single year**:
+
+| Recurring Concept (Every Year!) | Verified Multi-Year Appearances | Hardest Chief Examiner Trick to Watch | Chapter |
+| :--- | :--- | :--- | :---: |
+| **1. EMH, Utility Curvature & Expected Utility Insurance** | `Sep 2023 Q1`, `Sep 2024 Q5 & Q9`, `Apr 2025 Q1 & Q2`, `CM2B Apr 2025 Q3` | Check *all* branches of piecewise utilities; explain *why* EMH is supported/refuted; compare $\mathbb{E}[U]$ with vs. without insurance | Ch. 1, 2 |
+| **2. Stochastic Dominance & Normal VaR / TailVaR** | `Sep 2023 Q2 & Q3`, `Sep 2024 Q1`, `CM2B Apr 2025 Q1` | Check *every* dominance pair in multi-asset CDF tables; never confuse assumed analytical vs. simulated percentiles in Paper B! | Ch. 2 |
+| **3. Martingales, Itô Calculus & First-Principles Pricing** | `Sep 2023 Q7 & Q10` *(hardest!)*, `Apr 2025 Q7` | Non-zero $dt$ drift $\implies$ **NOT** a martingale ($dA_t = W_t dt$); price $S_T^2$ via $e^{-rT}\mathbb{E}_{\mathbb{Q}}[S_T^2] = S_0^2 e^{(r+\sigma^2)T}$! | Ch. 4, 9 |
+| **4. Term Structure (Vasicek vs. CIR) & Credit (Merton / ZCB)** | `Sep 2023 Q5 & Q6`, `Sep 2024 Q2` *(hardest!)* & `Q8`, `Apr 2025 Q3` | *Compare* Vasicek vs. CIR directly (don't just describe separately); higher $\sigma_V$ raises Equity (Call) & lowers Debt! | Ch. 5 |
+| **5. Ruin Theory ($R$, Lundberg) & Run-Off Triangles (IACL/BF)** | `Sep 2023 Q8 & Q11`, `Sep 2024 Q7`, `Apr 2025 Q4 & Q5`, `CM2B Apr 2025 Q2` | In IACL, adjust & inflate **incremental** claims (never cumulative!); use discrete Poisson for small closed-book run-off | Ch. 6, 7 |
+| **6. No-Arbitrage Replication, Call Spreads & Binomial Twists** | `Sep 2023 Q9` *(hardest!)*, `Sep 2024 Q10`, `Apr 2025 Q6 & Q8` *(hardest!)* | Capped payoff = **Long Call Spread**; additive constant-step trees have **node-dependent $q(S)$**! | Ch. 8, 9 |
+
+### Sitting-by-Sitting Diagnostics
 
 | Exam Paper | High-Yield Questions & Tested Twist | Mapped Chapter | Chief Examiner Diagnostic |
 | :--- | :--- | :---: | :--- |
-| **CM2A Apr 2025** | Q1 Power utility $U(w)=w^\alpha/\alpha$, solve $\alpha$ from $A(2500)$; Q2 Insurability/moral hazard/adverse selection; Q3 Short vs forward rates; Q4 **Inflation-Adjusted Chain Ladder**; Q5 Compound Poisson MGF & $R$; Q6 Forward proof with $q$; Q7 Brownian martingale proof; **Q8 Additive constant-step binomial tree** | Ch. 1, 2, 5, 6, 7, 8, 4 | **Q8 hardest on paper:** candidates used constant $q$ instead of node-dependent $q(S)$. On Q4, candidates inflated cumulative instead of real incremental claims. |
-| **CM2A Sep 2024** | Q1 **Normal VaR & exact TailVaR proof**; **Q2 Merton default prob & equity/debt impact**; Q5 Quadratic utility $A(w), R(w)$; Q6 2-asset MVP for $\rho=0$ and $\rho=+1$ (shorting gives $V_P=0$!); Q7 Closed-book ruin (no premiums); Q8 Risky ZCB $(100-L)e^{-r}$; Q9 Piecewise capital-floor utility; Q10 Put–call parity | Ch. 2, 5, 1, 3, 6, 8 | **Q2 hardest on paper:** early algebra fine, but weak economic interpretation of how $\sigma_V$ shifts value from debt to equity. On Q9, forgot to check $w < x$ region! |
-| **A214 / CM2A Style (2025)** | EMH weak/strong tests & excessive volatility; Sisters A/B/C risk attitudes; 2-asset Lagrangian & CAPM SML; Ornstein–Uhlenbeck integrating factor Itô proof; Forward + Put–Call parity arbitrage table | Ch. 1, 3, 4, 8 | Always state **both** the exact no-arbitrage trade *and* show the terminal payoff table for $S_T > K$ and $S_T \leq K$. |
-| **A214 / CM2A Style (2024)** | Friday–Monday vs. published accounts EMH violations; Joint hypothesis problem; Exponential utility $U(w)=-e^{-10^{-4}w}$ optimal risky allocation (CARA wealth independence) | Ch. 1 | Explicitly explain *why* $-e^{-aw_0}$ factors out when proving CARA wealth independence. |
-| **A214 / CM2A Style (2020–2022)** | Kahneman–Tversky Prospect Theory two-scenario choice; Lognormal critiques vs empirical returns; 5-step continuous martingale replication; Greeks & Delta-Gamma hedging | Ch. 1, 4, 9 | For Prospect Theory, distinguish **convexity over losses** (risk-seeking) from **concavity + loss aversion over gains** (risk-averse). |
+| **CM2A Apr 2025** *(Pass: 61)* | Q1 Power utility $U(w)=w^\alpha/\alpha$, solve $\alpha$ from $A(2500)$; Q2 Insurability/moral hazard/adverse selection; Q3 Short vs forward rates; Q4 **Inflation-Adjusted Chain Ladder**; Q5 Compound Poisson MGF & $R$; Q6 Forward proof with $q$; Q7 Brownian martingale proof; **Q8 Additive constant-step binomial tree** | Ch. 1, 2, 5, 6, 7, 8, 4 | **Q8 hardest on paper:** candidates used constant $q$ instead of node-dependent $q(S)$. On Q4, candidates inflated cumulative instead of real incremental claims. |
+| **CM2B Apr 2025** *(Pass: 61)* | Q1 Simulated vs. assumed risk distribution (32m); **Q2 Calibration / parameter solving in Excel (46m, lowest marks!)**; Q3 Expected utility with & without insurance (22m) | Ch. 2, 6, 1 | **Q2 lowest marks:** candidates struggled to solve dynamically for calibration parameters; in Q1, mixed up analytical vs. simulated cells. |
+| **CM2A Sep 2024** *(Pass: 60)* | Q1 **Normal VaR & exact TailVaR proof**; **Q2 Merton default prob & equity/debt impact**; Q5 Quadratic utility $A(w), R(w)$; Q6 2-asset MVP for $\rho=0$ and $\rho=+1$ (shorting gives $V_P=0$!); Q7 Closed-book ruin (no premiums); Q8 Risky ZCB $(100-L)e^{-r}$; Q9 Piecewise capital-floor utility; Q10 Put–call parity | Ch. 2, 5, 1, 3, 6, 8 | **Q2 hardest on paper:** early algebra fine, but weak economic interpretation of how $\sigma_V$ shifts value from debt to equity. On Q9, forgot to check $w < x$ region! |
+| **CM2A Sep 2023** *(Pass: 57)* | Q1 EMH for/against; Q2 4-asset FSD/SSD CDF table; Q3 Lognormal 20% quantile; Q5 Vasicek vs. CIR comparison; Q6 Market price of risk explanation; **Q7 $dA_t=W_t dt$ not a martingale**; **Q9 Capped payoff = Long Call Spread**; **Q10 Price $S_1^2$ from first principles**; Q8/Q11 Ruin | Ch. 1, 2, 4, 5, 6, 9 | **Q7, Q9 & Q10 hardest on paper:** candidates quoted formulas instead of explaining market price of risk (Q6), failed drift martingale check (Q7), and struggled with $e^{-r}\mathbb{E}_{\mathbb{Q}}[S_1^2]$ (Q10)! |
 
 ---
 
