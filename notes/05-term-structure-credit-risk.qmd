@@ -6,6 +6,14 @@
 
 Fixed-income actuaries must model two distinct risks: **stochastic fluctuations in risk-free interest rates** (term-structure models) and the **probability and severity of counterparty default** (structural and intensity-based credit models). Notably, **CM2A September 2024 Q2** (Merton structural credit model) was flagged by the Chief Examiner as the single most challenging question on the entire paper — making conceptual mastery here a decisive pass/fail edge.
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why do Vasicek and CIR add a mean-reversion term $\alpha(\mu - r_t)\,dt$ instead of using Brownian motion like shares?** Shares can wander off to infinity, whereas interest rates tend to get pulled back toward a long-run average $\mu$ by central banks (whenever $r_t > \mu$, the drift $\alpha(\mu - r_t)$ turns negative and pulls $r_t$ back down!).
+- **Why did Cox–Ingersoll–Ross (CIR) replace $\sigma\,dW_t$ with $\sigma\sqrt{r_t}\,dW_t$?** In **Vasicek**, the volatility $\sigma$ stays constant even when $r_t$ approaches $0$, so a random shock can push $r_t$ negative (Gaussian distribution). In **CIR**, as $r_t \to 0^+$, the noise $\sigma\sqrt{r_t}$ shrinks toward zero while the upward drift $\alpha\mu > 0$ pushes it back up — guaranteeing $r_t > 0$ strictly whenever the Feller condition $2\alpha\mu > \sigma^2$ holds!
+- **Why is the Merton Credit Risk Model literally just Black–Scholes in disguise (CM2A Sep 2024 Q2)?** Imagine a firm with total assets $F_t$ and a single zero-coupon debt of face value $L$ due at time $T$. Because shareholders have **limited liability**, at time $T$ they either pay off the debt $L$ and keep $F_T - L$, or walk away with $0$: their payoff is $\max(F_T - L, 0)$ — a **European Call option** on the firm's assets with strike $L$! Meanwhile, bondholders receive $\min(F_T, L) = L - \max(L - F_T, 0)$ — risk-free debt *minus* a **European Put option**! That single insight unlocks every credit spread, risk-neutral default probability $N(-d_2)$, and real-world default probability (using $\mu$ instead of $r$!) question.
+- **Why do reduced-form (intensity) models treat default like a mortality hazard rate $\lambda(t)$?** Instead of tracking the firm's balance sheet $F_t$, Jarrow–Lando–Turnbull and two-state credit models treat default as a surprise jump (like death in A213 / A212!): survival to time $T$ is simply $\exp(-\int_0^T \lambda(u)\,du)$, making credit-risky bond pricing feel identical to discounting at $r + \lambda(1 - \delta)$!
+:::
+
 ---
 
 ## 5.1 Term Structure of Interest Rates (2019 CM2 Ch. 18)

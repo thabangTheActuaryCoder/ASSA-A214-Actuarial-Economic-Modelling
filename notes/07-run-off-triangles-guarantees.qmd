@@ -6,6 +6,14 @@
 
 Because general insurance claims can take years to report and settle (**IBNR** — Incurred But Not Reported, and **RBNS** — Reported But Not Settled), actuaries project unpaid liabilities using **run-off triangles**. This chapter masters all four A214 reserving methods — Basic Chain Ladder, Inflation-Adjusted Chain Ladder (**CM2A April 2025 Q4**), Average Cost Per Claim (ACPC), and Bornhuetter–Ferguson — alongside **option-pricing and stochastic simulation of life insurance benefit guarantees**.
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does Basic Chain Ladder use volume-weighted development factors $f_j = \frac{\sum C_{i, j+1}}{\sum C_{i, j}}$ instead of a simple average of ratios?** Larger origin years contain more claims and therefore less random noise. Summing the column totals before dividing automatically gives heavier weight to bigger, more credible years (it is actually the exact Maximum Likelihood / Mack unbiased estimator when variance is proportional to cumulative claims!).
+- **Why does Inflation-Adjusted Chain Ladder (CM2A Apr 2025 Q4) strip out historical inflation FIRST, then re-inflate future payments?** Basic Chain Ladder secretly assumes past inflation rates will repeat identically in the future! When claims inflation jumps (say from $3\%$ to $10\%$), raw ratios are distorted. So we follow a clean **3-step pipeline**: (1) convert *incremental* historical payments into today's real money (stripping past inflation), (2) accumulate and run Basic Chain Ladder in real terms to project future *real* incremental payments, and (3) project future inflation forward onto those future incremental cells!
+- **Why does Bornhuetter–Ferguson (BF) save you in the most recent accident year?** Imagine Year $n$ has only R10k paid so far, and its cumulative development factor to ultimate is $10.0$. Basic Chain Ladder blindly multiplies $\text{R}10\text{k} \times 10 = \text{R}100\text{k}$ — so one single freak early claim blows up the reserve by $10\times$! **BF** refuses to multiply noisy early claims; instead, it starts with an *independent prior estimate* of ultimate claims ($\text{Initial Ultimate} = \text{Earned Premium} \times \text{Expected Loss Ratio}$) and says: *"I only expect the remaining proportion $(1 - 1/\text{CDF})$ to still be unpaid, regardless of early noise!"*
+- **Why are life-insurance maturity guarantees priced as Put Options?** A unit-linked policy promising $\max(S_T, G)$ pays the fund value $S_T$ *plus* $\max(G - S_T, 0)$ whenever the market crashes below the guarantee $G$. That extra shortfall protection is literally a **European Put option** with strike $G$!
+:::
+
 ---
 
 ## 7.1 Anatomy of a Run-Off Triangle

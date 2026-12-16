@@ -6,6 +6,14 @@
 
 Financial economics begins with two foundational pillars: how **markets aggregate information** into prices (the Efficient Markets Hypothesis and behavioural critiques) and how **rational agents rank uncertain wealth** (Expected Utility Theory). Together, these two chapters account for roughly 10% of the A214 / CM2A paper and are frequently tested in ASSA A214 / CM2A Paper A.
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does Weak $\subset$ Semi-Strong $\subset$ Strong form matter in exam questions?** Think of three nested boxes of information: past prices sit inside all public news, which sits inside all private/insider secrets. If you can beat the market using only past prices (breaking **Weak** form), you automatically break the two bigger boxes too!
+- **Why does concavity ($U''(w) < 0$) mean risk aversion?** Draw a dome-shaped curve. Every extra R1 million adds *less* happiness than the previous R1 million (diminishing marginal utility). So losing R100k hurts **more** than winning R100k feels good — by **Jensen's Inequality**, a guaranteed average $\mathbb{E}[W]$ always beats a 50/50 gamble with the same average: $U(\mathbb{E}[W]) > \mathbb{E}[U(W)]$.
+- **Why do we compute the Arrow–Pratt measures $A(w) = -U''/U'$ and $R(w) = -w U''/U'$?** Utility functions are unchanged if you multiply them by a positive constant $a$ or add $b$ ($aU + b$ ranks every gamble identically!). Dividing $U''$ by $U'$ cancels out the arbitrary scaling constant $a$, leaving a pure, scale-free measure of curvature: **ARA** tells you how your *Rand* amount in risky assets changes as you get richer, while **RRA** tells you how your *percentage* in risky assets changes.
+- **Why does Prospect Theory beat Expected Utility in real markets?** Humans don't evaluate final total wealth $W$ — we judge *gains and losses relative to a reference point* (like what we paid for a share), feel losses roughly twice as intensely as equal gains (S-shaped value function), and overweight tiny probabilities (which explains why the same person buys both lottery tickets and insurance!).
+:::
+
 ---
 
 ## 1.1 The Efficient Markets Hypothesis (EMH)

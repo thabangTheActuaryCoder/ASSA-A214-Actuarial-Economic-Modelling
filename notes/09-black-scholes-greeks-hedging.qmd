@@ -6,6 +6,14 @@
 
 This chapter bridges discrete-time replication into continuous time, presenting **both** exam-tested derivations of the Black–Scholes formula — the **PDE / Delta-Hedging approach** (Black & Scholes, 1973) and the **5-Step Martingale Method** (Harrison & Pliska / Cameron–Martin–Girsanov) — followed by the **Garman–Kohlhagen dividend/FX extension** and full **Greek sensitivity & delta-gamma hedging mechanics** [@blackscholes1973; @hull2022options; @bjork2020arbitrage].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does Delta-Hedging ($\Pi = f - \frac{\partial f}{\partial S} S$) eliminate randomness and produce the Black–Scholes PDE?** By Itô's Lemma, the random Brownian wiggle in the option is $\frac{\partial f}{\partial S}\sigma S\,dW_t$, while the random wiggle in one share is $\sigma S\,dW_t$. By shorting exactly $\Delta = \frac{\partial f}{\partial S}$ shares against your option, the two $dW_t$ noise terms **cancel identically** over the next instant $dt$! Because the hedged portfolio is locally risk-free, No Arbitrage forces it to earn exactly the risk-free rate $r\Pi\,dt$ — which rearranges straight into the Black–Scholes PDE (and notice $\mu$ cancels out completely, just like $p$ vanished on the binomial tree!).
+- **What do $N(d_1)$ and $N(d_2)$ actually MEAN in $c = S e^{-q\tau} N(d_1) - K e^{-r\tau} N(d_2)$?** Never memorise them as blind symbols! **$N(d_2) = \mathbb{Q}(S_T > K)$** is the risk-neutral probability that the call finishes in the money (so $Ke^{-r\tau}N(d_2)$ is the expected discounted strike you pay). **$N(d_1)$** is the probability of finishing in the money under the *share-numéraire* measure (equivalently, $e^{-q\tau}N(d_1) = \Delta_{\text{call}}$ is the exact number of shares you must hold to replicate the option!).
+- **Why do Gamma ($\Gamma$) and Theta ($\Theta$) always pull in opposite directions in a delta-neutral portfolio?** Plug $\Delta = \frac{\partial f}{\partial S} = 0$ into the Black–Scholes PDE (with $q=0$): $\Theta + \frac{1}{2}\sigma^2 S^2 \Gamma = r\Pi$. If you are **long Gamma** ($\Gamma > 0$, meaning big stock swings make you money in *either* direction because your delta shifts in your favour!), there is no free lunch — you *must* pay for that convexity via negative **Theta** ($\Theta < 0$, daily time decay)!
+- **Why use the 5-Step Martingale Method (CM2A Sep 2023 Q9/Q10) for exotic payoffs like $S_T^2$ or $\ln S_T$?** Trying to guess a PDE solution for a custom payoff is painful, whereas under $\mathbb{Q}$ you already know $\ln S_T \sim \mathcal{N}(\ln S_0 + (r - q - \frac{1}{2}\sigma^2)T, \sigma^2 T)$! Simply compute $V_0 = e^{-rT}\mathbb{E}_{\mathbb{Q}}[\Phi(S_T)]$ directly using the Normal MGF $\mathbb{E}[e^{aZ}] = e^{a^2/2}$!
+:::
+
 ---
 
 ## 9.1 Black–Scholes Assumptions & PDE Derivation (2019 CM2 Ch. 15)

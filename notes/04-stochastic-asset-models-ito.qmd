@@ -6,6 +6,13 @@
 
 Asset modelling in A214 / CM2 spans both **discrete-time stochastic interest-rate return models** (2019 CM2 Chapter 5) and **continuous-time stochastic differential equations (SDEs)** driven by **standard Brownian motion** (2019 CM2 Chapters 9–11). Because Brownian sample paths are continuous everywhere yet differentiable *nowhere* (infinite first variation, finite quadratic variation), ordinary calculus breaks down and must be replaced by **Itô's Lemma** [@acted2019cm2; @bjork2020arbitrage; @hull2022options].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does ordinary calculus fail for Brownian motion $B_t$, forcing the extra $\frac{1}{2}\sigma^2 f_{xx}\,dt$ term in Itô's Lemma?** For a smooth curve, a small step $\Delta x \propto \Delta t$, so $(\Delta x)^2 \propto (\Delta t)^2$ vanishes as $\Delta t \to 0$. For Brownian motion, a random wiggle has size $\Delta B_t \sim \mathcal{N}(0, \Delta t)$, so its typical size is $\sqrt{\Delta t}$ — meaning $(\Delta B_t)^2 \approx \Delta t$ does **NOT** vanish! When you Taylor-expand $f(t, X_t)$ to second order, you must keep the second derivative term $\frac{1}{2} f_{xx}(dX_t)^2$ using the multiplication rules $(dt)^2 = 0$, $dt\,dB_t = 0$, and $(dB_t)^2 = dt$.
+- **Why does Geometric Brownian Motion ($dS_t = \mu S_t\,dt + \sigma S_t\,dB_t$) lose $-\frac{1}{2}\sigma^2$ in its log-return?** Apply Itô's Lemma to $f(S) = \ln S$ (whose second derivative is $f''(S) = -1/S^2 < 0$). That negative curvature creates the famous **volatility drag** $-\frac{1}{2}\sigma^2 t$: intuitively, going up $20\%$ and then down $20\%$ leaves you at $1.2 \times 0.8 = 0.96$ (a $4\%$ loss!), so arithmetic average return $\mu$ always exceeds compound (log) growth rate $\mu - \frac{1}{2}\sigma^2$.
+- **Why do we check the Martingale property by setting the $dt$ drift equal to zero?** A martingale is a "fair game" where your best guess of tomorrow's value is today's value ($\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s$). In continuous time, an Itô integral $\int \sigma_u\,dB_u$ has zero expected change (as long as it is square-integrable), so a process $dM_t = \alpha_t\,dt + \beta_t\,dB_t$ is a local martingale **if and only if its drift $\alpha_t \equiv 0$** — the single fastest shortcut for proving martingales on A214 / CM2A!
+:::
+
 ---
 
 ## 4.0 Discrete-Time Stochastic Investment Returns (2019 CM2 Ch. 5)

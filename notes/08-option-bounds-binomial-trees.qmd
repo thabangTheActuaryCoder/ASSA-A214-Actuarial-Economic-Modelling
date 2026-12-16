@@ -6,6 +6,13 @@
 
 Option Theory carries **30%** of the entire A214 syllabus. Everything rests on one economic principle — **No Arbitrage** — which pins down forward prices, put-call parity, model-free European/American option bounds, and discrete-time binomial tree valuation via **risk-neutral pricing** and the **5-Step Martingale Method** [@hull2022options; @bjork2020arbitrage].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does the real-world probability $p$ of the stock going up COMPLETELY VANISH from binomial option pricing?** This is the single greatest "aha!" moment in financial mathematics. You can build a **replicating portfolio** of $\phi$ shares and $\psi$ cash that matches the option's exact payoff in *both* the up-state and down-state. Because the two portfolios have identical payoffs no matter what happens tomorrow, **No Arbitrage** forces their prices today to be identical — whether you think the stock has a $10\%$ or $90\%$ chance of rising! Algebraically rewriting that replication cost produces the **risk-neutral probability** $q = \frac{e^{r\delta t} - d}{u - d}$, which is simply the synthetic probability that makes the discounted stock a martingale.
+- **Why is Put–Call Parity ($c_t + K e^{-r(T-t)} = p_t + S_t e^{-q(T-t)}$) completely model-free?** You don't need Black–Scholes, Normality, or volatility $\sigma$ to prove it! Portfolio A (long call + cash $Ke^{-rT}$) and Portfolio B (long put + $e^{-qT}$ shares) *both* end up worth $\max(S_T, K)$ at maturity $T$ in every possible universe. Whenever a market quote breaks this identity, you immediately **"buy the cheap side and sell the expensive side"** to lock in risk-free arbitrage!
+- **Why is it NEVER optimal to exercise an American call early on a non-dividend-paying share ($q = 0$)?** Exercising early gives you $S_t - K$, which throws away **two** free gifts: (1) the interest you earn by delaying paying $K$ until time $T$ ($K - Ke^{-r(T-t)} > 0$), and (2) the **insurance value** of walking away if $S_T$ later crashes below $K$! (For an American *put*, however, deep in-the-money early exercise *can* be optimal because you collect cash $K$ today and start earning interest on it immediately!)
+:::
+
 ---
 
 ## 8.1 Forwards, Put–Call Parity & Model-Free Option Bounds (2019 CM2 Ch. 12)

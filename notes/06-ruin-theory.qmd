@@ -6,6 +6,14 @@
 
 Ruin theory models the solvency dynamics of a general insurer's surplus over time. Rather than looking at a single static one-year loss, the **Cramér–Lundberg classical surplus process** tracks continuous premium inflow against random claim arrivals to bound the probability of insolvency and optimise **proportional** versus **excess-of-loss (XoL)** reinsurance [@dickson2016insurance].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why MUST the premium loading factor $\theta$ be strictly positive ($c = (1+\theta)\lambda m_1 > \lambda m_1$)?** Think of the insurer's surplus as a bank account receiving steady deposits $ct$ while random claim withdrawals $S(t)$ hit it. If premiums only match average claims ($\theta = 0$), the surplus performs a zero-drift random walk — and a fundamental theorem of probability guarantees it will eventually wander below zero with probability $1$ (certain ruin!). You need a positive upward drift ($\theta > 0$) to pull the surplus away from zero.
+- **Why do we solve for the Adjustment Coefficient $R$ in $\lambda + cR = \lambda M_X(R)$?** Exact ruin probabilities $\psi(U)$ are almost impossible to calculate for general claim distributions, *except* Exponential claims! **Lundberg's Inequality** $\psi(U) \le e^{-RU}$ gives an instant, conservative upper bound on ruin probability — and the bigger $R$ is, the faster ruin risk collapses exponentially as initial capital $U$ grows!
+- **Why does Excess-of-Loss (XoL) reinsurance beat Proportional reinsurance for maximising $R$?** Ruin is caused primarily by **extreme tail claims** wiping out surplus in a single shock. Proportional reinsurance shares every tiny claim *and* still leaves you exposed to unbounded giant claims, whereas XoL caps your maximum single claim at retention $M$ — chopping off the right tail of $M_X(r)$ so $R$ jumps dramatically for the same reinsurer premium!
+- **Why do we check the net-profit condition AFTER reinsurance?** Buying reinsurance costs a reinsurance premium loaded at $\xi$ (often higher than the insurer's own loading $\theta$!). If you cede too much business at an expensive loading $\xi > \theta$, your *retained* premium $c_{\text{net}}$ can drop below expected retained claims $\lambda\mathbb{E}[Y]$ — making $R$ collapse to $0$ and causing certain ruin!
+:::
+
 ---
 
 ## 6.1 The Classical Surplus Process & Ruin Probabilities

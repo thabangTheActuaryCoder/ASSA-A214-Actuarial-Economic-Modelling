@@ -6,6 +6,14 @@
 
 Modern Portfolio Theory (Markowitz, 1952) formalises diversification as a constrained quadratic optimisation problem, while the **Capital Asset Pricing Model (CAPM)** and **Multi-Factor / Arbitrage Pricing Theory (APT)** link a security's expected return strictly to its non-diversifiable systematic risk [@markowitz1952portfolio].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why does diversification reduce risk without reducing expected return?** Portfolio expected return is a straight weighted average $\sum x_i E_i$, whereas portfolio variance includes cross-terms $2 x_i x_j \rho_{ij} \sigma_i \sigma_j$. Whenever correlation $\rho_{ij} < 1$, bad days in one share partially cancel good days in another, pulling portfolio volatility $\sigma_P$ strictly *below* the weighted average of individual volatilities.
+- **Why does adding ONE risk-free asset turn the curved Markowitz frontier into a straight line (Two-Fund Separation)?** Combining cash (zero variance) with any risky portfolio $T$ moves you along a straight line in $(\sigma, E)$ space. To get the highest expected return per unit of risk (the steepest slope — **Sharpe ratio**), *every* investor picks the exact same **tangency portfolio $T$** and simply dials risk up or down by lending or borrowing at $r_f$!
+- **Why does CAPM price $\beta_i$ instead of total volatility $\sigma_i$?** Total risk splits into **systematic (market) risk** and **idiosyncratic (company-specific) risk**. Because you can diversify idiosyncratic risk away for free by holding a broad portfolio, the market refuses to pay you extra return for it — you are only rewarded for $\beta_i = \operatorname{Cov}(R_i, R_M)/\sigma_M^2$, which measures how much Asset $i$ adds to the *market's* variance.
+- **Why do we use Lagrangian multipliers to solve Markowitz problems (and why use Factor Models in practice)?** Directly optimising $n = 500$ shares requires estimating $\frac{500 \times 499}{2} = 124{,}750$ pairwise covariances! A single-index or multi-factor model cuts that down to linear regressions against common macroeconomic/market drivers, while **APT** derives linear expected-return pricing purely from *no-arbitrage* across well-diversified portfolios (no quadratic utility or Normality required).
+:::
+
 ---
 
 ## 3.1 Mean–Variance Portfolio Theory (Markowitz)

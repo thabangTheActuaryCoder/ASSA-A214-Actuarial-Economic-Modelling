@@ -6,6 +6,14 @@
 
 Evaluating an investment portfolio or setting solvency capital requires translating a full return distribution $R$ into a single scalar risk metric. This chapter covers the five core investment risk measures tested in ASSA A214 Syllabus 2.1 (2019 CM2 Ch. 4), **coherent risk measures** (Artzner et al.), **stochastic dominance** (linking risk to utility without knowing the exact $U$), and the **economics of insurance** (maximum/minimum premiums, moral hazard, and adverse selection).
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas (Why Every Tool Here Works)
+- **Why isn't Variance enough for actuaries?** Variance punishes huge *upside* gains just as harshly as huge *downside* crashes! That is why actuaries use **downside semi-variance**, **shortfall probability** (chance of missing a target $L$), **VaR** (the threshold you only breach in the worst $p\%$ of years), and **TailVaR / TVaR** (the *average* loss once you are already inside that worst $p\%$ tail).
+- **Why does VaR fail Subadditivity (and why do regulators prefer TailVaR)?** Imagine two independent lottery-style bonds that each default with probability $0.8\%$. Individually, their $99\%$ VaR is R0 (since $0.8\% < 1\%$). Combine them into a portfolio, and the chance that *at least one* defaults jumps to $\approx 1.6\% > 1\%$, so portfolio VaR suddenly jumps above R0 — falsely claiming diversification *increased* risk! **TailVaR** averages the entire tail, so it is always **coherent** (satisfies subadditivity) and never ignores catastrophic tail severity.
+- **Why use Stochastic Dominance when we don't know an investor's utility function?** If you know *only* that investors prefer more wealth to less ($U' > 0$), **First-Order Stochastic Dominance (FSD)** says Investment A beats B whenever A's CDF stays below B's everywhere ($F_A(x) \le F_B(x)$ — i.e., A always has a lower chance of falling short of any threshold $x$). If you *also* know investors are risk-averse ($U'' < 0$), **Second-Order Stochastic Dominance (SSD)** allows the CDFs to cross as long as the cumulative area under $F_A$ never exceeds the area under $F_B$.
+- **Why does insurance exist mathematically?** A risk-averse policyholder ($U'' < 0$) will pay up to a **maximum premium $P_{\max}$** (above the expected loss $\mathbb{E}[X]$) to remove uncertainty, while a diversified insurer (less risk-averse, or risk-neutral over pooled risks) accepts any **minimum premium $P_{\min} \ge \mathbb{E}[X]$**. Whenever $P_{\min} \le P_{\max}$, a mutually beneficial insurance trade exists!
+:::
+
 ---
 
 ## 2.1 The Five Core Measures of Investment Risk
