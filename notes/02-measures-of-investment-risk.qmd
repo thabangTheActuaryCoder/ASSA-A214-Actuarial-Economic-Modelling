@@ -1,10 +1,10 @@
 # Measures of Investment Risk & Insurance Economics {#sec-risk-measures}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 2.1 – 2.2 (10%) · **UCT BUS4028F:** Ch. 3 (Measures of Investment Risk) · **Slides:** [L02 PDF](slides-pdf/L02_Measures_of_Investment_Risk.pdf)
+**2027 ASSA Syllabus:** 2.1 – 2.2 (10%) · **2019 CM2 CMP:** Ch. 3.1 & Ch. 4 · **Slides:** [L02 PDF](slides-pdf/L02_Measures_of_Investment_Risk.pdf)
 :::
 
-Evaluating an investment portfolio or setting solvency capital requires translating a full return distribution $R$ into a single scalar risk metric. This chapter covers the five core investment risk measures tested in A214 / BUS4028F Chapter 3, **coherent risk measures** (Artzner et al.), **stochastic dominance** (linking risk to utility without knowing the exact $U$), and the **economics of insurance** (maximum/minimum premiums, moral hazard, and adverse selection).
+Evaluating an investment portfolio or setting solvency capital requires translating a full return distribution $R$ into a single scalar risk metric. This chapter covers the five core investment risk measures tested in ASSA A214 Syllabus 2.1 (2019 CM2 Ch. 4), **coherent risk measures** (Artzner et al.), **stochastic dominance** (linking risk to utility without knowing the exact $U$), and the **economics of insurance** (maximum/minimum premiums, moral hazard, and adverse selection).
 
 ---
 
@@ -55,6 +55,16 @@ A risk measure $\rho(\cdot)$ on losses/payoffs is **coherent** if it satisfies f
 
 **Crucial Exam Result:** **$\text{VaR}_p$ is NOT coherent** because it can violate **sub-additivity** for skewed or discrete-default portfolios (e.g. two independent corporate bonds each with 4% default probability have $\text{VaR}_{5\%} = 0$ individually, yet their sum has $1 - 0.96^2 = 7.84\% > 5\%$ chance of at least one default, giving $\text{VaR}_{5\%}(X+Y) > 0 = \text{VaR}_{5\%}(X) + \text{VaR}_{5\%}(Y)$!). **$\text{TVaR}_p$ IS coherent** for all continuous distributions.
 :::
+
+### Relationship Between Risk Measures & Utility Functions (2019 CM2 Ch. 4.2)
+
+A favourite short-answer and MCQ topic from the **2019 CM2 Core Reading (Ch. 4.2)** links each investment risk measure directly to the investor's implicit utility function [@acted2019cm2]:
+
+| Risk Measure Used (with Expected Return) | Equivalent Implicit Utility Function $U(w)$ | Implied Risk Attitude |
+| :--- | :--- | :--- |
+| **Variance** | **Quadratic** utility across all returns | Risk-averse everywhere (below satiation cap); penalises upside & downside symmetrically |
+| **Downside Semi-Variance** (below $\mu$ or $L$) | **Quadratic below** the benchmark; **Linear above** the benchmark | Risk-averse below benchmark; **risk-neutral** above benchmark (ignores upside variability) |
+| **Shortfall Probability** $P(R < L)$ | **Discontinuous (step) / State-Dependent** utility jumping at $L$ | Cares *only* about crossing the solvency/target cliff $L$, not how far above or below |
 
 ---
 

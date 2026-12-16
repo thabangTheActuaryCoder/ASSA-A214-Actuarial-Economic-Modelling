@@ -1,14 +1,14 @@
 # Black–Scholes PDE, Martingales & The Greeks {#sec-black-scholes-greeks}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 5.3 (Part of Option Theory, 30%) · **UCT BUS4028F:** Ch. 11 (The Greeks), Ch. 13 (Black–Scholes Formula) & Ch. 14a (5-Step Method in Continuous Time) · **Slides:** [L09 PDF](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf)
+**2027 ASSA Syllabus:** 5.3 (Part of Option Theory, 30%) · **2019 CM2 CMP:** Ch. 13, 15 & 17 · **Slides:** [L09 PDF](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf)
 :::
 
-This chapter bridges discrete-time replication into continuous time, presenting **both** exam-tested derivations of the Black–Scholes formula — the **PDE / Delta-Hedging approach** (Black & Scholes, 1973) and the **UCT 5-Step Martingale Method** (Harrison & Pliska / Cameron–Martin–Girsanov) — followed by the **Garman–Kohlhagen dividend/FX extension** and full **Greek sensitivity & delta-gamma hedging mechanics** [@blackscholes1973; @hull2022options; @bjork2020arbitrage].
+This chapter bridges discrete-time replication into continuous time, presenting **both** exam-tested derivations of the Black–Scholes formula — the **PDE / Delta-Hedging approach** (Black & Scholes, 1973) and the **5-Step Martingale Method** (Harrison & Pliska / Cameron–Martin–Girsanov) — followed by the **Garman–Kohlhagen dividend/FX extension** and full **Greek sensitivity & delta-gamma hedging mechanics** [@blackscholes1973; @hull2022options; @bjork2020arbitrage].
 
 ---
 
-## 9.1 Black–Scholes Assumptions & PDE Derivation (UCT Ch. 13)
+## 9.1 Black–Scholes Assumptions & PDE Derivation (2019 CM2 Ch. 15)
 
 Under the **Black–Scholes–Merton market model**:
 1. The underlying share follows GBM $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ with constant drift $\mu$ and constant volatility $\sigma > 0$, paying continuous dividend yield $q$ (with $q=0$ for non-dividend shares).
@@ -36,9 +36,9 @@ For a **delta-neutral** portfolio ($\Delta = 0$), $\Theta + \frac{1}{2}\sigma^2 
 
 ---
 
-## 9.2 The UCT 5-Step Method in Continuous Time (UCT Ch. 14a)
+## 9.2 The 5-Step Martingale Method in Continuous Time (2019 CM2 Ch. 17)
 
-While the PDE proof is fast, UCT BUS4028F Chapter 14a and ASSA A214 Syllabus 5.3 explicitly test the **Martingale / 5-Step Construction** of continuous-time pricing:
+While the PDE proof is fast, ASSA A214 Syllabus 5.3 and 2019 CM2 Chapter 17 explicitly test the **Martingale / 5-Step Construction** of continuous-time pricing:
 
 1. **Discounted Share Process $Z_t$:** Let $B_t = e^{rt}$ be the cash account and $Z_t = B_t^{-1} S_t = e^{-rt} S_t$ (for $q=0$; if $q>0$, use the total-return share $e^{qt}S_t$, so $Z_t = e^{-(r-q)t}S_t$). By Itô's Lemma:
    $$dZ_t = Z_t\big[(\mu - r)\,dt + \sigma\,dW_t\big].$$
@@ -55,9 +55,11 @@ While the PDE proof is fast, UCT BUS4028F Chapter 14a and ASSA A214 Syllabus 5.3
 
 **Continuous-Time State-Price Deflator:** $A_t = e^{-rt}\exp\!\left(-\gamma W_t - \frac{1}{2}\gamma^2 t\right)$ satisfies $dA_t = -r A_t\,dt - \gamma A_t\,dW_t$, so $V_t = A_t^{-1}\mathbb{E}_{\mathbb{P}}[A_T X \mid \mathcal{F}_t]$ gives the exact same price under $\mathbb{P}$!
 
+**5-Step Extension with Continuous Dividend Yield $q$ (2019 CM2 Ch. 17.3):** Work with the **total-return reinvested share** $\tilde{S}_t = e^{qt}S_t$ (so discounted total return is $D_t = e^{-rt}\tilde{S}_t = e^{-(r-q)t}S_t$). Under $\mathbb{P}$, $dD_t = D_t[(\mu + q - r)\,dt + \sigma\,dW_t]$, so Girsanov uses market price of risk $\gamma = \dfrac{\mu + q - r}{\sigma}$, giving $\mathbb{Q}$-dynamics $dS_t = (r - q)S_t\,dt + \sigma S_t\,d\tilde{W}_t$!
+
 ---
 
-## 9.3 Black–Scholes & Garman–Kohlhagen Pricing Formulae
+## 9.3 Black–Scholes, Garman–Kohlhagen & Implied Volatility
 
 Evaluating $e^{-r\tau}\mathbb{E}_{\mathbb{Q}}[\max(S_T - K, 0) \mid S_t]$ where $\tau = T - t$ and $\ln(S_T/S_t) \sim_{\mathbb{Q}} \mathcal{N}\!\left((r - q - \frac{1}{2}\sigma^2)\tau,\; \sigma^2\tau\right)$ yields the **Black–Scholes / Garman–Kohlhagen formulae**:
 
@@ -68,10 +70,11 @@ $$d_1 = \frac{\ln(S_t / K) + \left(r - q + \tfrac{1}{2}\sigma^2\right)\tau}{\sig
 
 - **Foreign Exchange (Garman–Kohlhagen):** Replace the continuous dividend yield $q$ with the **foreign risk-free interest rate $r_f$** and $S_t$ with the spot exchange rate (domestic per 1 unit of foreign currency).
 - **Risk-Neutral Interpretation of $d_2$ and $d_1$:** $\Phi(d_2) = \mathbb{Q}(S_T > K)$ is the risk-neutral probability that the call finishes in the money; $e^{-q\tau}\Phi(d_1) = \Delta_c$ is the exact replicating share holding!
+- **Implied Volatility & Volatility Smile/Skew (2019 CM2 Ch. 15.4):** Because $\sigma$ is the *only* unobservable Black–Scholes input and $\mathcal{V} = \partial c/\partial \sigma > 0$ strictly everywhere, any observed market option price $c_{\text{mkt}}$ maps to a unique **implied volatility** $\sigma_{\text{imp}}$ solved numerically (e.g. Newton–Raphson / Brent). In real equity markets, $\sigma_{\text{imp}}(K)$ is **not flat**: deep out-of-the-money puts trade at sharply higher implied volatility than ATM/OTM calls (**volatility skew/smirk**), reflecting market crash-aversion and fat-tailed returns! For Example 9.1 below, if the market quoted $c_{\text{mkt}} = \text{R}6.50$ instead of $\text{R}5.7224$, the implied volatility would be $\sigma_{\text{imp}} = \mathbf{27.79\%}$ (above the $25\%$ historical input).
 
 ---
 
-## 9.4 The Greeks & Dynamic Hedging (UCT Ch. 11)
+## 9.4 The Greeks & Dynamic Hedging (2019 CM2 Ch. 13)
 
 The **Greeks** measure partial derivatives of the option price with respect to underlying price ($S$), volatility ($\sigma$), time ($t$), and interest rate ($r$). Letting $\tau = T - t$ and $\phi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$:
 
@@ -209,4 +212,13 @@ print(f"d1 = {d1:.4f}, d2 = {d2:.4f} | Call c = R{c:.4f} | Put p = R{p:.4f}")
 print(f"Delta_c = {delta_c:.4f} | Delta_p = {delta_p:.4f} | Gamma = {gamma:.5f}")
 print(f"Vega = {vega:.4f} | Theta_c = {theta_c:.4f} | Rho_c = {rho_c:.4f}")
 print(f"Black-Scholes PDE Residual = {pde_residual:.2e} (exact zero!)")
+
+# Implied Volatility inversion (2019 CM2 Ch. 15.4) for market price c_mkt = R6.50
+from scipy.optimize import brentq
+def bs_call(vol):
+    dd1 = (np.log(S / K) + (r - q + 0.5 * vol**2) * T) / (vol * np.sqrt(T))
+    dd2 = dd1 - vol * np.sqrt(T)
+    return S * np.exp(-q * T) * norm.cdf(dd1) - K * np.exp(-r * T) * norm.cdf(dd2)
+iv = brentq(lambda v: bs_call(v) - 6.50, 0.01, 2.0)
+print(f"Implied Volatility (for c_mkt = R6.50) -> sigma_imp = {iv:.4%}")
 ```

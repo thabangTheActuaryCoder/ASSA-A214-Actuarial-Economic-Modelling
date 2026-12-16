@@ -9,7 +9,7 @@
   {PART III: LIABILITY VALUATIONS (20\%) \quad|\quad LECTURE 6 OF 10}
   {Ruin Theory \& Reinsurance Optimisation}
   {Cram\'er--Lundberg surplus process, adjustment coefficient $R$, Lundberg's inequality \& Prop vs. XoL reinsurance}
-  {ASSA A214 Syl 4.1 \quad|\quad UCT BUS4028F Ch. 17 (Ruin Theory)}
+  {ASSA A214 Syl 4.1 \quad|\quad 2019 CM2 CMP Ch. 20 (Ruin Theory)}
   {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
 \begin{frame}[t]{Classical Surplus Process \& Lundberg's Inequality \hfill \sylref{Syl 4.1 · CM2A Apr 2025 Q5}}
@@ -25,7 +25,7 @@
   \end{alertblock}
 \end{frame}
 
-\begin{frame}[t]{Proportional vs. Excess-of-Loss (XoL) Reinsurance \hfill \sylref{UCT Ch. 17}}
+\begin{frame}[t]{Proportional vs. Excess-of-Loss (XoL) Reinsurance \hfill \sylref{2019 CM2 Ch. 20}}
   \footnotesize
   \scriptsize
   \begin{tabular}{@{}p{2.4cm}p{2.0cm}p{4.2cm}p{4.1cm}@{}}
@@ -50,6 +50,27 @@
       \item \textbf{XoL ($M=150$):} $\mathbb{E}[Y]=77.69, c_{\mathrm{net}}=474.39 \implies R_{\mathrm{XoL}}=\mathbf{0.003343}$ (Lundberg drops to $\mathbf{3.53\%}$!).
     \end{itemize}
   \end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]{Effect of Changing Parameters on $R$, $\psi(U)$ \& $\psi(U,t)$ \hfill \sylref{2019 CM2 Ch. 20.4}}
+  \scriptsize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccc l@{}}
+    \toprule
+    \textbf{Parameter Increasing ($\uparrow$)} & $R$ & $\psi(U)$ & $\psi(U,t)$ & \textbf{Key Mechanism} \\
+    \midrule
+    Initial surplus $U \uparrow$ & --- & $\downarrow$ & $\downarrow$ & Larger capital buffer against early claims \\
+    Loading $\theta \uparrow$ (or $c \uparrow$) & $\uparrow$ & $\downarrow$ & $\downarrow$ & Faster upward surplus drift \\
+    \textbf{Rate $\lambda \uparrow$ (holding $\theta$ FIXED)} & \textbf{---} & \textbf{---} & \textbf{$\uparrow$} & $\lambda$ cancels in $\lambda(M_X(R)-1)=(1+\theta)\lambda m_1 R$; clock runs faster! \\
+    Rate $\lambda \uparrow$ (holding $c$ FIXED) & $\downarrow$ & $\uparrow$ & $\uparrow$ & Erodes effective loading $\theta = c/(\lambda m_1) - 1$ \\
+    Horizon $t \uparrow$ & --- & --- & $\uparrow$ & Rises steeply for small $t$, approaches $\psi(U)$ \\
+    Monitoring gap $h \uparrow$ & --- & $\psi_h \downarrow$ & $\psi_h \downarrow$ & Misses intra-period dips below $0$ \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{6pt}
+  \begin{alertblock}{Classic MCQ Trap ($\lambda$-Invariance)}
+    Doubling $\lambda$ while keeping security loading $\theta$ fixed leaves \textbf{both $R$ and ultimate ruin $\psi(U)$ completely unchanged}, while strictly increasing finite-time ruin $\psi(U,t) \mapsto \psi(U, 2t)$!
+  \end{alertblock}
 \end{frame}
 
 \end{document}

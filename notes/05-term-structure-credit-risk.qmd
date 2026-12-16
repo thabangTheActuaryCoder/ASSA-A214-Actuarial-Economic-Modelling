@@ -1,14 +1,14 @@
 # Interest-Rate Models & Credit Risk {#sec-term-structure-credit}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 3.5 – 3.6 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 15 (The Term Structure of Interest Rates) & Ch. 16 (Credit Risk) · **Slides:** [L05 PDF](slides-pdf/L05_Term_Structure_Credit_Risk.pdf)
+**2027 ASSA Syllabus:** 3.5 – 3.6 (Part of Asset Valuations, 30%) · **2019 CM2 CMP:** Ch. 18 & Ch. 19 · **Slides:** [L05 PDF](slides-pdf/L05_Term_Structure_Credit_Risk.pdf)
 :::
 
 Fixed-income actuaries must model two distinct risks: **stochastic fluctuations in risk-free interest rates** (term-structure models) and the **probability and severity of counterparty default** (structural and intensity-based credit models). Notably, **CM2A September 2024 Q2** (Merton structural credit model) was flagged by the Chief Examiner as the single most challenging question on the entire paper — making conceptual mastery here a decisive pass/fail edge.
 
 ---
 
-## 5.1 Term Structure of Interest Rates (UCT Ch. 15)
+## 5.1 Term Structure of Interest Rates (2019 CM2 Ch. 18)
 
 Let $B(t, T)$ (or $P(t, T)$) denote the time-$t$ price of a default-free **zero-coupon bond (ZCB)** paying $1$ at maturity $T$. Under the risk-neutral measure $\mathbb{Q}$ with stochastic instantaneous **short rate** $r_t$:
 $$B(t, T) = \mathbb{E}_{\mathbb{Q}}\!\left[\exp\!\left(-\int_t^T r_u\,du\right) \;\middle|\; \mathcal{F}_t\right].$$
@@ -20,7 +20,7 @@ Key rates (explicitly tested in **CM2A April 2025 Q3**):
 ### Comparing the Three One-Factor Models (Vasicek, CIR & Hull–White)
 
 | Model | Risk-Neutral Short-Rate SDE ($dr_t$) | Distribution of $r_t$ | Can $r_t < 0$? | Key Strength / Limitation |
-| :--- | :--- | :--- | :---: | :--- |
+| :--- | :--- | :---: | :--- |
 | **Vasicek (1977)** | $dr_t = a(b - r_t)\,dt + \sigma\,d\tilde{W}_t$ | Normal (OU process) | **Yes** (positive prob.) | Closed-form ZCB & bond options; **cannot** fit today's initial yield curve exactly |
 | **Cox–Ingersoll–Ross (CIR, 1985)** | $dr_t = a(b - r_t)\,dt + \sigma\sqrt{r_t}\,d\tilde{W}_t$ | Non-central $\chi^2$ | **No** (strictly $>0$ if Feller $2ab \geq \sigma^2$) | Non-negative rates, vol scales with $\sqrt{r_t}$; still cannot match initial yield curve exactly |
 | **Hull–White (1990)** | $dr_t = \big(\theta(t) - a r_t\big)\,dt + \sigma\,d\tilde{W}_t$ | Normal | **Yes** | Time-varying drift $\theta(t)$ fits today's observed yield curve **exactly** |
@@ -46,9 +46,14 @@ $$B_0(t, T) = \frac{1 - e^{-a\tau}}{a}, \qquad A(t, T) = \exp\!\left[\big(B_0(t,
   $$\alpha(t, T) = \sum_{i=1}^n \sigma_i(t, T)\int_t^T \sigma_i(t, u)\,du.$$
   HJM automatically matches today's initial forward curve $f(0, T)$ and supports multi-factor curve deformations, at the cost that $r_t$ is generally **non-Markovian** (recombining trees fail; Monte Carlo is required).
 
+### Desirable Features of a Term-Structure Model & State-Price Deflators (2019 CM2 Ch. 18.2 & 18.5)
+
+- **Six Desirable Characteristics (frequently asked as a 4–6 mark list):** (1) **Arbitrage-free**; (2) **positive interest rates** (though negative yields appeared in EUR/JPY post-2014); (3) **mean-reverting** short rate; (4) **realistic yield-curve dynamics** (non-parallel twists/shifts, requiring $\ge 2$ factors); (5) **fits today's observed yield curve** cleanly; (6) **tractable / fast to calibrate** and price derivatives.
+- **State-Price Deflator Bond Valuation:** Under the real-world measure $\mathbb{P}$, any default-free ZCB satisfies $B(t, T) = \dfrac{1}{A_t}\,\mathbb{E}_{\mathbb{P}}[A_T \mid \mathcal{F}_t]$, where $A_t = B_t^{-1}\frac{d\mathbb{Q}}{d\mathbb{P}}\big|_{\mathcal{F}_t}$ is the state-price deflator (so $A_t B(t, T)$ is a $\mathbb{P}$-martingale).
+
 ---
 
-## 5.2 Credit Risk Models (UCT Ch. 16)
+## 5.2 Credit Risk Models (2019 CM2 Ch. 19)
 
 Credit risk arises when a borrower fails to make promised coupon or principal payments. Credit events include bankruptcy, missed payment, restructuring, and credit-rating downgrade. Two modelling paradigms dominate A214:
 

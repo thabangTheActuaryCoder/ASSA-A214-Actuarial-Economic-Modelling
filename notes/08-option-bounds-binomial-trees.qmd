@@ -1,14 +1,14 @@
 # Arbitrage, Option Bounds & Binomial Lattices {#sec-binomial-options}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 5.1 – 5.2 (Part of Option Theory, 30%) · **UCT BUS4028F:** Ch. 10 (Derivatives), Ch. 12 (Binomial Model) & Ch. 14b (5-Step Method in Discrete Time) · **Slides:** [L08 PDF](slides-pdf/L08_Option_Bounds_Binomial_Trees.pdf)
+**2027 ASSA Syllabus:** 5.1 – 5.2 (Part of Option Theory, 30%) · **2019 CM2 CMP:** Ch. 12, 14 & 16 · **Slides:** [L08 PDF](slides-pdf/L08_Option_Bounds_Binomial_Trees.pdf)
 :::
 
-Option Theory carries **30%** of the entire A214 syllabus. Everything rests on one economic principle — **No Arbitrage** — which pins down forward prices, put-call parity, model-free European/American option bounds, and discrete-time binomial tree valuation via **risk-neutral pricing** and the **UCT 5-Step Method** [@hull2022options; @bjork2020arbitrage].
+Option Theory carries **30%** of the entire A214 syllabus. Everything rests on one economic principle — **No Arbitrage** — which pins down forward prices, put-call parity, model-free European/American option bounds, and discrete-time binomial tree valuation via **risk-neutral pricing** and the **5-Step Martingale Method** [@hull2022options; @bjork2020arbitrage].
 
 ---
 
-## 8.1 Forwards, Put–Call Parity & Model-Free Option Bounds (UCT Ch. 10)
+## 8.1 Forwards, Put–Call Parity & Model-Free Option Bounds (2019 CM2 Ch. 12)
 
 ### Forward Pricing by Replicating Portfolios (CM2A April 2025 Q6!)
 
@@ -32,7 +32,7 @@ $$c_t + K e^{-r(T - t)} = p_t + S_t e^{-q(T - t)} \qquad (\text{and } c_t + K e^
 Identical payoffs in every state imply identical prices at time $t$. $\square$
 
 ::: {.callout-tip}
-## Recurring Exam Strategy — Arbitrage Table (BUS4028F 2025 Test 2 Q3!)
+## Recurring Exam Strategy — Arbitrage Table (ASSA A214 / CM2A Classic!)
 If $c_0 + K e^{-rT} \neq p_0 + S_0 e^{-qT}$, **buy the cheaper side and sell the more expensive side**:
 - If $c_0 + K e^{-rT} > p_0 + S_0 e^{-qT}$: **Sell** the call, **buy** the put, **buy** $e^{-qT}$ shares, and **borrow** $K e^{-rT}$ at rate $r$. You pocket immediate riskless cash $(c_0 + K e^{-rT}) - (p_0 + S_0 e^{-qT}) > 0$ at $t=0$, and net cashflow at $T$ is **identically zero** whether $S_T > K$ or $S_T \leq K$!
 :::
@@ -48,9 +48,20 @@ If $c_0 + K e^{-rT} \neq p_0 + S_0 e^{-qT}$, **buy the cheaper side and sell the
 
 *(Note: If the share **does** pay a large discrete dividend, an American call **may** be exercised early immediately before the ex-dividend date!)*
 
+### Six Factors Affecting Option Prices (2019 CM2 Ch. 12.3)
+
+| Factor Increasing ($\uparrow$) | European Call ($c$) | European Put ($p$) | American Call ($C$) | American Put ($P$) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Spot Share Price $S_t$** | $+$ | $-$ | $+$ | $-$ |
+| **Strike Price $K$** | $-$ | $+$ | $-$ | $+$ |
+| **Time to Maturity $\tau = T - t$** | $+$ *(if $q=0$)* | **?** *(ambiguous if deep ITM!)* | $+$ | $+$ |
+| **Volatility $\sigma$** | $+$ | $+$ | $+$ | $+$ |
+| **Risk-Free Rate $r$** | $+$ | $-$ | $+$ | $-$ |
+| **Dividends $q$ / $D$** | $-$ | $+$ | $-$ | $+$ |
+
 ---
 
-## 8.2 The Recombining Binomial Model & Risk-Neutral Pricing (UCT Ch. 12)
+## 8.2 The Recombining Binomial Model & Risk-Neutral Pricing (2019 CM2 Ch. 14)
 
 Over each time step $\Delta t$, the share moves from $S$ to $S u$ (up) or $S d$ (down), while risk-free cash grows by $e^{r\Delta t}$ (requiring no-arbitrage condition $d < e^{r\Delta t} < u$).
 
@@ -64,6 +75,14 @@ and substituting into $V_0 = \phi S + \psi$ gives the **risk-neutral valuation f
 $$V_0 = e^{-r\Delta t}\big[q V_u + (1 - q)V_d\big] = e^{-r\Delta t}\,\mathbb{E}_{\mathbb{Q}}[V_{\Delta t}], \qquad \text{where } q = \frac{e^{r\Delta t} - d}{u - d} \in (0, 1).$$
 
 Notice that the **real-world up-probability $p$ disappears completely** from the option price!
+
+### $n$-Period Closed Form & Calibrating $u, d$ to Volatility $\sigma$ (2019 CM2 Ch. 14.4 & 14.6)
+
+- **$n$-Period Recombining European Call Formula:** Letting $a$ be the smallest integer such that $S_0 u^a d^{n-a} > K$:
+  $$c_0 = e^{-rn\Delta t}\sum_{k=a}^{n}\binom{n}{k} q^k (1 - q)^{n-k}\big(S_0 u^k d^{n-k} - K\big).$$
+- **Matching Continuous-Time GBM Volatility $\sigma$:** To make an $n$-step binomial tree converge to Black–Scholes as $\Delta t \to 0$, match the first two moments of $\ln(S_{t+\Delta t}/S_t)$:
+  - **Cox–Ross–Rubinstein (CRR):** $u = e^{\sigma\sqrt{\Delta t}},\quad d = e^{-\sigma\sqrt{\Delta t}} = 1/u$ (symmetric, recombining!).
+  - **Jarrow–Rudd (Equal-Probability):** $u = \exp\!\big((r - \tfrac{1}{2}\sigma^2)\Delta t + \sigma\sqrt{\Delta t}\big),\quad d = \exp\!\big((r - \tfrac{1}{2}\sigma^2)\Delta t - \sigma\sqrt{\Delta t}\big)$ (gives $q \approx \frac{1}{2}$!).
 
 ### American Options on a Binomial Tree
 
@@ -81,9 +100,9 @@ $$V_{\text{Amer}}(t, S) = \max\!\Big(\underbrace{\text{Intrinsic}(S)}_{\text{Exe
 
 ---
 
-## 8.3 The UCT 5-Step Method in Discrete Time (UCT Ch. 14b)
+## 8.3 The 5-Step Martingale Method in Discrete Time (2019 CM2 Ch. 16)
 
-UCT BUS4028F Chapter 14 unifies discrete-time and continuous-time derivative pricing through the **5-Step Martingale Method**. Memorising these 5 steps unlocks full marks on both binomial proofs and Black–Scholes derivations:
+ASSA A214 Syllabus 5.2 (2019 CM2 Ch. 16) unifies discrete-time and continuous-time derivative pricing through the **5-Step Martingale Method**. Memorising these 5 steps unlocks full marks on both binomial proofs and Black–Scholes derivations:
 
 1. **Discounted Price Process:** Define the discounted share price $Z_t = B_t^{-1} S_t = e^{-rt} S_t$ using the cash account $B_t = e^{rt}$ as numéraire.
 2. **Find the Equivalent Martingale Measure $\mathbb{Q}$:** Choose node probabilities $q$ so that $Z_t$ is a $\mathbb{Q}$-martingale: $\mathbb{E}_{\mathbb{Q}}[Z_{t+1} \mid \mathcal{F}_t] = Z_t \iff q = \frac{e^{r\Delta t} - d}{u - d}$.

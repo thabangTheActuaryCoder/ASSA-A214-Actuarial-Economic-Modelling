@@ -1,7 +1,7 @@
 # Ruin Theory & Reinsurance Optimisation {#sec-ruin-theory}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 4.1 (Part of Liability Valuations, 20%) · **UCT BUS4028F:** Ch. 17 (Ruin Theory) · **Slides:** [L06 PDF](slides-pdf/L06_Ruin_Theory.pdf)
+**2027 ASSA Syllabus:** 4.1 (Part of Liability Valuations, 20%) · **2019 CM2 CMP:** Ch. 20 (Ruin Theory) · **Slides:** [L06 PDF](slides-pdf/L06_Ruin_Theory.pdf)
 :::
 
 Ruin theory models the solvency dynamics of a general insurer's surplus over time. Rather than looking at a single static one-year loss, the **Cramér–Lundberg classical surplus process** tracks continuous premium inflow against random claim arrivals to bound the probability of insolvency and optimise **proportional** versus **excess-of-loss (XoL)** reinsurance [@dickson2016insurance].
@@ -10,7 +10,7 @@ Ruin theory models the solvency dynamics of a general insurer's surplus over tim
 
 ## 6.1 The Classical Surplus Process & Ruin Probabilities
 
-Under the classical risk model (UCT BUS4028F Ch. 17 / ASSA A214 Syllabus 4.1), the insurer's surplus at time $t \geq 0$ is:
+Under the classical risk model (ASSA A214 Syllabus 4.1 / 2019 CM2 Ch. 20), the insurer's surplus at time $t \geq 0$ is:
 $$U(t) = U + ct - S(t), \qquad S(t) = \sum_{i=1}^{N(t)} X_i,$$
 where:
 - $U = U(0) \geq 0$ is the **initial surplus (capital)**,
@@ -60,6 +60,19 @@ $$e^{-RU} = \mathbb{E}[e^{-RU(\tau)} \mid \text{ruin}]\psi(U) + \mathbb{E}[e^{-R
    $$\psi(U) = \frac{1}{1 + \theta} e^{-RU}, \qquad \text{with } \psi(0) = \frac{1}{1 + \theta} \text{ (universal for ALL claim distributions!)}.$$
 2. **Upper Bound on $R$ (Quadratic Taylor Approximation):** Expanding $M_X(R) = 1 + m_1 R + \frac{1}{2}m_2 R^2 + \dots > 1 + m_1 R + \frac{1}{2}m_2 R^2$ gives:
    $$R < \frac{2\theta m_1}{m_2} \qquad \text{(useful both as a sanity check and as a starting guess for Newton–Raphson!)}.$$
+
+### Effect of Changing Parameters on $R$, $\psi(U)$ & $\psi(U, t)$ (2019 CM2 Ch. 20.4)
+
+A classic recurring exam & MCQ topic in **2019 CM2 Chapter 20.4** tests how each parameter shift moves the adjustment coefficient $R$, infinite-time ruin $\psi(U)$, and finite-time ruin $\psi(U, t)$ [@acted2019cm2]:
+
+| Parameter Change (Increasing $\uparrow$) | Effect on $R$ | Effect on $\psi(U)$ | Effect on $\psi(U, t)$ | Actuarial Mechanism |
+| :--- | :---: | :---: | :---: | :--- |
+| **Initial surplus $U \uparrow$** | Unchanged | $\downarrow$ (decays $\le e^{-RU}$) | $\downarrow$ | Larger initial buffer against early adverse fluctuations |
+| **Security loading $\theta \uparrow$** (or premium $c \uparrow$) | $\uparrow$ | $\downarrow$ | $\downarrow$ | Faster positive drift of surplus $U(t)$ |
+| **Claim arrival rate $\lambda \uparrow$ (holding $\theta$ FIXED)** | **UNCHANGED!** | **UNCHANGED!** | **$\uparrow$** | Because $c = (1+\theta)\lambda m_1$ also scales by $\lambda$, $\lambda$ cancels in $\lambda(M_X(R)-1) = (1+\theta)\lambda m_1 R$! Doubling $\lambda$ simply runs the clock twice as fast: $\psi_{\text{new}}(U, t) = \psi_{\text{old}}(U, 2t) > \psi_{\text{old}}(U, t)$, while $\psi(U)$ is untouched! |
+| **Claim arrival rate $\lambda \uparrow$ (holding $c$ FIXED)** | $\downarrow$ | $\uparrow$ | $\uparrow$ | Reduces effective security loading $\theta = c/(\lambda m_1) - 1$ |
+| **Time horizon $t \uparrow$** | Unchanged | Unchanged | $\uparrow$ (approaches $\psi(U)$) | Longer exposure window; rises fastest at small $t$ |
+| **Monitoring interval $h \uparrow$** (less frequent checks) | Unchanged | $\psi_h(U) \downarrow$ | $\psi_h(U,t) \downarrow$ | Misses intra-period dips below $0$ that later recover |
 
 ---
 

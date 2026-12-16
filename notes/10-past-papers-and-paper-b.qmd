@@ -1,22 +1,41 @@
 # Past-Paper Patterns, MCQ Traps & Paper B Modelling {#sec-past-papers-mcq}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** Complete Exam Synthesis (CM2A + CM2B) · **UCT BUS4028F (2020–2025) & IFoA CM2A/B (2023–2025)** · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf)
+**2027 ASSA Syllabus:** Complete Exam Synthesis (CM2A + CM2B) · **2019 CM2 CMP (Ch. 1–21 & X1–X4) · IFoA CM2A/B (2023–2025)** · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf)
 :::
 
-Knowing the formulas in Chapters 1–9 is only half the battle in **ASSA Subject A214 / IFoA CM2**. Pass marks hover around **60–61%** (with fewer than half of candidates passing each diet: e.g. 483/1,012 in CM2A April 2025 and 661/1,426 in CM2A September 2024), and the difference between a 56% fail and a 72% pass comes down to **spotting examiner traps, adapting textbook models to unfamiliar twists, and crushing Paper B Excel/Python implementation** [@ifoa_cm2_reports; @uctbus4028f].
+Knowing the formulas in Chapters 1–9 is only half the battle in **ASSA Subject A214 / IFoA CM2**. Pass marks hover around **60–61%** (with fewer than half of candidates passing each diet: e.g. 483/1,012 in CM2A April 2025 and 661/1,426 in CM2A September 2024), and the difference between a 56% fail and a 72% pass comes down to **spotting examiner traps, adapting textbook models to unfamiliar twists, and crushing Paper B Excel/Python implementation** [@ifoa_cm2_reports].
 
 ---
 
-## 10.1 UCT BUS4028F & IFoA CM2A Past-Paper Crosswalk (2020–2025)
+## 10.0 Complete 2019 ActEd CM2 CMP $\leftrightarrow$ 2027 ASSA A214 Crosswalk
+
+Every single chapter of the **2019 ActEd CM2 Combined Materials Pack (Ch. 1–21)** maps directly into this 10-chapter ASSA A214 book [@acted2019cm2]:
+
+| 2019 CM2 CMP Chapters | 2027 ASSA A214 Book Chapter | Key 2019 CMP Core Reading Coverage |
+| :--- | :---: | :--- |
+| Ch. 1 (EMH), Ch. 2 (Utility), Ch. 3.2 (Behavioural) | **Ch. 1** | Standard-gamble $U(w)$ elicitation, state-dependent utility, Allais paradox |
+| Ch. 3.1 (Stochastic Dominance), Ch. 4 (Risk Measures) | **Ch. 2** | Risk Measure $\leftrightarrow$ Implicit Utility mapping (Ch. 4.2) |
+| Ch. 6 (Portfolio), Ch. 7 (Factors), Ch. 8 (CAPM) | **Ch. 3** | Multi-factor models, Single-Index risk decomposition, CAPM limitations |
+| Ch. 5 (Stochastic Returns), Ch. 9–11 (BM, Itô, GBM) | **Ch. 4** | Fixed vs. Independent Lognormal $S_n$ & $A_n$ variance recurrence (Ch. 5) |
+| Ch. 18 (Term Structure), Ch. 19 (Credit Risk) | **Ch. 5** | 6 desirable term-structure properties, state-price deflator bonds, JLT |
+| Ch. 20 (Ruin Theory) | **Ch. 6** | Parameter sensitivity table & $\lambda$-invariance of $R, \psi(U)$ (Ch. 20.4) |
+| Ch. 21 (Run-Off Triangles) | **Ch. 7** | Grossing-up factors, IACL, ACPC, BF & deterministic caveats |
+| Ch. 12 (Derivatives), Ch. 14 (Binomial), Ch. 16 (5-Step Discrete) | **Ch. 8** | 6 option-price factor signs, CRR/Jarrow–Rudd calibration, $n$-step closed form |
+| Ch. 13 (Greeks), Ch. 15 (Black–Scholes), Ch. 17 (5-Step Cont.) | **Ch. 9** | 5-step with continuous dividends $q$ (Ch. 17.3), implied vol & skew (Ch. 15.4) |
+| Assignments X1–X4 & Past Exam Synthesis | **Ch. 10** | 10 Examiner Golden Rules, Paper B checklist, 10 MCQ drills |
+
+---
+
+## 10.1 ASSA A214 / IFoA CM2A Past-Paper Crosswalk (2020–2025)
 
 | Exam Paper | High-Yield Questions & Tested Twist | Mapped Chapter | Chief Examiner Diagnostic |
 | :--- | :--- | :---: | :--- |
 | **CM2A Apr 2025** | Q1 Power utility $U(w)=w^\alpha/\alpha$, solve $\alpha$ from $A(2500)$; Q2 Insurability/moral hazard/adverse selection; Q3 Short vs forward rates; Q4 **Inflation-Adjusted Chain Ladder**; Q5 Compound Poisson MGF & $R$; Q6 Forward proof with $q$; Q7 Brownian martingale proof; **Q8 Additive constant-step binomial tree** | Ch. 1, 2, 5, 6, 7, 8, 4 | **Q8 hardest on paper:** candidates used constant $q$ instead of node-dependent $q(S)$. On Q4, candidates inflated cumulative instead of real incremental claims. |
 | **CM2A Sep 2024** | Q1 **Normal VaR & exact TailVaR proof**; **Q2 Merton default prob & equity/debt impact**; Q5 Quadratic utility $A(w), R(w)$; Q6 2-asset MVP for $\rho=0$ and $\rho=+1$ (shorting gives $V_P=0$!); Q7 Closed-book ruin (no premiums); Q8 Risky ZCB $(100-L)e^{-r}$; Q9 Piecewise capital-floor utility; Q10 Put–call parity | Ch. 2, 5, 1, 3, 6, 8 | **Q2 hardest on paper:** early algebra fine, but weak economic interpretation of how $\sigma_V$ shifts value from debt to equity. On Q9, forgot to check $w < x$ region! |
-| **BUS4028F 2025 Test 1 & 2** | EMH weak/strong tests & excessive volatility; Sisters A/B/C risk attitudes; 2-asset Lagrangian & CAPM SML; Ornstein–Uhlenbeck integrating factor Itô proof; Forward + Put–Call parity arbitrage table | Ch. 1, 3, 4, 8 | Always state **both** the exact no-arbitrage trade *and* show the terminal payoff table for $S_T > K$ and $S_T \leq K$. |
-| **BUS4028F 2024 Test 1** | Friday–Monday vs. published accounts EMH violations; Joint hypothesis problem; Exponential utility $U(w)=-e^{-10^{-4}w}$ optimal risky allocation (CARA wealth independence) | Ch. 1 | Explicitly explain *why* $-e^{-aw_0}$ factors out when proving CARA wealth independence. |
-| **BUS4028F 2020–2022 Exams** | Kahneman–Tversky Prospect Theory two-scenario choice; Lognormal critiques vs empirical returns; 5-step continuous martingale replication; Greeks & Delta-Gamma hedging | Ch. 1, 4, 9 | For Prospect Theory, distinguish **convexity over losses** (risk-seeking) from **concavity + loss aversion over gains** (risk-averse). |
+| **A214 / CM2A Style (2025)** | EMH weak/strong tests & excessive volatility; Sisters A/B/C risk attitudes; 2-asset Lagrangian & CAPM SML; Ornstein–Uhlenbeck integrating factor Itô proof; Forward + Put–Call parity arbitrage table | Ch. 1, 3, 4, 8 | Always state **both** the exact no-arbitrage trade *and* show the terminal payoff table for $S_T > K$ and $S_T \leq K$. |
+| **A214 / CM2A Style (2024)** | Friday–Monday vs. published accounts EMH violations; Joint hypothesis problem; Exponential utility $U(w)=-e^{-10^{-4}w}$ optimal risky allocation (CARA wealth independence) | Ch. 1 | Explicitly explain *why* $-e^{-aw_0}$ factors out when proving CARA wealth independence. |
+| **A214 / CM2A Style (2020–2022)** | Kahneman–Tversky Prospect Theory two-scenario choice; Lognormal critiques vs empirical returns; 5-step continuous martingale replication; Greeks & Delta-Gamma hedging | Ch. 1, 4, 9 | For Prospect Theory, distinguish **convexity over losses** (risk-seeking) from **concavity + loss aversion over gains** (risk-averse). |
 
 ---
 
@@ -66,7 +85,7 @@ Just like A211, A214 multiple-choice and short directional questions recycle **e
 
 ---
 
-## 10.5 Eight Interactive A214 MCQ & Directional Drills (With Distractor Autopsies)
+## 10.5 Ten Interactive A214 / CM2 MCQ & Directional Drills (With Distractor Autopsies)
 
 Test yourself on each question first, then expand the solution to inspect the exact trap and distractor autopsy.
 
@@ -192,6 +211,37 @@ Which of the following statements about European and American options on a **non
 **Correct Answer: C (TRUE).**
 - For $q = 0, r > 0$, $C_t \geq c_t \geq S_t - K e^{-r\tau} > S_t - K$, so immediate exercise destroys both time value and interest on the strike; early exercise is never optimal and $C_t = c_t$.
 - *Why the others are FALSE:* **A:** Deep ITM European puts ($S \to 0$) trade near $K e^{-r\tau}$, which *rises* toward $K$ as time passes $\implies \Theta_p = +rKe^{-r\tau} > 0$! **B:** Put Gamma equals Call Gamma and is strictly **positive** ($\Gamma_p = \Gamma_c > 0$). **D:** Higher $r$ reduces $K e^{-r\tau}$, lowering put value ($\rho_p < 0$).
+:::
+
+### Drill 9 — Ruin Theory $\lambda$-Invariance Trap (2019 CM2 Ch. 20.4)
+Under a classical Compound Poisson surplus model with fixed initial surplus $U > 0$ and fixed positive security loading $\theta > 0$ (so $c = (1+\theta)\lambda m_1$), the insurer's business volume doubles — doubling the Poisson claim arrival rate from $\lambda$ to $2\lambda$ while keeping the individual claim distribution $X$ and loading $\theta$ unchanged. What happens to the adjustment coefficient $R$, ultimate ruin probability $\psi(U)$, and 1-year finite-time ruin probability $\psi(U, 1)$?
+
+- **A.** $R$ decreases; both $\psi(U)$ and $\psi(U, 1)$ increase.
+- **B.** $R$ is unchanged; $\psi(U)$ is unchanged; $\psi(U, 1)$ increases.
+- **C.** $R$ doubles; both $\psi(U)$ and $\psi(U, 1)$ decrease.
+- **D.** $R$ is unchanged; both $\psi(U)$ and $\psi(U, 1)$ are unchanged.
+
+::: {.callout-tip collapse="true"}
+## Reveal Solution & Distractor Autopsy — Drill 9
+**Correct Answer: B.**
+- In $\lambda\big(M_X(R) - 1\big) = (1+\theta)\lambda m_1 R$, $\lambda$ **cancels completely**! Hence both $R$ and ultimate ruin $\psi(U)$ are **strictly independent of $\lambda$** when $\theta$ is fixed.
+- However, doubling $\lambda$ runs calendar time twice as fast: $\psi_{\text{new}}(U, 1) = \psi_{\text{old}}(U, 2) > \psi_{\text{old}}(U, 1)$, so finite-time ruin **increases**!
+- *Distractor autopsy:* **A** confuses holding $\theta$ fixed with holding *cash premium* $c$ fixed; **D** forgets that finite-time $\psi(U, t)$ depends on expected claim count $\lambda t$.
+:::
+
+### Drill 10 — Risk Measure $\leftrightarrow$ Implicit Utility Function (2019 CM2 Ch. 4.2)
+An institutional investor evaluates portfolios solely by maximising expected return while minimising **downside semi-variance below the mean** $\operatorname{DSV}(\mu)$. According to the 2019 CM2 Core Reading, which utility function corresponds to this decision criterion?
+
+- **A.** Quadratic utility over the entire return domain.
+- **B.** A discontinuous step (state-dependent) utility function at $\mu$.
+- **C.** A utility function that is **quadratic below $\mu$** and **linear above $\mu$**.
+- **D.** An exponential utility function $-e^{-aw}$ for all $w \in \mathbb{R}$.
+
+::: {.callout-tip collapse="true"}
+## Reveal Solution & Distractor Autopsy — Drill 10
+**Correct Answer: C.**
+- Minimising downside semi-variance below $\mu$ penalises quadratic shortfalls below $\mu$ (risk-averse, concave quadratic utility) while giving **zero weight to variability above $\mu$** (risk-neutral, linear utility above $\mu$).
+- *Distractor autopsy:* **A** corresponds to full *variance*; **B** corresponds to *shortfall probability* $P(R < L)$.
 :::
 
 ### Python Verification Lab — Ch. 10 Instant Audit of All Numerical Drills

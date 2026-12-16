@@ -1,7 +1,7 @@
 # Run-Off Triangles & Benefit Guarantees {#sec-runoff-guarantees}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 4.2 – 4.3 (Part of Liability Valuations, 20%) · **UCT BUS4028F:** Ch. 18 (Run-Off Triangles) & Stochastic Guarantee Valuation · **Slides:** [L07 PDF](slides-pdf/L07_RunOff_Triangles_Guarantees.pdf)
+**2027 ASSA Syllabus:** 4.2 – 4.3 (Part of Liability Valuations, 20%) · **2019 CM2 CMP:** Ch. 21 (Run-Off Triangles) · **Slides:** [L07 PDF](slides-pdf/L07_RunOff_Triangles_Guarantees.pdf)
 :::
 
 Because general insurance claims can take years to report and settle (**IBNR** — Incurred But Not Reported, and **RBNS** — Reported But Not Settled), actuaries project unpaid liabilities using **run-off triangles**. This chapter masters all four A214 reserving methods — Basic Chain Ladder, Inflation-Adjusted Chain Ladder (**CM2A April 2025 Q4**), Average Cost Per Claim (ACPC), and Bornhuetter–Ferguson — alongside **option-pricing and stochastic simulation of life insurance benefit guarantees**.
@@ -19,7 +19,7 @@ A run-off triangle organises claims by **origin (accident/underwriting) year** $
 
 ---
 
-## 7.2 The Four Core Reserving Methods (UCT Ch. 18)
+## 7.2 The Four Core Reserving Methods (2019 CM2 Ch. 21)
 
 ### 1. Basic Chain Ladder (BCL)
 
@@ -28,6 +28,7 @@ $$f_j = \frac{\sum_{i=0}^{n-j-1} C_{i,\,j+1}}{\sum_{i=0}^{n-j-1} C_{i,j}} \qquad
 Each origin year's latest cumulative claim is projected to ultimate: $\hat{C}_{i,n} = C_{i,\,n-i}\prod_{j=n-i}^{n-1} f_j$.
 
 - **Core Assumptions:** (i) Claims from the first origin year are **fully run off** by development year $n$ (no tail beyond $n$); (ii) the **development pattern** (proportional claim emergence by lag) is constant across origin years; (iii) **claims inflation** has been stable across past calendar years and will continue at the same rate in the future.
+- **Grossing-Up Factors (2019 CM2 Ch. 21.1):** An equivalent alternative to link ratios estimates the proportion of ultimate claims paid by development year $j$ directly as $p_j = 1 / \prod_{k=j}^{n-1} f_k$, so $\hat{C}_{i,n} = C_{i, n-i} / p_{n-i}$. Statistical reserving caveats (CM2 Ch. 21): deterministic triangles yield point estimates only (no reserve variance/quantiles without Mack or bootstrap methods) and fail if mix of business, case-reserving philosophy, or settlement speed changes!
 
 ### 2. Inflation-Adjusted Chain Ladder (IACL — CM2A April 2025 Q4!)
 

@@ -1,7 +1,7 @@
 # Mean–Variance Portfolio Theory, CAPM & Factor Models {#sec-portfolio-capm}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 3.1 – 3.3 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 4 (Portfolio Theory), Ch. 5 (Models of Asset Returns) & Ch. 6 (Asset Pricing Models) · **Slides:** [L03 PDF](slides-pdf/L03_Portfolio_Theory_CAPM_Factors.pdf)
+**2027 ASSA Syllabus:** 3.1 – 3.3 (Part of Asset Valuations, 30%) · **2019 CM2 CMP:** Ch. 6, 7 & 8 · **Slides:** [L03 PDF](slides-pdf/L03_Portfolio_Theory_CAPM_Factors.pdf)
 :::
 
 Modern Portfolio Theory (Markowitz, 1952) formalises diversification as a constrained quadratic optimisation problem, while the **Capital Asset Pricing Model (CAPM)** and **Multi-Factor / Arbitrage Pricing Theory (APT)** link a security's expected return strictly to its non-diversifiable systematic risk [@markowitz1952portfolio].
@@ -78,7 +78,7 @@ Multiplying both sides by $(\sigma_{iM} - \sigma_M^2)/\sigma_M$ gives $E_i - E_M
 
 ---
 
-## 3.3 Single-Index & Multi-Factor Models (UCT Ch. 5)
+## 3.3 Single-Index & Multi-Factor Models (2019 CM2 Ch. 7)
 
 To avoid estimating $\frac{N(N-1)}{2}$ pairwise covariances (e.g. $4\,950$ covariances for $N=100$ stocks), **factor models** express returns via common risk drivers.
 

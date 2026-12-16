@@ -1,10 +1,34 @@
 # Stochastic Asset Models, Brownian Motion & Itô Calculus {#sec-stochastic-ito}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 3.4 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 7 (Brownian Motion & Martingales), Ch. 8 (Stochastic Calculus & Itô Processes) & Ch. 9 (Stochastic Models of Security Prices) · **Slides:** [L04 PDF](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)
+**2027 ASSA Syllabus:** 3.4 (Part of Asset Valuations, 30%) · **2019 CM2 CMP:** Ch. 5, 9, 10 & 11 · **Slides:** [L04 PDF](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)
 :::
 
-Continuous-time financial mathematics replaces discrete returns with stochastic differential equations (SDEs) driven by **standard Brownian motion**. Because Brownian sample paths are continuous everywhere yet differentiable *nowhere* (infinite first variation, finite quadratic variation), ordinary calculus breaks down and must be replaced by **Itô's Lemma** [@bjork2020arbitrage; @hull2022options].
+Asset modelling in A214 / CM2 spans both **discrete-time stochastic interest-rate return models** (2019 CM2 Chapter 5) and **continuous-time stochastic differential equations (SDEs)** driven by **standard Brownian motion** (2019 CM2 Chapters 9–11). Because Brownian sample paths are continuous everywhere yet differentiable *nowhere* (infinite first variation, finite quadratic variation), ordinary calculus breaks down and must be replaced by **Itô's Lemma** [@acted2019cm2; @bjork2020arbitrage; @hull2022options].
+
+---
+
+## 4.0 Discrete-Time Stochastic Investment Returns (2019 CM2 Ch. 5)
+
+Before moving to continuous time, **2019 CM2 Chapter 5** examines multi-year accumulation when annual effective investment returns $i_1, i_2, \dots, i_n$ are random variables:
+
+1. **Fixed-Rate (Dependent) Model:** One random rate $i$ is drawn at $t=0$ and applies for all $n$ years: $S_n = P(1+i)^n$. By Jensen's Inequality (since $x \mapsto (1+x)^n$ is strictly convex for $n > 1$), $\mathbb{E}[(1+i)^n] > (1 + \mathbb{E}[i])^n$ — **evaluating at the mean rate always understates the mean accumulation!**
+2. **Independent Varying-Rate Model:** Annual returns $i_1, \dots, i_n$ are i.i.d. with mean $\mathbb{E}[i_t] = j$ and variance $\operatorname{Var}(i_t) = s^2$:
+   - **Lump Sum ($S_n = \prod_{t=1}^n (1 + i_t)$ per R1 invested):**
+     $$\mathbb{E}[S_n] = (1 + j)^n, \qquad \operatorname{Var}(S_n) = \big[(1 + j)^2 + s^2\big]^n - (1 + j)^{2n}.$$
+   - **Level Annual Investment of R1 at Start of Each Year ($A_n = \sum_{t=1}^n \prod_{k=t}^n (1 + i_k)$):**
+     $$\mathbb{E}[A_n] = \ddot{s}_{\overline{n}|j} = (1+j)\frac{(1+j)^n - 1}{j},$$
+     and the second moment satisfies the exact recurrence ($A_0 = 0$, $m_2 = (1+j)^2 + s^2$):
+     $$\mathbb{E}[A_n^2] = m_2\Big(1 + 2\,\mathbb{E}[A_{n-1}] + \mathbb{E}[A_{n-1}^2]\Big), \qquad \operatorname{Var}(A_n) = \mathbb{E}[A_n^2] - \big(\mathbb{E}[A_n]\big)^2.$$
+3. **Independent Lognormal Model:** If $\ln(1 + i_t) \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(\mu, \sigma^2)$, then $1+j = e^{\mu + \frac{1}{2}\sigma^2}$, $s^2 = e^{2\mu + \sigma^2}(e^{\sigma^2} - 1)$, and the $n$-year lump sum is **exactly lognormal**:
+   $$\ln S_n = \sum_{t=1}^n \ln(1 + i_t) \sim \mathcal{N}(n\mu,\; n\sigma^2).$$
+
+::: {.callout-tip}
+## Worked Example 4.0 (2019 CM2 Ch. 5 — Independent Lognormal Lump Sum vs. Regular Savings)
+Suppose annual accumulation factors satisfy $1 + i_t \stackrel{\text{i.i.d.}}{\sim} \text{LogNormal}(\mu = 0.06,\, \sigma = 0.12)$ over $n = 5$ years ($j = 6.9509\%$, $s = 12.8805\%$):
+- **Single R1,000 lump sum:** $\mathbb{E}[S_5] = \text{R}1\,399.34$, $\text{SD}(S_5) = \text{R}382.34$, and $P(S_5 > 1500) = 1 - \Phi\!\left(\frac{\ln(1.5)-0.30}{0.12\sqrt{5}}\right) = \mathbf{34.71\%}$.
+- **R1,000 invested at the start of each year:** $\mathbb{E}[A_5] = \text{R}6\,144.45$ and $\text{SD}(A_5) = \text{R}1\,139.46$ (verified in the Python lab below!).
+:::
 
 ---
 
@@ -70,7 +94,7 @@ $$d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + dX_t\,dY_t.$$
    $$S_t = S_0 \exp\!\left[\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma B_t\right], \qquad \ln\!\left(\frac{S_t}{S_0}\right) \sim \mathcal{N}\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t,\; \sigma^2 t\right).$$
    Notice the crucial **convexity / Itô correction** $-\frac{1}{2}\sigma^2$: the mean is $\mathbb{E}[S_t] = S_0 e^{\mu t}$, whereas the median is $S_0 e^{(\mu - \frac{1}{2}\sigma^2)t} < \mathbb{E}[S_t]$!
 
-2. **Ornstein–Uhlenbeck (Mean-Reverting) Process (BUS4028F 2025 Test 2 Q1!):**
+2. **Ornstein–Uhlenbeck (Mean-Reverting) Process (ASSA A214 / CM2A Classic!):**
    $$dX_t = \alpha(\theta - X_t)\,dt + \sigma\,dB_t \qquad (\alpha > 0).$$
    Apply Itô's Lemma to the integrating-factor transform $Y_t = e^{\alpha t} X_t$:
    $$d(e^{\alpha t} X_t) = \alpha e^{\alpha t} X_t\,dt + e^{\alpha t}\big[\alpha(\theta - X_t)\,dt + \sigma\,dB_t\big] = \alpha\theta e^{\alpha t}\,dt + \sigma e^{\alpha t}\,dB_t.$$
@@ -79,11 +103,11 @@ $$d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + dX_t\,dY_t.$$
 
 ---
 
-## 4.3 Lognormal Model, Empirical Critiques & the Wilkie Model (UCT Ch. 9)
+## 4.3 Lognormal Model, Empirical Critiques & the Wilkie Model (2019 CM2 Ch. 11)
 
 ### Limitations of GBM for Real Equity Prices
 
-While GBM guarantees **limited liability** ($S_t > 0$), multiplicative scale-invariance, and tractable option pricing, empirical share returns exhibit four well-documented departures (frequently tested in BUS4028F essay questions):
+While GBM guarantees **limited liability** ($S_t > 0$), multiplicative scale-invariance, and tractable option pricing, empirical share returns exhibit four well-documented departures (frequently tested in ASSA A214 / CM2A essay questions):
 
 1. **Fat tails (leptokurtosis) & negative skewness:** Extreme crashes occur far more frequently than predicted by a Normal log-return distribution.
 2. **Volatility clustering & stochastic volatility:** Volatility is not constant; calm periods cluster with calm periods and turbulent periods cluster (motivating ARCH/GARCH and Heston models).
@@ -201,4 +225,18 @@ ST = S0 * np.exp((mu - 0.5 * sig**2) * T + sig * np.sqrt(T) * Z)
 
 print(f"Exact  -> E[S_2] = {E_exact:.4f} | Median = {Med_exact:.4f} | P(S_2 > 120) = {P_gt_120:.4%}")
 print(f"MC 200k-> E[S_2] = {ST.mean():.4f} | Median = {np.median(ST):.4f} | P(S_2 > 120) = {(ST > 120).mean():.4%}")
+
+# 2019 CM2 Ch. 5: Independent Lognormal Lump Sum (S_5) & Annual Annuity (A_5)
+mu_d, sig_d, n_yr = 0.06, 0.12, 5
+j_d  = np.exp(mu_d + 0.5 * sig_d**2) - 1
+s2_d = np.exp(2 * mu_d + sig_d**2) * (np.exp(sig_d**2) - 1)
+ES5  = 1000 * (1 + j_d)**n_yr
+SDS5 = 1000 * np.sqrt(((1 + j_d)**2 + s2_d)**n_yr - (1 + j_d)**(2 * n_yr))
+P_S5 = 1 - norm.cdf((np.log(1.5) - n_yr * mu_d) / (np.sqrt(n_yr) * sig_d))
+
+EA, EA2, m2 = 0.0, 0.0, (1 + j_d)**2 + s2_d
+for _ in range(n_yr):
+    EA, EA2 = (1 + j_d) * (1 + EA), m2 * (1 + 2 * EA + EA2)
+print(f"\nCM2 Ch.5 Lump Sum S5 -> E = R{ES5:,.2f} | SD = R{SDS5:,.2f} | P(S5>1500) = {P_S5:.4%}")
+print(f"CM2 Ch.5 Annuity  A5 -> E = R{1000*EA:,.2f} | SD = R{1000*np.sqrt(EA2 - EA**2):,.2f}")
 ```

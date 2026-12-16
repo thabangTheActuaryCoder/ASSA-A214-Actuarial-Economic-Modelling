@@ -1,16 +1,16 @@
 # Efficient Markets & Expected Utility Theory {#sec-emh-utility}
 
 ::: {.chapter-meta}
-**2027 ASSA Syllabus:** 1.1 – 1.2 (10%) · **UCT BUS4028F:** Ch. 1 (EMH) & Ch. 2 (Utility Theory) · **Slides:** [L01 PDF](slides-pdf/L01_EMH_Utility_Theory.pdf)
+**2027 ASSA Syllabus:** 1.1 – 1.2 (10%) · **2019 CM2 CMP:** Ch. 1, 2 & 3.2 · **Slides:** [L01 PDF](slides-pdf/L01_EMH_Utility_Theory.pdf)
 :::
 
-Financial economics begins with two foundational pillars: how **markets aggregate information** into prices (the Efficient Markets Hypothesis and behavioural critiques) and how **rational agents rank uncertain wealth** (Expected Utility Theory). Together, these two chapters account for roughly 10% of the A214 / CM2A paper and appear almost every year in Section A of UCT BUS4028F tests.
+Financial economics begins with two foundational pillars: how **markets aggregate information** into prices (the Efficient Markets Hypothesis and behavioural critiques) and how **rational agents rank uncertain wealth** (Expected Utility Theory). Together, these two chapters account for roughly 10% of the A214 / CM2A paper and are frequently tested in ASSA A214 / CM2A Paper A.
 
 ---
 
 ## 1.1 The Efficient Markets Hypothesis (EMH)
 
-An **informationally efficient market** is one in which asset prices *fully and instantaneously* reflect all relevant available information [@fama1970emh]. Following Fama (1970) and UCT BUS4028F Chapter 1, the EMH is nested into three progressively stronger forms according to the information set $\mathcal{I}_t$ reflected in current prices:
+An **informationally efficient market** is one in which asset prices *fully and instantaneously* reflect all relevant available information [@fama1970emh]. Following Fama (1970) and 2019 CM2 Chapter 1, the EMH is nested into three progressively stronger forms according to the information set $\mathcal{I}_t$ reflected in current prices:
 
 | Form of EMH | Information Set $\mathcal{I}_t$ Reflected in Prices | Strategy That Cannot Earn Persistent Abnormal Returns | Typical Empirical Test |
 | :--- | :--- | :--- | :--- |
@@ -26,7 +26,7 @@ Therefore, evidence **against** weak-form efficiency (for example, a exploitable
 
 ### The Joint Hypothesis Problem & Empirical Anomalies
 
-A classic UCT BUS4028F Test 1 question asks why testing the EMH empirically is fundamentally ambiguous:
+A classic ASSA A214 / CM2A exam question asks why testing the EMH empirically is fundamentally ambiguous:
 
 ::: {.callout-note}
 ## Theorem 1.1 (The Joint Hypothesis Problem)
@@ -35,7 +35,7 @@ $$H_0 : (\text{Market is informationally efficient}) \;\land\; (\text{The chosen
 If $H_0$ is rejected, we cannot distinguish whether the market is truly inefficient or whether our benchmark pricing model omitted a genuine risk factor (such as size, liquidity, or distress risk).
 :::
 
-Key empirical challenges covered in UCT BUS4028F Ch. 1 and ASSA A214 Syllabus 1.1:
+Key empirical challenges covered in ASSA A214 Syllabus 1.1 and 2019 CM2 Chapter 1:
 
 1. **Excessive Volatility (Shiller, 1981):** Realised share prices fluctuate far more than the discounted present value of subsequent realised dividends (the *perfect-foresight price* $P_t^*$). Supporters of EMH counter that discount rates are time-varying and dividends are non-stationary.
 2. **Calendar & Microstructure Anomalies:** Day-of-the-week effect (Monday returns lower than Friday returns), January effect (small-cap surge after tax-loss selling), and bid-ask bounce. Note: an anomaly violates EMH *only* if it remains profitable **net of transaction costs, liquidity constraints, and risk adjustments**.
@@ -64,7 +64,7 @@ Under **Prospect Theory**, individuals evaluate outcomes as **gains and losses r
 4. **Probability Weighting:** Small probabilities are **overweighted** ($\pi(p) > p$, explaining lottery tickets and flight insurance), while moderate-to-high probabilities are **underweighted** ($\pi(p) < p$).
 
 ::: {.callout-tip}
-## Recurring Exam Question — BUS4028F 2020 Exam Q1(iv) (Prospect Theory)
+## Recurring Exam Question — Prospect Theory Reference-Point Choice (ASSA A214 / CM2A)
 Miss A measures outcomes relative to current wealth under Prospect Theory:
 
 - **Scenario (a):** *Alternative A:* Certain loss of R10 vs. *Alternative B:* 50% chance of R20 loss, 50% chance of R0.
@@ -136,6 +136,12 @@ $$A(w) = -\frac{U''(w)}{U'(w)} \quad \text{(Absolute Risk Aversion)}, \qquad R(w
 | **Power / Isoelastic** | $\dfrac{w^\gamma - 1}{\gamma}$ ($\gamma < 1, \gamma \neq 0$) | $w > 0$ | $\dfrac{1 - \gamma}{w}$ | $1 - \gamma$ | **DARA**, **CRRA** (gold standard in macro/actuarial models) |
 | **Exponential** | $-e^{-\alpha w}$ ($\alpha > 0$) | $w \in \mathbb{R}$ | $\alpha$ | $\alpha w$ | **CARA**, **IRRA** (tractable for Normal returns & insurance) |
 
+### Construction, State-Dependent Utility & Limitations (2019 CM2 Ch. 2.6–2.8)
+
+- **Constructing $U(w)$ empirically (Standard-Gamble Elicitation):** Anchor two reference wealth levels $w_0 < w_1$ with arbitrary values $U(w_0) = 0$ and $U(w_1) = 1$ (valid since $U$ is unique up to positive affine transformation). For any intermediate wealth $w$, ask the investor for the probability $p$ making them indifferent between $w$ for certain and the lottery $\{w_1 \text{ w.p. } p,\; w_0 \text{ w.p. } 1-p\}$; then $U(w) = p$.
+- **State-Dependent Utility:** When a single smooth function cannot capture an investor's reality across all wealth levels (e.g. breaching a regulatory solvency floor, bankruptcy, or health-state change), a **state-dependent** (piecewise or discontinuous) utility function models the sudden regime change at a threshold $w_{\text{crit}}$.
+- **Core Limitations of Expected Utility Theory:** (i) Real people violate the Independence Axiom (**Allais Paradox** — certainty effect); (ii) difficult to elicit a stable $U(w)$ in practice; (iii) utility varies over time, with inflation, and across decision makers within a firm/pension fund; (iv) assumes wealth is the sole argument of preference (ignoring non-financial goals).
+
 ::: {.callout-warning}
 ## Examiner's Report Traps (CM2A Apr 2025 Q1 & Sep 2024 Q5/Q9)
 1. **Sign error on $A(w)$:** Never forget the leading minus sign in $A(w) = -U''(w)/U'(w)$. For power utility $U(w) = w^\alpha/\alpha$ (CM2A Apr 2025 Q1), $U'(w) = w^{\alpha-1}$, $U''(w) = (\alpha-1)w^{\alpha-2}$, so $A(w) = (1-\alpha)/w$. Given $A(2500) = 0.00032$, we get $\alpha = 1 - 0.00032(2500) = 0.20$.
@@ -147,7 +153,7 @@ $$A(w) = -\frac{U''(w)}{U'(w)} \quad \text{(Absolute Risk Aversion)}, \qquad R(w
 
 ## 1.4 Worked Examples & Visual Intuition
 
-### Example 1.1 (BUS4028F 2024 Test 1 Q2 — Exponential Utility Allocation & Certainty Equivalent)
+### Example 1.1 (ASSA A214 Exam-Style — Exponential Utility Allocation & Certainty Equivalent)
 
 An investor has exponential utility $U(w) = -e^{-aw}$ with $a = 10^{-4}$ and initial wealth $w_0 = \text{R}100\,000$.
 1. **Certainty Equivalent:** If the investor faces a 50/50 gamble yielding final wealth $\text{R}80\,000$ or $\text{R}120\,000$, find $C_W$ and the risk premium $\pi_W$.
@@ -212,7 +218,7 @@ ax1.text(ce - 2, eu + 0.00022, rf"$C_W = \mathrm{{R}}{ce:.2f}\mathrm{{k}}$",
 ax1.text(ew + 1.5, u_ew + 0.00012, r"$U(\mathbb{E}[W])$", fontsize=8.5, color=NAVY)
 ax1.text(ew + 1.5, eu - 0.00012, r"$\mathbb{E}[U(W)]$", fontsize=8.5, color=CRIMSON)
 
-ax1.set_title("Expected Utility & Risk Premium (BUS4028F)", fontsize=10.5, fontweight="bold", color=NAVY)
+ax1.set_title("Expected Utility & Risk Premium (ASSA A214)", fontsize=10.5, fontweight="bold", color=NAVY)
 ax1.set_xlabel("Wealth $w$ (R thousands)")
 ax1.set_ylabel("Utility $U(w)$")
 ax1.set_xlim(60, 140)
@@ -259,7 +265,7 @@ plt.show()
 ```{python}
 import numpy as np
 
-# 1. BUS4028F 2024 Test 1 Q2: Exponential utility U(w) = -exp(-a*w)
+# 1. Exponential utility U(w) = -exp(-a*w) — CARA allocation & CE
 a = 1e-4
 EU_gamble = -0.5 * np.exp(-a * 80_000) - 0.5 * np.exp(-a * 120_000)
 CE = -np.log(-EU_gamble) / a
@@ -277,8 +283,8 @@ U_150 = b * w0 + c * w0**2
 A_150 = -2 * c / (b + 2 * c * w0)
 R_150 = w0 * A_150
 
-print(f"BUS4028F Exp Utility -> CE = R{CE:,.2f} | Risk Premium = R{RP:,.2f}")
-print(f"BUS4028F Optimal Risky Allocation -> x* = R{x_star:,.2f} (independent of w0)")
+print(f"Exp Utility (CARA) -> CE = R{CE:,.2f} | Risk Premium = R{RP:,.2f}")
+print(f"Optimal Risky Allocation -> x* = R{x_star:,.2f} (independent of w0)")
 print(f"CM2A Apr 2025 Q1 -> alpha = {alpha_cm2:.4f} (risk-averse since alpha < 1)")
 print(f"CM2A Sep 2024 Q5 -> U(150) = {U_150:,.1f} | A(150) = {A_150:.6f} | R(150) = {R_150:.4f}")
 ```

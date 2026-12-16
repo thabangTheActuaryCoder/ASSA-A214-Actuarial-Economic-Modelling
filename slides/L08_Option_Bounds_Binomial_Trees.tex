@@ -8,17 +8,17 @@
 \assatitleframe
   {PART IV: OPTION THEORY (30\%) \quad|\quad LECTURE 8 OF 10}
   {Arbitrage, Option Bounds \& Binomial Lattices}
-  {Forwards, Put--Call parity, model-free bounds, recombining \& additive trees, and UCT 5-Step Method (Discrete)}
-  {ASSA A214 Syl 5.1--5.2 \quad|\quad UCT BUS4028F Ch. 10, Ch. 12 \& Ch. 14b}
+  {Forwards, Put--Call parity, model-free bounds, recombining \& additive trees, and 5-Step Martingale Method (Discrete)}
+  {ASSA A214 Syl 5.1--5.2 \quad|\quad 2019 CM2 CMP Ch. 12, 14 \& 16}
   {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Put--Call Parity, Bounds \& Early Exercise \hfill \sylref{Syl 5.1 · UCT Ch. 10}}
+\begin{frame}[t]{Put--Call Parity, Bounds \& Early Exercise \hfill \sylref{Syl 5.1 · 2019 CM2 Ch. 12}}
   \footnotesize
   \begin{block}{No-Arbitrage Pricing Identities (Continuous Dividend Yield $q$)}
     \begin{itemize}
       \item \textbf{Forward Price (CM2A Apr 2025 Q6):} $F_0 = S_0 e^{(r-q)T}$ (prove via Port A: long fwd + $Ke^{-rT}$ cash vs. Port B: $e^{-qT}$ shares reinvesting dividends!).
       \item \textbf{Put--Call Parity (CM2A Sep 2024 Q10):} $c_t + Ke^{-r(T-t)} = p_t + S_t e^{-q(T-t)}$.\\
-      \emph{Arbitrage rule (BUS4028F 2025 Test 2 Q3):} Always buy the cheaper side, sell the pricier side, and prove terminal payoff $= 0$ for both $S_T > K$ and $S_T \le K$.
+      \emph{Arbitrage rule (ASSA A214 / CM2A):} Always buy the cheaper side, sell the pricier side, and prove terminal payoff $= 0$ for both $S_T > K$ and $S_T \le K$.
     \end{itemize}
   \end{block}
   \begin{tabular}{@{}llll@{}}
@@ -33,7 +33,7 @@
   \end{tabular}
 \end{frame}
 
-\begin{frame}[t]{Binomial Model \& UCT 5-Step Method in Discrete Time \hfill \sylref{Syl 5.2 · UCT Ch. 12 \& 14b}}
+\begin{frame}[t]{Binomial Model \& 5-Step Martingale Method in Discrete Time \hfill \sylref{Syl 5.2 · 2019 CM2 Ch. 14 \& 16}}
   \footnotesize
   \begin{block}{The 5-Step Martingale Method (Discrete Time)}
     \begin{enumerate}
@@ -49,7 +49,8 @@
     \textbf{Amer Put:} At $S_d=90$, intrinsic $10.00 > \text{hold } 9.2421$ (early exercise!) $\implies P_0 = \mathbf{4.8643}$.
   \end{exampleblock}
   \begin{alertblock}{Hardest Question Trap --- Additive Binomial Tree (CM2A April 2025 Q8!)}
-    If steps are constant Rands ($S+\Delta_u, S-\Delta_d$), $q(S) = \dfrac{S(e^{r\Delta t}-1)+\Delta_d}{\Delta_u+\Delta_d}$ \textbf{CHANGES AT EVERY NODE}!
+    If steps are constant Rands ($S+\Delta_u, S-\Delta_d$), $q(S) = \dfrac{S(e^{r\Delta t}-1)+\Delta_d}{\Delta_u+\Delta_d}$ \textbf{CHANGES AT EVERY NODE}!\\
+    \textbf{Volatility Calibration (2019 CM2 Ch. 14.6):} CRR: $u = e^{\sigma\sqrt{\Delta t}}, d = 1/u$; Jarrow--Rudd: $u,d = e^{(r-\frac{1}{2}\sigma^2)\Delta t \pm \sigma\sqrt{\Delta t}}$.
   \end{alertblock}
 \end{frame}
 

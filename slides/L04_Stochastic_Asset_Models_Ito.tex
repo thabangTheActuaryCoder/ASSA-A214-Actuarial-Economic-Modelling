@@ -9,8 +9,24 @@
   {PART II: ASSET VALUATIONS (30\%) \quad|\quad LECTURE 4 OF 10}
   {Stochastic Asset Models, Brownian Motion \& It\^o Calculus}
   {Wiener process, Brownian martingales, It\^o's Lemma, GBM, Ornstein--Uhlenbeck \& Wilkie model}
-  {ASSA A214 Syl 3.4 \quad|\quad UCT BUS4028F Ch. 7, Ch. 8 \& Ch. 9}
+  {ASSA A214 Syl 3.4 \quad|\quad 2019 CM2 CMP Ch. 5, 9, 10 \& 11}
   {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
+
+\begin{frame}[t]{Discrete-Time Stochastic Investment Returns \hfill \sylref{2019 CM2 Ch. 5}}
+  \footnotesize
+  \begin{block}{Fixed-Rate vs. Independent Varying-Rate Annual Returns ($i_t$ with mean $j$, var $s^2$)}
+    \begin{itemize}
+      \item \textbf{Fixed-Rate Model:} By Jensen's Inequality, $\mathbb{E}[(1+i)^n] > (1+\mathbb{E}[i])^n$ (evaluating at the mean rate understates mean accumulation!).
+      \item \textbf{Lump Sum ($S_n = \prod_{t=1}^n(1+i_t)$):} $\mathbb{E}[S_n] = (1+j)^n$, \quad $\operatorname{Var}(S_n) = [(1+j)^2+s^2]^n - (1+j)^{2n}$.
+      \item \textbf{Regular Savings ($A_n$):} $\mathbb{E}[A_n] = \ddot{s}_{\overline{n}|j}$, \quad $\mathbb{E}[A_n^2] = [(1+j)^2+s^2]\big(1 + 2\mathbb{E}[A_{n-1}] + \mathbb{E}[A_{n-1}^2]\big)$.
+      \item \textbf{Independent Lognormal:} $\ln(1+i_t)\sim\mathcal{N}(\mu,\sigma^2) \implies \ln S_n \sim \mathcal{N}(n\mu, n\sigma^2)$.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Worked Example (2019 CM2 Ch. 5: $1+i_t\sim\mathrm{LogNormal}(0.06, 0.12^2), n=5$)}
+    $j = 6.9509\%, s = 12.8805\%$:\quad \textbf{R1,000 Lump Sum:} $\mathbb{E}[S_5]=\mathbf{R1\,399.34}$, $\mathrm{SD}=\mathbf{R382.34}$, $P(S_5>1500)=\mathbf{34.71\%}$.\\
+    \textbf{R1,000 Annual Savings:} $\mathbb{E}[A_5]=\mathbf{R6\,144.45}$, $\mathrm{SD}(A_5)=\mathbf{R1\,139.46}$.
+  \end{exampleblock}
+\end{frame}
 
 \begin{frame}[t]{Brownian Motion \& Fundamental Martingales \hfill \sylref{Syl 3.4 · CM2A Apr 2025 Q7}}
   \footnotesize
@@ -28,7 +44,7 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[t]{Exact Solutions: GBM \& Ornstein--Uhlenbeck \hfill \sylref{BUS4028F 2025 Test 2 Q1}}
+\begin{frame}[t]{Exact Solutions: GBM \& Ornstein--Uhlenbeck \hfill \sylref{2019 CM2 Ch. 10}}
   \footnotesize
   \begin{block}{1. Geometric Brownian Motion ($dS_t = \mu S_t\,dt + \sigma S_t\,dB_t$)}
     Apply It\^o's Lemma to $f(S)=\ln S$ ($f'=1/S, f''=-1/S^2$):
@@ -44,7 +60,7 @@
   \end{exampleblock}
 \end{frame}
 
-\begin{frame}[t]{Empirical Limitations of GBM \& The Wilkie Model \hfill \sylref{UCT Ch. 9}}
+\begin{frame}[t]{Empirical Limitations of GBM \& The Wilkie Model \hfill \sylref{2019 CM2 Ch. 11}}
   \footnotesize
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}

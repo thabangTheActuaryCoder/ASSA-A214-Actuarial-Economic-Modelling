@@ -9,10 +9,10 @@
   {PART I: RATIONAL ECONOMIC THEORY \& INVESTMENT RISK (20\%) \quad|\quad LECTURE 1 OF 10}
   {Efficient Markets \& Expected Utility Theory}
   {EMH nesting, Joint Hypothesis Problem, Prospect Theory, vNM axioms \& Arrow--Pratt risk aversion}
-  {ASSA A214 Syl 1.1--1.2 \quad|\quad UCT BUS4028F Ch. 1 \& Ch. 2}
+  {ASSA A214 Syl 1.1--1.2 \quad|\quad 2019 CM2 CMP Ch. 1, 2 \& 3.2}
   {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{The Efficient Markets Hypothesis (EMH) \hfill \sylref{Syl 1.1 · UCT Ch. 1}}
+\begin{frame}[t]{The Efficient Markets Hypothesis (EMH) \hfill \sylref{Syl 1.1 · CM2 Ch. 1}}
   \scriptsize
   \begin{tabular}{@{}p{1.9cm}p{3.9cm}p{3.8cm}p{3.1cm}@{}}
     \toprule
@@ -25,7 +25,7 @@
   \end{tabular}
   \vspace{5pt}
   \footnotesize
-  \begin{alertblock}{Nesting \& The Joint Hypothesis Problem (BUS4028F 2024/2025 Test 1)}
+  \begin{alertblock}{Nesting \& The Joint Hypothesis Problem (ASSA A214 / CM2A Classic)}
     \begin{itemize}
       \item \textbf{Strict Nesting:} $\text{Strong} \implies \text{Semi-Strong} \implies \text{Weak}$. Violating weak form (net of costs) refutes \emph{all} forms!
       \item \textbf{Joint Hypothesis Problem:} Every EMH test simultaneously tests \emph{market efficiency} AND the \emph{benchmark equilibrium pricing model} (e.g. CAPM). Rejecting $H_0$ cannot separate market inefficiency from model misspecification.
@@ -34,7 +34,7 @@
   \end{alertblock}
 \end{frame}
 
-\begin{frame}[t]{Expected Utility Theory \& Jensen's Inequality \hfill \sylref{Syl 1.2 · UCT Ch. 2}}
+\begin{frame}[t]{Expected Utility Theory \& Jensen's Inequality \hfill \sylref{Syl 1.2 · CM2 Ch. 2}}
   \scriptsize
   Under the 4 vNM axioms (\textbf{Comparability, Transitivity, Independence, Certainty Equivalence}), $A \succeq B \iff \mathbb{E}[U(W_A)] \ge \mathbb{E}[U(W_B)]$ ($U$ unique up to $aU+b$, $a>0$).
   \vspace{2pt}
@@ -74,7 +74,7 @@
   \end{tabular}}
 \end{frame}
 
-\begin{frame}[t]{Worked Example: Exponential Utility (BUS4028F 2024 Test 1 Q2)}
+\begin{frame}[t]{Worked Example: Exponential Utility (ASSA A214 Exam-Style)}
   \footnotesize
   \begin{exampleblock}{Problem}
     An investor has $U(w) = -e^{-aw}$ with $a = 10^{-4}$ and wealth $w_0 = \mathrm{R}100\,000$.
@@ -101,7 +101,7 @@
       \item \textbf{Power Utility Sign (CM2A Apr 2025 Q1):} For $U(w) = w^\alpha/\alpha$, $A(w) = (1-\alpha)/w$. Given $A(2500)=0.00032$, $\alpha = 1 - 0.00032(2500) = 0.20$. Always keep the leading minus sign in $A(w)=-U''/U'$!
       \item \textbf{Quadratic Satiation Cap (CM2A Sep 2024 Q5):} $U(w)=60w - 0.1w^2$ is only valid for $w < 300$. At $w=150$: $U(150)=6750$, $A(150)=0.006667$, $R(150)=1.0000$.
       \item \textbf{Piecewise Regulatory Floor (CM2A Sep 2024 Q9):} Always test non-satiation ($U'>0$) and risk aversion ($U''<0$) on \emph{every} wealth region ($w < x$ and $w > x$).
-      \item \textbf{Prospect Theory (BUS4028F 2020 Q1):} Risk-\emph{seeking} in the loss domain (prefers 50/50 chance of $-20$ or $0$ over certain $-10$); risk-\emph{averse} + loss-averse over gains.
+      \item \textbf{Prospect Theory (ASSA A214 / CM2A):} Risk-\emph{seeking} in the loss domain (prefers 50/50 chance of $-20$ or $0$ over certain $-10$); risk-\emph{averse} + loss-averse over gains.
     \end{itemize}
   \end{alertblock}
 \end{frame}
