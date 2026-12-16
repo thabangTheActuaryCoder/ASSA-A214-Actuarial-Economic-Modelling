@@ -8,24 +8,49 @@
 \assatitleframe
   {PART IV: OPTION THEORY (30\%) \quad|\quad LECTURE 8 OF 10}
   {Arbitrage, Option Bounds \& Binomial Lattices}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 5.1 – 5.2 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Forwards, Put--Call parity, model-free bounds, recombining \& additive trees, and UCT 5-Step Method (Discrete)}
+  {ASSA A214 Syl 5.1--5.2 \quad|\quad UCT BUS4028F Ch. 10, Ch. 12 \& Ch. 14b}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 5.1 – 5.2}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
+\begin{frame}[t]{Put--Call Parity, Bounds \& Early Exercise \hfill \sylref{Syl 5.1 · UCT Ch. 10}}
+  \footnotesize
+  \begin{block}{No-Arbitrage Pricing Identities (Continuous Dividend Yield $q$)}
     \begin{itemize}
-        \item 5.1.1–5.1.4 Arbitrage, complete markets, option price factors, forward valuation, European/American bounds, put-call parity.
-        \item 5.2.1–5.2.3 Multi-step binomial trees, risk-neutral measure Q vs. real-world measure P.
-        \item 5.2.4–5.2.5 State-price deflator approach and its exact equivalence to risk-neutral pricing.
+      \item \textbf{Forward Price (CM2A Apr 2025 Q6):} $F_0 = S_0 e^{(r-q)T}$ (prove via Port A: long fwd + $Ke^{-rT}$ cash vs. Port B: $e^{-qT}$ shares reinvesting dividends!).
+      \item \textbf{Put--Call Parity (CM2A Sep 2024 Q10):} $c_t + Ke^{-r(T-t)} = p_t + S_t e^{-q(T-t)}$.\\
+      \emph{Arbitrage rule (BUS4028F 2025 Test 2 Q3):} Always buy the cheaper side, sell the pricier side, and prove terminal payoff $= 0$ for both $S_T > K$ and $S_T \le K$.
     \end{itemize}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Option ($q=0, r>0$)} & \textbf{Lower Bound} & \textbf{Upper Bound} & \textbf{Early Exercise?} \\
+    \midrule
+    European Call $c_t$ & $\max(S_t - Ke^{-r\tau}, 0)$ & $S_t$ & N/A \\
+    American Call $C_t$ & $\max(S_t - Ke^{-r\tau}, 0)$ & $S_t$ & \textbf{NEVER!} ($C_t = c_t$) \\
+    European Put $p_t$ & $\max(Ke^{-r\tau} - S_t, 0)$ & $Ke^{-r\tau}$ & N/A \\
+    American Put $P_t$ & $\max(K - S_t, 0)$ & $K$ & \textbf{YES} (deep ITM $\implies P_t \ge p_t$) \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[t]{Binomial Model \& UCT 5-Step Method in Discrete Time \hfill \sylref{Syl 5.2 · UCT Ch. 12 \& 14b}}
+  \footnotesize
+  \begin{block}{The 5-Step Martingale Method (Discrete Time)}
+    \begin{enumerate}
+      \item \textbf{Discounted share:} $Z_t = B_t^{-1}S_t = e^{-rt}S_t$ (with $d < e^{r\Delta t} < u$).
+      \item \textbf{Martingale measure $\mathbb{Q}$:} Set $\mathbb{E}_{\mathbb{Q}}[Z_{t+1}\mid\mathcal{F}_t]=Z_t \implies q = \dfrac{e^{r\Delta t} - d}{u - d}$ (real $p$ drops out!).
+      \item \textbf{Claim martingale:} $E_t = \mathbb{E}_{\mathbb{Q}}[B_T^{-1}X \mid \mathcal{F}_t]$.
+      \item \textbf{Previsible hedge $(\phi_t, \psi_t)$:} $\phi_t = \dfrac{V_{t,u} - V_{t,d}}{S_{t,u} - S_{t,d}}$, $\psi_t = E_{t-1} - \phi_t Z_{t-1}$.
+      \item \textbf{Self-financing replication:} $V_t = \phi_t S_t + \psi_t B_t = e^{-r(T-t)}\mathbb{E}_{\mathbb{Q}}[X \mid \mathcal{F}_t] = A_t^{-1}\mathbb{E}_{\mathbb{P}}[A_T X \mid \mathcal{F}_t]$.
+    \end{enumerate}
+  \end{block}
+  \begin{exampleblock}{Worked 2-Step Tree ($S_0=100, u=1.15, d=0.90, r=5\%, \Delta t=0.5, K=100$)}
+    $q = \mathbf{0.501260}$: \textbf{Eur Call} $c_0 = \mathbf{9.3726}$ ($\phi_0 = 0.6303$, cash $= -53.66$); \textbf{Eur Put} $p_0 = \mathbf{4.4956}$.\\
+    \textbf{Amer Put:} At $S_d=90$, intrinsic $10.00 > \text{hold } 9.2421$ (early exercise!) $\implies P_0 = \mathbf{4.8643}$.
   \end{exampleblock}
+  \begin{alertblock}{Hardest Question Trap --- Additive Binomial Tree (CM2A April 2025 Q8!)}
+    If steps are constant Rands ($S+\Delta_u, S-\Delta_d$), $q(S) = \dfrac{S(e^{r\Delta t}-1)+\Delta_d}{\Delta_u+\Delta_d}$ \textbf{CHANGES AT EVERY NODE}!
+  \end{alertblock}
 \end{frame}
 
 \end{document}

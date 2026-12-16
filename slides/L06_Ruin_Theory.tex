@@ -8,23 +8,47 @@
 \assatitleframe
   {PART III: LIABILITY VALUATIONS (20\%) \quad|\quad LECTURE 6 OF 10}
   {Ruin Theory \& Reinsurance Optimisation}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 4.1 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Cram\'er--Lundberg surplus process, adjustment coefficient $R$, Lundberg's inequality \& Prop vs. XoL reinsurance}
+  {ASSA A214 Syl 4.1 \quad|\quad UCT BUS4028F Ch. 17 (Ruin Theory)}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 4.1}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
+\begin{frame}[t]{Classical Surplus Process \& Lundberg's Inequality \hfill \sylref{Syl 4.1 · CM2A Apr 2025 Q5}}
+  \footnotesize
+  $U(t) = U + ct - \sum_{i=1}^{N(t)} X_i$, where $N(t)\sim\mathrm{Poisson}(\lambda t)$, $c = (1+\theta)\lambda m_1$ ($\theta>0$ net profit condition).
+  \begin{block}{Theorem 6.1 (Adjustment Coefficient $R$ \& Lundberg's Inequality)}
+    $R$ is the \textbf{unique positive root} of $\lambda + cR = \lambda M_X(R) \iff \lambda\big(M_X(R) - 1\big) = cR$. Then:
+    $$\psi(U) \le e^{-RU}, \qquad \psi(0) = \frac{1}{1+\theta} \text{ (universal!)}, \qquad R < \frac{2\theta m_1}{m_2} \text{ (upper bound)}.$$
+    For Exponential claims $X \sim \mathrm{Exp}(\beta)$: $R = \dfrac{\beta\theta}{1+\theta}$ and exact $\psi(U) = \dfrac{1}{1+\theta}e^{-RU}$.
+  \end{block}
+  \begin{alertblock}{Ruin Probabilities Ordering \& Closed-Book Trap (CM2A Sep 2024 Q7)}
+    $\psi_h(U,t) \le \psi(U,t) \le \psi(U)$ and $\psi_h(U) \le \psi(U)$. In a \textbf{closed book} ($c=0$), net profit fails; for small $\lambda t$, use exact discrete Poisson probabilities rather than continuous Normal approximations!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Proportional vs. Excess-of-Loss (XoL) Reinsurance \hfill \sylref{UCT Ch. 17}}
+  \footnotesize
+  \scriptsize
+  \begin{tabular}{@{}p{2.4cm}p{2.0cm}p{4.2cm}p{4.1cm}@{}}
+    \toprule
+    \textbf{Treaty} & \textbf{Retained $Y$} & \textbf{Net Premium $c_{\mathrm{net}}$} & \textbf{Equation for $R_{\mathrm{net}}$} \\
+    \midrule
+    \textbf{Proportional ($\alpha$)} & $\alpha X$ & $c - (1+\xi)(1-\alpha)\lambda m_1$ & $\lambda(M_X(\alpha R)-1) = c_{\mathrm{net}}R$ \\
+    \textbf{Excess of Loss ($M$)} & $\min(X, M)$ & $c - (1+\xi)\lambda\mathbb{E}[\max(X-M,0)]$ & $\lambda(M_Y(R)-1) = c_{\mathrm{net}}R$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \begin{block}{Key Reinsurance Theorems}
     \begin{itemize}
-        \item 4.1.1–4.1.3 Aggregate claim process, Poisson \& compound Poisson processes, inter-event times, simulation.
-        \item 4.1.4–4.1.5 Infinite/finite and continuous/discrete ruin probabilities; adjustment coefficient R and Lundberg's inequality.
-        \item 4.1.6–4.1.8 Parameter sensitivity and maximising R under proportional and excess-of-loss (XoL) reinsurance.
+      \item Net profit condition under proportional reinsurance ($\xi > \theta$): $\alpha > \dfrac{\xi - \theta}{\xi}$.
+      \item \textbf{XoL Optimality:} For the same net premium $c_{\mathrm{net}}$, \textbf{XoL strictly beats Proportional} in maximising $R$ because XoL directly caps the extreme right tail of $X$.
     \end{itemize}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \begin{exampleblock}{Worked Example ($U=1000, \lambda=5, X\sim\mathrm{Exp}(0.01), \theta=25\%, \xi=35\%$)}
+    \begin{itemize}
+      \item \textbf{Gross:} $c=625$, $R=\mathbf{0.002000}$, exact $\psi(1000)=\mathbf{10.83\%}$, Lundberg bound $= \mathbf{13.53\%}$.
+      \item \textbf{Proportional:} $\alpha=0.80 \implies R=\mathbf{0.002296}$; interior optimum $\alpha^*=\mathbf{0.5316} \implies R_{\max}=\mathbf{0.002621}$.
+      \item \textbf{XoL ($M=150$):} $\mathbb{E}[Y]=77.69, c_{\mathrm{net}}=474.39 \implies R_{\mathrm{XoL}}=\mathbf{0.003343}$ (Lundberg drops to $\mathbf{3.53\%}$!).
+    \end{itemize}
   \end{exampleblock}
 \end{frame}
 

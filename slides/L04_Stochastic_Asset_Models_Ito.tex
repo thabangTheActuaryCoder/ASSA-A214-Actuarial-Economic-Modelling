@@ -1,31 +1,73 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{khalanga-assa-beamer}
 
-\setlecturefooter{Lecture 4: Stochastic Asset Models, Brownian Motion \& Itô Calculus}
+\setlecturefooter{Lecture 4: Stochastic Asset Models, Brownian Motion \& It\^o Calculus}
 
 \begin{document}
 
 \assatitleframe
   {PART II: ASSET VALUATIONS (30\%) \quad|\quad LECTURE 4 OF 10}
-  {Stochastic Asset Models, Brownian Motion \& Itô Calculus}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 3.4 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Stochastic Asset Models, Brownian Motion \& It\^o Calculus}
+  {Wiener process, Brownian martingales, It\^o's Lemma, GBM, Ornstein--Uhlenbeck \& Wilkie model}
+  {ASSA A214 Syl 3.4 \quad|\quad UCT BUS4028F Ch. 7, Ch. 8 \& Ch. 9}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 3.4}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
-    \begin{itemize}
-        \item 3.4.1 Continuous-time log-normal security price model and empirical evidence.
-        \item 3.4.2–3.4.3 Standard Brownian motion (Wiener process), SDEs, Itô integral, diffusion \& mean-reverting processes.
-        \item 3.4.4–3.4.6 Statement \& application of Itô's Lemma; solving Geometric Brownian Motion (GBM) and Ornstein–Uhlenbeck SDEs.
-    \end{itemize}
+\begin{frame}[t]{Brownian Motion \& Fundamental Martingales \hfill \sylref{Syl 3.4 · CM2A Apr 2025 Q7}}
+  \footnotesize
+  A \textbf{Standard Brownian Motion} $\{B_t\}$ satisfies: (1) $B_0 = 0$; (2) independent increments ($B_t - B_s \perp \mathcal{F}_s$); (3) stationary Gaussian increments $B_t - B_s \sim \mathcal{N}(0, t-s)$; (4) continuous sample paths (nowhere differentiable).
+  \begin{block}{Three Must-Know Martingale Proofs ($\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s$)}
+    \begin{enumerate}
+      \item $M_t^{(1)} = B_t$: Write $B_t = (B_t - B_s) + B_s \implies \mathbb{E}[B_t \mid \mathcal{F}_s] = B_s + \mathbb{E}[B_t - B_s] = B_s$.
+      \item $M_t^{(2)} = B_t^2 - t$: Expand $[(B_t-B_s)+B_s]^2 - t \implies (t-s) + 2B_s(0) + B_s^2 - t = B_s^2 - s$.
+      \item $M_t^{(3)} = \exp(\sigma B_t - \frac{1}{2}\sigma^2 t)$: Factor $M_s^{(3)}$ and use Normal MGF $\mathbb{E}[e^{\sigma(B_t-B_s)}] = e^{\frac{1}{2}\sigma^2(t-s)}$.
+    \end{enumerate}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \begin{block}{It\^o Multiplication Table \& It\^o's Lemma}
+    $(dt)^2 = 0, \quad dt\,dB_t = 0, \quad (dB_t)^2 = dt$. For $dX_t = \mu_t\,dt + \sigma_t\,dB_t$ and $Y_t = f(t, X_t) \in C^{1,2}$:
+    $$dY_t = \left(\frac{\partial f}{\partial t} + \mu_t\frac{\partial f}{\partial x} + \frac{1}{2}\sigma_t^2\frac{\partial^2 f}{\partial x^2}\right)dt + \sigma_t\frac{\partial f}{\partial x}\,dB_t, \qquad d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + dX_t\,dY_t.$$
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Exact Solutions: GBM \& Ornstein--Uhlenbeck \hfill \sylref{BUS4028F 2025 Test 2 Q1}}
+  \footnotesize
+  \begin{block}{1. Geometric Brownian Motion ($dS_t = \mu S_t\,dt + \sigma S_t\,dB_t$)}
+    Apply It\^o's Lemma to $f(S)=\ln S$ ($f'=1/S, f''=-1/S^2$):
+    $$d(\ln S_t) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\,dB_t \implies S_t = S_0\exp\!\left[\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma B_t\right].$$
+    \textbf{It\^o Convexity Gap:} $\mathbb{E}[S_t] = S_0 e^{\mu t} > \operatorname{Med}(S_t) = S_0 e^{(\mu - \frac{1}{2}\sigma^2)t}$.
+  \end{block}
+  \begin{block}{2. Ornstein--Uhlenbeck Process ($dX_t = \alpha(\theta - X_t)\,dt + \sigma\,dB_t$)}
+    Apply It\^o's Lemma to integrating factor $Y_t = e^{\alpha t}X_t \implies dY_t = \alpha\theta e^{\alpha t}\,dt + \sigma e^{\alpha t}\,dB_t$:
+    $$X_t \sim \mathcal{N}\!\left(X_0 e^{-\alpha t} + \theta(1 - e^{-\alpha t}),\; \frac{\sigma^2}{2\alpha}(1 - e^{-2\alpha t})\right).$$
+  \end{block}
+  \begin{exampleblock}{Worked Example (GBM: $S_0 = 100, \mu = 9\%, \sigma = 25\%, T = 2$)}
+    $\ln(S_2/100) \sim \mathcal{N}(0.1175,\, 0.1250)$: \quad $\mathbb{E}[S_2] = \mathbf{119.7217}$, \quad $\operatorname{Med}(S_2) = \mathbf{112.4682}$, \quad $P(S_2 > 120) = \mathbf{42.73\%}$.
   \end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]{Empirical Limitations of GBM \& The Wilkie Model \hfill \sylref{UCT Ch. 9}}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Why Real Equity Returns Deviate from GBM}
+        \begin{itemize}
+          \item \textbf{Leptokurtosis (Fat Tails) \& Negative Skew:} Crashes happen far more often than Normal log-returns predict.
+          \item \textbf{Volatility Clustering:} Volatility is stochastic/time-varying (GARCH / Heston).
+          \item \textbf{Price Jumps:} Discontinuous overnight shocks violate continuous sample paths.
+          \item \textbf{Long-Run Mean Reversion} \& non-constant $r$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Wilkie Cascade Asset Model}
+        \begin{itemize}
+          \item \textbf{Top driver:} Price inflation $I(t)$ as an AR(1) process.
+          \item \textbf{Cascade:} Flows down into dividend yields, dividend growth, gilt yields, and property yields.
+          \item \textbf{Strengths:} Captures multi-decade inflation linkage, mean reversion \& cross-asset correlation for pension/life ALM.
+          \item \textbf{Weaknesses:} Not arbitrage-free for short-dated option pricing; calibration era sensitivity.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \end{document}

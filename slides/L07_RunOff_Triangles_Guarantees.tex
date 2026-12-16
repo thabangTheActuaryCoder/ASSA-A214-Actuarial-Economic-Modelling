@@ -8,24 +8,43 @@
 \assatitleframe
   {PART III: LIABILITY VALUATIONS (20\%) \quad|\quad LECTURE 7 OF 10}
   {Run-Off Triangles \& Benefit Guarantees}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 4.2 – 4.3 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Basic CL, Inflation-Adjusted CL, ACPC, Bornhuetter--Ferguson \& Life Guarantee Valuation}
+  {ASSA A214 Syl 4.2--4.3 \quad|\quad UCT BUS4028F Ch. 18 (Run-Off Triangles)}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 4.2 – 4.3}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
+\begin{frame}[t]{The Four Run-Off Triangle Reserving Methods \hfill \sylref{Syl 4.2 · UCT Ch. 18}}
+  \footnotesize
+  Origin year $i$ (rows), development year $j$ (columns), calendar year $k = i + j$ (diagonals):
+  \begin{enumerate}
+    \item \textbf{Basic Chain Ladder (BCL):} Volume-weighted link ratios $f_j = \dfrac{\sum_i C_{i,j+1}}{\sum_i C_{i,j}}$; assumes full run-off by col $n$, constant development pattern, and stable inflation.
+    \item \textbf{Inflation-Adjusted Chain Ladder (IACL --- CM2A Apr 2025 Q4):}
+    (i) Start with \emph{incremental} claims $X_{i,j}$; (ii) revalue to base calendar year $X_{i,j}\cdot I_{\mathrm{base}}/I_{i+j}$; (iii) accumulate \& find real link ratios $f_j^{\mathrm{real}}$; (iv) project real cumulative \& \textbf{difference back to real future incrementals}; (v) inflate each future cell by $(1+g)^{(i+j)-n}$.
+    \item \textbf{Average Cost Per Claim (ACPC):} Project ultimate claim counts $\hat{N}_{i,n}$ and average severities $\hat{A}_{i,n}$ separately $\implies \hat{C}_{i,n} = \hat{N}_{i,n}\times\hat{A}_{i,n}$.
+    \item \textbf{Bornhuetter--Ferguson (BF):} Stabilises immature origin years using prior ultimate $\mathrm{EP}_i\times\mathrm{ELR}_i$:
+    $$\hat{R}_i^{\mathrm{BF}} = (\mathrm{EP}_i \times \mathrm{ELR}_i)\left(1 - \frac{1}{\mathrm{CDF}_i}\right).$$
+  \end{enumerate}
+  \begin{alertblock}{Examiner's Trap (CM2A April 2025 Q4 --- IACL)}
+    \textbf{NEVER} apply past or future inflation factors directly to \emph{cumulative} claims! Always adjust past incrementals, accumulate to project, difference back to real future incrementals, and inflate by payment-year lag!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Worked Examples \& Benefit Guarantees \hfill \sylref{Syl 4.3 · CM2A Apr 2025 Q4}}
+  \footnotesize
+  \begin{exampleblock}{Example 7.1 (BCL vs. BF, 4-Year Triangle) \& Example 7.2 (IACL, CM2A Apr 2025 Q4)}
     \begin{itemize}
-        \item 4.2.1–4.2.3 Development factors, Basic Chain Ladder, and Inflation-Adjusted Chain Ladder.
-        \item 4.2.4–4.2.7 Average Cost Per Claim (ACPC), Bornhuetter–Ferguson, statistical reserving models, and underlying assumptions.
-        \item 4.3 Valuing basic benefit guarantees using Monte Carlo simulation techniques.
+      \item \textbf{4-Year Triangle:} Link ratios $f_0 = \mathbf{1.6133},\; f_1 = \mathbf{1.1474},\; f_2 = \mathbf{1.0400}$.\\
+      Total BCL Reserve $= \mathbf{1\,802.03}$ vs. BF Reserve (ELR $=72\%$) $= \mathbf{1\,705.12}$.
+      \item \textbf{IACL (CM2A Apr 2025 Q4):} Past indices $(100, 103, 105)$, future $g=4\%$: real factors $f_0^{\mathrm{real}}=\mathbf{1.5330},\; f_1^{\mathrm{real}}=\mathbf{1.1204}$; future nominal cells $(114.12,\; 388.02,\; 139.70) \implies$ Total Nominal Reserve $= \mathbf{641.83}$.
+    \end{itemize}
+  \end{exampleblock}
+  \vspace{4pt}
+  \begin{block}{Valuation of Unit-Linked Benefit Guarantees (GMMB)}
+    Payoff $\max(F_T, G) = F_T + \max(G - F_T, 0)$ = unit fund + \textbf{European Put} on $F_T$ with strike $G$!
+    \begin{itemize}
+      \item \textbf{Option-Pricing (Market-Consistent):} Annual fund management charge $m$ enters Black--Scholes like a continuous dividend yield $q = m$: $V_0^{\mathrm{guar}} = {}_Tp_x\big[Ge^{-rT}\Phi(-d_2) - F_0e^{-mT}\Phi(-d_1)\big]$.
+      \item \textbf{Real-World Stochastic Simulation (Paper B):} Simulate $M$ fund paths $F_T^{(k)}$, compute $e^{-rT}\max(G - F_T^{(k)}, 0)$, and measure expected cost, 95\% VaR, and TailVaR for solvency reserves.
     \end{itemize}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
-  \end{exampleblock}
 \end{frame}
 
 \end{document}

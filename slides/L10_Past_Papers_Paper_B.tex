@@ -8,24 +8,71 @@
 \assatitleframe
   {PART V: PAST-PAPER \& EXAM MASTERY \quad|\quad LECTURE 10 OF 10}
   {Past-Paper Patterns, MCQ Traps \& Paper B Modelling}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives All (CM2A + CM2B) (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {BUS4028F (2020--2025) \& CM2A/B (2023--2025) Examiner Diagnostics, 8 MCQ Patterns \& Paper B Checklist}
+  {ASSA Subject A214 --- Complete Synthesis (CM2A + CM2B)}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl All (CM2A + CM2B)}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
-    \begin{itemize}
-        \item Paper A (CM2A) recurring derivations (Itô's Lemma, Black–Scholes PDE, Lundberg R, Chain Ladder/BF).
-        \item Paper B (CM2B) practical spreadsheet/Python simulation templates (binomial trees, ruin simulation, run-off triangles).
-        \item Zero-partial-credit conceptual \& MCQ distractor patterns.
-    \end{itemize}
+\begin{frame}[t]{Ten Examiner's Report Golden Rules (CM2A 2023--2025 \& BUS4028F)}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Rules 1--5 (Proofs \& Models)}
+        \begin{enumerate}
+          \item \textbf{Prove by replication:} Build Port A \& Port B; never just quote $F_0 = S_0e^{(r-q)T}$ (Apr 25 Q6).
+          \item \textbf{Check utility domains:} Quadratic cap $w < -b/(2c)$; check \emph{all} branches of piecewise utility (Sep 24 Q9).
+          \item \textbf{Additive trees:} Recompute $q(S)$ at \emph{every} node (Apr 25 Q8 --- hardest Q!).
+          \item \textbf{$\mathbb{P}$ vs. $\mathbb{Q}$:} Pricing uses $r$ ($\mathbb{Q}$); real default/capital uses $\mu$ ($\mathbb{P}$) (Sep 24 Q2).
+          \item \textbf{IACL:} Always revalue \& inflate \emph{incremental} claims, never cumulative (Apr 25 Q4).
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Rules 6--10 (Exam Execution)}
+        \begin{enumerate}\setcounter{enumi}{5}
+          \item \textbf{Short-selling:} When $\rho=\pm 1$ and $\sigma_A\neq\sigma_B$, $V_P=0$ is achievable! (Sep 24 Q6).
+          \item \textbf{Explain WHY:} In directional questions, explain the mechanism, not just up/down (Sep 24 Q10).
+          \item \textbf{Small claim counts:} Use exact discrete Poisson, not Normal approx (Sep 24 Q7).
+          \item \textbf{Show algebra clearly:} Protects full follow-through method marks.
+          \item \textbf{Anchor to scenario:} Tie commentary directly to the specific question context (Apr 25 Q2/Q3).
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Eight Universal A214 / CM2 MCQ \& Directional Patterns}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}clll@{}}
+    \toprule
+    \textbf{\#} & \textbf{Pattern} & \textbf{Classic Trap} & \textbf{Instant Elimination Rule} \\
+    \midrule
+    1 & \textbf{EMH Nesting} & Weak holds $\Rightarrow$ Semi holds & Refuting weak refutes ALL; confirming weak proves ONLY weak \\
+    2 & \textbf{Arrow--Pratt} & Confusing $A'(w)$ vs $R'(w)$ & Power/Log: DARA+CRRA; Exp: CARA+IRRA; Quad: IARA+IRRA \\
+    3 & \textbf{VaR Coherence} & Thinking VaR is coherent & VaR \textbf{fails sub-additivity}; TVaR \textbf{IS coherent} \\
+    4 & \textbf{CML vs. SML} & Putting stocks on CML & CML = efficient vs $\sigma_P$; SML = all assets vs $\beta_i$ \\
+    5 & \textbf{It\^o $-\frac{1}{2}\sigma^2$} & Using $\mu T$ for median & Mean uses $\mu$; \textbf{Median \& log-mean} subtract $\frac{1}{2}\sigma^2$ \\
+    6 & \textbf{Merton $\sigma_V\uparrow$} & Both $E_0, D_0$ fall & Equity (Call) $\uparrow$; Debt (RF$-$Put) $\downarrow$; Spread $\uparrow$ \\
+    7 & \textbf{American Bounds} & $C_t > c_t$ for $q=0$ & $q=0, r>0 \implies C_t = c_t$ ALWAYS; $P_t \ge p_t$ \\
+    8 & \textbf{Greek Signs} & Put $\Gamma < 0$ or $\Theta_p < 0$ always & $\Gamma > 0, \mathcal{V} > 0$ for both; deep-ITM Eur Put $\Theta_p$ can be $> 0$! \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}[t]{Paper B (CM2B) Practical Modelling Checklist (1h 50m)}
+  \footnotesize
+  \begin{block}{Five Core Spreadsheet / Python Builds to Drill Before Exam Day}
+    \begin{enumerate}
+      \item \textbf{Run-Off Triangles:} Automated BCL, IACL (calendar-year power matrix \texttt{=row+col-n}), ACPC, and BF tabs with reconciliation sums.
+      \item \textbf{Binomial / Trinomial Lattices:} Dynamic European \& American option valuation (\texttt{=MAX(Intrinsic, Discounted\_Q)}) with early-exercise flags.
+      \item \textbf{Black--Scholes + Greeks + Delta-Hedging Simulator:} Track share rebalancing, cash account at $r$, and hedging P\&L across simulated GBM paths.
+      \item \textbf{Monte Carlo Ruin \& Guarantee Engine:} Inverse-transform draws (\texttt{NORM.S.INV(RAND())}), mean, 95\% VaR, TailVaR, plus an analytical sanity-check cell.
+      \item \textbf{Clear Audit Trail:} Blue input block at top, zero hard-coded numbers in formulas, labelled charts, and 2--3 crisp actuarial interpretation bullets per task.
+    \end{enumerate}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
-  \end{exampleblock}
+  \begin{center}
+    \textit{``All models are wrong, but some are useful.'' --- George E. P. Box}
+  \end{center}
 \end{frame}
 
 \end{document}

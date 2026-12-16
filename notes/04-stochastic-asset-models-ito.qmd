@@ -1,54 +1,204 @@
-# Stochastic Asset Models, Brownian Motion & Itô Calculus {#sec-04-stochastic-asset-models-ito}
+# Stochastic Asset Models, Brownian Motion & Itô Calculus {#sec-stochastic-ito}
 
 ::: {.chapter-meta}
-[ASSA A214 Syllabus 3.4]{.assa-pill}
-[CM2 / CT8]{.assa-pill .assa-pill-slate}
-[[Lecture Slides (PDF)](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)]{.assa-pill .assa-pill-slate}
+**2027 ASSA Syllabus:** 3.4 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 7 (Brownian Motion & Martingales), Ch. 8 (Stochastic Calculus & Itô Processes) & Ch. 9 (Stochastic Models of Security Prices) · **Slides:** [L04 PDF](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)
 :::
+
+Continuous-time financial mathematics replaces discrete returns with stochastic differential equations (SDEs) driven by **standard Brownian motion**. Because Brownian sample paths are continuous everywhere yet differentiable *nowhere* (infinite first variation, finite quadratic variation), ordinary calculus breaks down and must be replaced by **Itô's Lemma** [@bjork2020arbitrage; @hull2022options].
+
+---
+
+## 4.1 Standard Brownian Motion, Filtrations & Martingales
+
+A real-valued stochastic process $\{B_t : t \geq 0\}$ (also written $W_t$ in IFoA/ASSA exams) defined on a filtered probability space $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \geq 0}, \mathbb{P})$ is a **Standard Brownian Motion (Wiener Process)** if:
+
+1. **Initial condition:** $B_0 = 0$ almost surely.
+2. **Independent increments:** For $0 \leq s < t$, the increment $B_t - B_s$ is independent of the history $\mathcal{F}_s$ (all information up to time $s$).
+3. **Stationary Gaussian increments:** $B_t - B_s \sim \mathcal{N}(0,\, t - s)$.
+4. **Continuous sample paths:** $t \mapsto B_t(\omega)$ is continuous for almost every $\omega \in \Omega$.
+
+### Martingales & Three Classic Martingale Proofs (CM2A April 2025 Q7!)
+
+An adapted, integrable process $\{M_t\}$ ($\mathbb{E}[|M_t|] < \infty$) is a **$\mathbb{P}$-martingale** with respect to filtration $\{\mathcal{F}_t\}$ if for all $0 \leq s < t$:
+$$\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s.$$
 
 ::: {.callout-note}
-## Chapter Status: Ready for Content
-This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+## Theorem 4.1 (Three Fundamental Brownian Martingales)
+Let $B_t$ be a standard $\mathbb{P}$-Brownian motion. Each of the following is a $\mathbb{P}$-martingale:
+1. $M_t^{(1)} = B_t$
+2. $M_t^{(2)} = B_t^2 - t$
+3. $M_t^{(3)} = \exp\!\left(\sigma B_t - \tfrac{1}{2}\sigma^2 t\right)$ *(Exponential / Doléans–Dade Martingale)*
 :::
 
-## 2027 Syllabus Objectives Checklist
+**Proof (Write-Out Style for Full Exam Marks — CM2A Apr 2025 Q7):**
 
-- [ ] **3.4.1 Continuous-time log-normal security price model and empirical evidence.**
-- [ ] **3.4.2–3.4.3 Standard Brownian motion (Wiener process), SDEs, Itô integral, diffusion & mean-reverting processes.**
-- [ ] **3.4.4–3.4.6 Statement & application of Itô's Lemma; solving Geometric Brownian Motion (GBM) and Ornstein–Uhlenbeck SDEs.**
+1. **For $B_t$:** Write $B_t = (B_t - B_s) + B_s$. Since $B_s$ is $\mathcal{F}_s$-measurable and $(B_t - B_s)$ is independent of $\mathcal{F}_s$ with mean $0$:
+   $$\mathbb{E}[B_t \mid \mathcal{F}_s] = B_s + \mathbb{E}[B_t - B_s \mid \mathcal{F}_s] = B_s + \mathbb{E}[B_t - B_s] = B_s + 0 = B_s.$$
+2. **For $B_t^2 - t$:** Expand $B_t^2 = [(B_t - B_s) + B_s]^2 = (B_t - B_s)^2 + 2B_s(B_t - B_s) + B_s^2$:
+   $$\mathbb{E}[B_t^2 - t \mid \mathcal{F}_s] = \underbrace{\mathbb{E}[(B_t - B_s)^2]}_{t - s} + 2B_s\underbrace{\mathbb{E}[B_t - B_s]}_{0} + B_s^2 - t = B_s^2 - s.$$
+3. **For $e^{\sigma B_t - \frac{1}{2}\sigma^2 t}$:** Factor out the $\mathcal{F}_s$-measurable term $e^{\sigma B_s - \frac{1}{2}\sigma^2 s}$ and apply the Normal MGF $\mathbb{E}[e^{\sigma Z}] = e^{\frac{1}{2}\sigma^2 (t-s)}$ to $Z = B_t - B_s \sim \mathcal{N}(0, t-s)$:
+   $$\mathbb{E}\!\left[e^{\sigma B_t - \frac{1}{2}\sigma^2 t} \mid \mathcal{F}_s\right] = e^{\sigma B_s - \frac{1}{2}\sigma^2 s}\,\mathbb{E}\!\left[e^{\sigma(B_t - B_s) - \frac{1}{2}\sigma^2(t-s)}\right] = e^{\sigma B_s - \frac{1}{2}\sigma^2 s}\cdot 1. \quad \square$$
 
-## Core Theory, Definitions & Proofs
+---
 
-::: {#thm-04-stochastic-asset-models-ito-placeholder}
-## Key Result (To Be Completed)
-Add the foundational theorem or formula for **Stochastic Asset Models, Brownian Motion & Itô Calculus** here.
+## 4.2 Itô Processes, Quadratic Variation & Itô's Lemma
+
+Because $\operatorname{Var}(dB_t) = dt$, the infinitesimal increment $dB_t$ is of order $\sqrt{dt}$. In the **Itô multiplication table**, terms smaller than $dt$ vanish in mean-square:
+
+$$(dt)^2 = 0, \qquad dt \cdot dB_t = 0, \qquad (dB_t)^2 = dt.$$
+
+An **Itô process** $\{X_t\}$ satisfies the SDE $dX_t = \mu(t, X_t)\,dt + \sigma(t, X_t)\,dB_t$, meaning $X_t = X_0 + \int_0^t \mu_s\,ds + \int_0^t \sigma_s\,dB_s$. Key properties of the Itô stochastic integral $I_t = \int_0^t \sigma_s\,dB_s$ (for previsible square-integrable $\sigma_s$):
+- **Zero-mean martingale:** $\mathbb{E}[I_t] = 0$,
+- **Itô Isometry:** $\operatorname{Var}(I_t) = \mathbb{E}\!\left[\left(\int_0^t \sigma_s\,dB_s\right)^2\right] = \int_0^t \mathbb{E}[\sigma_s^2]\,ds$.
+
+::: {.callout-note}
+## Theorem 4.2 (Itô's Lemma — 1D & General Form)
+Let $dX_t = \mu_t\,dt + \sigma_t\,dB_t$ be an Itô process, and let $Y_t = f(t, X_t)$ where $f \in C^{1,2}$ (once continuously differentiable in $t$, twice in $x$). Expanding to second order in $dX_t$ and applying $(dX_t)^2 = \sigma_t^2\,dt$ gives:
+$$dY_t = \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial x}\,dX_t + \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\,(dX_t)^2 = \left(\frac{\partial f}{\partial t} + \mu_t\frac{\partial f}{\partial x} + \frac{1}{2}\sigma_t^2\frac{\partial^2 f}{\partial x^2}\right)dt + \sigma_t\frac{\partial f}{\partial x}\,dB_t.$$
 :::
 
-::: {.proof}
-Add step-by-step derivation or first-principles proof here.
-:::
+### Product Rule & Exact Solutions of the Two Exam-Workhorse SDEs
 
-## Visual Intuition & Diagrams
+For two Itô processes $X_t, Y_t$, the **Itô product rule** adds a cross-quadratic-variation term:
+$$d(X_t Y_t) = X_t\,dY_t + Y_t\,dX_t + dX_t\,dY_t.$$
 
-*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+1. **Geometric Brownian Motion (GBM):**
+   $$dS_t = \mu S_t\,dt + \sigma S_t\,dB_t.$$
+   Apply Itô's Lemma to $f(S_t) = \ln S_t$ ($f' = 1/S$, $f'' = -1/S^2$):
+   $$d(\ln S_t) = \frac{1}{S_t}(\mu S_t\,dt + \sigma S_t\,dB_t) + \frac{1}{2}\left(-\frac{1}{S_t^2}\right)(\sigma^2 S_t^2\,dt) = \left(\mu - \tfrac{1}{2}\sigma^2\right)dt + \sigma\,dB_t.$$
+   Integrating from $0$ to $t$ yields the **exact lognormal solution**:
+   $$S_t = S_0 \exp\!\left[\left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma B_t\right], \qquad \ln\!\left(\frac{S_t}{S_0}\right) \sim \mathcal{N}\!\left(\left(\mu - \tfrac{1}{2}\sigma^2\right)t,\; \sigma^2 t\right).$$
+   Notice the crucial **convexity / Itô correction** $-\frac{1}{2}\sigma^2$: the mean is $\mathbb{E}[S_t] = S_0 e^{\mu t}$, whereas the median is $S_0 e^{(\mu - \frac{1}{2}\sigma^2)t} < \mathbb{E}[S_t]$!
 
-## Worked Exam-Style Examples
+2. **Ornstein–Uhlenbeck (Mean-Reverting) Process (BUS4028F 2025 Test 2 Q1!):**
+   $$dX_t = \alpha(\theta - X_t)\,dt + \sigma\,dB_t \qquad (\alpha > 0).$$
+   Apply Itô's Lemma to the integrating-factor transform $Y_t = e^{\alpha t} X_t$:
+   $$d(e^{\alpha t} X_t) = \alpha e^{\alpha t} X_t\,dt + e^{\alpha t}\big[\alpha(\theta - X_t)\,dt + \sigma\,dB_t\big] = \alpha\theta e^{\alpha t}\,dt + \sigma e^{\alpha t}\,dB_t.$$
+   Integrating from $0$ to $t$ and dividing by $e^{\alpha t}$ yields the exact Gaussian distribution:
+   $$X_t = X_0 e^{-\alpha t} + \theta(1 - e^{-\alpha t}) + \sigma\int_0^t e^{-\alpha(t-s)}\,dB_s \sim \mathcal{N}\!\left(X_0 e^{-\alpha t} + \theta(1 - e^{-\alpha t}),\; \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha t}\right)\right).$$
 
-::: {.exam-box}
-**Worked Example 4.1 (Template).**
-Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
-:::
+---
 
-## Recurring Questions, Examiner Traps & MCQ Patterns
+## 4.3 Lognormal Model, Empirical Critiques & the Wilkie Model (UCT Ch. 9)
 
-::: {.callout-warning}
-## ASSA / IFoA Examiner's Report Notes
-- Record high-frequency exam triggers for **Stochastic Asset Models, Brownian Motion & Itô Calculus** here.
-- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
-:::
+### Limitations of GBM for Real Equity Prices
 
-## Computational Lab (Python / R)
+While GBM guarantees **limited liability** ($S_t > 0$), multiplicative scale-invariance, and tractable option pricing, empirical share returns exhibit four well-documented departures (frequently tested in BUS4028F essay questions):
 
-```python
-# Add reproducible numerical verification or Paper B simulation code here
+1. **Fat tails (leptokurtosis) & negative skewness:** Extreme crashes occur far more frequently than predicted by a Normal log-return distribution.
+2. **Volatility clustering & stochastic volatility:** Volatility is not constant; calm periods cluster with calm periods and turbulent periods cluster (motivating ARCH/GARCH and Heston models).
+3. **Jumps / discontinuities:** Overnight news and market crashes violate continuous sample paths (motivating jump-diffusion models).
+4. **Mean reversion over long horizons & non-constant drift/risk-free rate.**
+
+### Discrete-Time Actuarial Asset Models: The Wilkie Model
+
+For long-term actuarial liability valuation (pensions, life guarantees), **stochastic asset models** such as the **Wilkie (1986, 1995) cascade model** link economic series sequentially:
+
+- **Inflation $I(t)$** sits at the top of the cascade as an $\text{AR}(1)$ process: $I(t) = \mu_I + a_I\big(I(t-1) - \mu_I\big) + \sigma_I Z_I(t)$.
+- **Share dividend yield**, **dividend growth**, **long-term gilt yields**, and **property yields** cascade downward from inflation and their own AR/MA innovations.
+- **Key actuarial pros & cons:** Captures long-run mean reversion, inflation linkage, and cross-asset correlations across decades; however, it is *not* arbitrage-free for short-dated derivative pricing and parameter estimates are sensitive to the calibration era.
+
+---
+
+## 4.4 Worked Example & Visualising GBM vs. Ornstein–Uhlenbeck Paths
+
+### Example 4.1 (GBM Distribution vs. Mean–Median Gap)
+
+A non-dividend-paying share follows GBM with $S_0 = 100$, drift $\mu = 9\%$ p.a., and volatility $\sigma = 25\%$ p.a. Over horizon $T = 2$ years:
+
+1. **Log-return distribution:** $\ln(S_2/100) \sim \mathcal{N}\big((0.09 - 0.5\times 0.25^2)\times 2,\; 0.25^2 \times 2\big) = \mathcal{N}(0.1175,\; 0.1250)$, so standard deviation is $\sqrt{0.1250} = 0.353553$.
+2. **Expected value vs. Median:**
+   $$\mathbb{E}[S_2] = 100\,e^{0.09 \times 2} = 119.7217, \qquad \operatorname{Med}(S_2) = 100\,e^{0.1175} = 112.4682.$$
+3. **Probability of exceeding $120$:**
+   $$P(S_2 > 120) = P\!\left(Z > \frac{\ln(1.20) - 0.1175}{0.353553}\right) = 1 - \Phi(0.18334) = 42.73\%.$$
+
+```{python}
+#| label: fig-gbm-ou-paths
+#| fig-cap: "Left: Simulated Geometric Brownian Motion sample paths ($S_0=100, \\mu=9\\%, \\sigma=25\\%$) comparing the theoretical mean $S_0 e^{\\mu t}$ against the lower median $S_0 e^{(\\mu - \\sigma^2/2)t}$. Right: Mean-reverting Ornstein–Uhlenbeck / Vasicek short-rate paths converging toward $\\theta = 6\\%$ with stationary $\\pm 2\\sigma_{\\infty}$ band."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+rng = np.random.default_rng(2027)
+T, N_steps, n_paths = 2.0, 400, 12
+dt = T / N_steps
+t = np.linspace(0, T, N_steps + 1)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+# --- Panel 1: GBM paths ---
+S0, mu, sig = 100.0, 0.09, 0.25
+dW = rng.normal(0, np.sqrt(dt), size=(n_paths, N_steps))
+W = np.hstack([np.zeros((n_paths, 1)), np.cumsum(dW, axis=1)])
+S = S0 * np.exp((mu - 0.5 * sig**2) * t + sig * W)
+
+for i in range(n_paths):
+    ax1.plot(t, S[i], color=SLATE, alpha=0.35, lw=1.0)
+ax1.plot(t, S0 * np.exp(mu * t), color=CRIMSON, lw=2.6, label=r"Mean $\mathbb{E}[S_t] = S_0 e^{\mu t}$")
+ax1.plot(t, S0 * np.exp((mu - 0.5*sig**2) * t), color=TEAL, lw=2.4, ls="--",
+         label=r"Median $S_0 e^{(\mu - \frac{1}{2}\sigma^2)t}$")
+
+ax1.set_title("Geometric Brownian Motion (Itô Correction Gap)", fontsize=10.5, fontweight="bold", color=NAVY)
+ax1.set_xlabel("Time $t$ (years)")
+ax1.set_ylabel("Share Price $S_t$")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="upper left", fontsize=8.2, frameon=True)
+
+# --- Panel 2: Ornstein-Uhlenbeck paths ---
+T_ou = 5.0
+dt_ou = T_ou / N_steps
+t_ou = np.linspace(0, T_ou, N_steps + 1)
+alpha, theta, sig_ou, r0 = 0.80, 0.06, 0.02, 0.025
+X = np.zeros((n_paths, N_steps + 1))
+X[:, 0] = r0
+for k in range(N_steps):
+    z = rng.normal(0, 1, size=n_paths)
+    # Exact OU transition
+    exp_a = np.exp(-alpha * dt_ou)
+    sd_step = sig_ou * np.sqrt((1 - exp_a**2) / (2 * alpha))
+    X[:, k+1] = X[:, k]*exp_a + theta*(1 - exp_a) + sd_step * z
+
+mean_ou = r0 * np.exp(-alpha * t_ou) + theta * (1 - np.exp(-alpha * t_ou))
+sd_ou = sig_ou * np.sqrt((1 - np.exp(-2 * alpha * t_ou)) / (2 * alpha))
+
+for i in range(n_paths):
+    ax2.plot(t_ou, X[i] * 100, color=SLATE, alpha=0.35, lw=1.0)
+ax2.plot(t_ou, mean_ou * 100, color=NAVY, lw=2.5, label=r"Conditional mean $\mathbb{E}[X_t]$")
+ax2.fill_between(t_ou, (mean_ou - 2*sd_ou)*100, (mean_ou + 2*sd_ou)*100,
+                 color=TEAL, alpha=0.14, label=r"$\pm 2\,\mathrm{SD}(X_t)$ band")
+ax2.axhline(theta * 100, color=GOLD, lw=2.0, ls="--", label=r"Long-run mean $\theta = 6\%$")
+
+ax2.set_title("Ornstein–Uhlenbeck Mean-Reverting Process", fontsize=10.5, fontweight="bold", color=NAVY)
+ax2.set_xlabel("Time $t$ (years)")
+ax2.set_ylabel("Short Rate $r_t$ (%)")
+ax2.grid(alpha=0.25)
+ax2.legend(loc="lower right", fontsize=8.0, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab — Ch. 4 Exact GBM vs. Monte Carlo & Itô Isometry
+
+```{python}
+import numpy as np
+from scipy.stats import norm
+
+S0, mu, sig, T = 100.0, 0.09, 0.25, 2.0
+E_exact   = S0 * np.exp(mu * T)
+Med_exact = S0 * np.exp((mu - 0.5 * sig**2) * T)
+P_gt_120  = 1 - norm.cdf((np.log(120 / S0) - (mu - 0.5 * sig**2) * T) / (sig * np.sqrt(T)))
+
+# Monte Carlo check (200,000 exact draws)
+rng = np.random.default_rng(42)
+Z = rng.standard_normal(200_000)
+ST = S0 * np.exp((mu - 0.5 * sig**2) * T + sig * np.sqrt(T) * Z)
+
+print(f"Exact  -> E[S_2] = {E_exact:.4f} | Median = {Med_exact:.4f} | P(S_2 > 120) = {P_gt_120:.4%}")
+print(f"MC 200k-> E[S_2] = {ST.mean():.4f} | Median = {np.median(ST):.4f} | P(S_2 > 120) = {(ST > 120).mean():.4%}")
 ```

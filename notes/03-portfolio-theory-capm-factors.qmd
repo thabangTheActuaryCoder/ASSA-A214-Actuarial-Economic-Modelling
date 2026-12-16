@@ -1,54 +1,246 @@
-# Mean-Variance Portfolio Theory, CAPM & Factor Models {#sec-03-portfolio-theory-capm-factors}
+# Mean–Variance Portfolio Theory, CAPM & Factor Models {#sec-portfolio-capm}
 
 ::: {.chapter-meta}
-[ASSA A214 Syllabus 3.1 – 3.3]{.assa-pill}
-[CM2 / CT8]{.assa-pill .assa-pill-slate}
-[[Lecture Slides (PDF)](slides-pdf/L03_Portfolio_Theory_CAPM_Factors.pdf)]{.assa-pill .assa-pill-slate}
+**2027 ASSA Syllabus:** 3.1 – 3.3 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 4 (Portfolio Theory), Ch. 5 (Models of Asset Returns) & Ch. 6 (Asset Pricing Models) · **Slides:** [L03 PDF](slides-pdf/L03_Portfolio_Theory_CAPM_Factors.pdf)
 :::
+
+Modern Portfolio Theory (Markowitz, 1952) formalises diversification as a constrained quadratic optimisation problem, while the **Capital Asset Pricing Model (CAPM)** and **Multi-Factor / Arbitrage Pricing Theory (APT)** link a security's expected return strictly to its non-diversifiable systematic risk [@markowitz1952portfolio].
+
+---
+
+## 3.1 Mean–Variance Portfolio Theory (Markowitz)
+
+Mean–variance analysis is exact under either of two assumptions: (i) asset returns are **jointly Normally distributed**, or (ii) investors have **quadratic utility**.
+
+For a portfolio of $N$ risky assets with weights $\mathbf{x} = (x_1, \dots, x_N)^\top$ summing to $\sum_{i=1}^N x_i = 1$, expected return vector $\mathbf{E} = (E_1, \dots, E_N)^\top$, and covariance matrix $\boldsymbol{\Sigma}$ ($C_{ij} = \operatorname{Cov}(R_i, R_j)$, $V_i = C_{ii} = \sigma_i^2$):
+
+$$E_P = \sum_{i=1}^N x_i E_i = \mathbf{x}^\top \mathbf{E}, \qquad V_P = \sum_{i=1}^N \sum_{j=1}^N x_i x_j C_{ij} = \mathbf{x}^\top \boldsymbol{\Sigma} \mathbf{x}.$$
+
+### Two-Asset Minimum Variance Portfolio (Exact Formula)
 
 ::: {.callout-note}
-## Chapter Status: Ready for Content
-This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+## Theorem 3.1 (Two-Asset Global Minimum Variance Portfolio)
+For two risky assets $A$ and $B$ with variances $V_A, V_B$, correlation $\rho \in [-1, 1]$, and covariance $C_{AB} = \rho\sqrt{V_A V_B}$, let $x_A$ be the weight in $A$ and $x_B = 1 - x_A$. The portfolio variance $V_P(x_A) = x_A^2 V_A + (1-x_A)^2 V_B + 2x_A(1-x_A)C_{AB}$ is minimised at:
+$$x_A^* = \frac{V_B - C_{AB}}{V_A + V_B - 2C_{AB}}, \qquad x_B^* = 1 - x_A^* = \frac{V_A - C_{AB}}{V_A + V_B - 2C_{AB}}.$$
 :::
 
-## 2027 Syllabus Objectives Checklist
-
-- [ ] **3.1.1–3.1.4 Mean-variance assumptions, efficient frontier, multi-asset portfolio risk/return, and diversification.**
-- [ ] **3.2.1–3.2.4 Sharpe–Lintner–Mossin CAPM, CML/SML calculations, limitations, extensions, and parameter estimation.**
-- [ ] **3.3.1–3.3.5 Single-index model, diversifiable vs. systematic risk, macroeconomic/fundamental/statistical multifactor models.**
-
-## Core Theory, Definitions & Proofs
-
-::: {#thm-03-portfolio-theory-capm-factors-placeholder}
-## Key Result (To Be Completed)
-Add the foundational theorem or formula for **Mean-Variance Portfolio Theory, CAPM & Factor Models** here.
-:::
-
-::: {.proof}
-Add step-by-step derivation or first-principles proof here.
-:::
-
-## Visual Intuition & Diagrams
-
-*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
-
-## Worked Exam-Style Examples
-
-::: {.exam-box}
-**Worked Example 3.1 (Template).**
-Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
-:::
-
-## Recurring Questions, Examiner Traps & MCQ Patterns
+**Proof:** Differentiate $V_P(x_A)$ with respect to $x_A$ and set to zero:
+$$\frac{dV_P}{dx_A} = 2x_A V_A - 2(1 - x_A)V_B + 2(1 - 2x_A)C_{AB} = 0 \implies x_A(V_A + V_B - 2C_{AB}) = V_B - C_{AB}.$$
+The second derivative $2(V_A + V_B - 2C_{AB}) = 2\operatorname{Var}(R_A - R_B) \geq 0$ confirms a global minimum. $\square$
 
 ::: {.callout-warning}
-## ASSA / IFoA Examiner's Report Notes
-- Record high-frequency exam triggers for **Mean-Variance Portfolio Theory, CAPM & Factor Models** here.
-- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+## Examiner's Report Trap — Perfect Correlation $\rho = +1$ (CM2A September 2024 Q6!)
+In **CM2A Sep 2024 Q6**, $V_B = 4V_A$ and $\rho = +1$ (so $C_{AB} = 2V_A$). Plugging directly into Theorem 3.1 gives:
+$$x_A^* = \frac{4V_A - 2V_A}{V_A + 4V_A - 4V_A} = 2, \qquad x_B^* = -1 \quad (\text{short-selling } B!), \qquad V_P^* = 4V_A + 4V_A - 8V_A = 0!$$
+**Many candidates lost marks** by assuming $\rho = +1$ prevents risk reduction. That is only true when **short-selling is prohibited** ($x_i \geq 0$). When short-selling is allowed and $\sigma_A \neq \sigma_B$, you can *always* construct a zero-variance portfolio whenever $\rho = \pm 1$!
 :::
 
-## Computational Lab (Python / R)
+### General $N$-Asset Efficient Frontier (Lagrangian Formulation)
 
-```python
-# Add reproducible numerical verification or Paper B simulation code here
+To trace the **minimum-variance frontier** for a target expected return $E_P$ (allowing short sales), solve:
+$$\min_{\mathbf{x}} \; \frac{1}{2}\sum_{i=1}^N \sum_{j=1}^N x_i x_j C_{ij} \quad \text{subject to} \quad \sum_{i=1}^N x_i E_i = E_P, \quad \sum_{i=1}^N x_i = 1.$$
+Forming the Lagrangian $\mathcal{L} = \frac{1}{2}\mathbf{x}^\top\boldsymbol{\Sigma}\mathbf{x} - \lambda(\mathbf{x}^\top\mathbf{E} - E_P) - \mu(\mathbf{x}^\top\mathbf{1} - 1)$ yields the $N+2$ linear first-order conditions:
+$$\sum_{j=1}^N x_j C_{ij} - \lambda E_i - \mu = 0 \quad (i = 1, \dots, N), \qquad \sum_{i=1}^N x_i E_i = E_P, \qquad \sum_{i=1}^N x_i = 1.$$
+The **efficient frontier** is the upper branch of this hyperbola in $(\sigma_P, E_P)$ space (above the global MVP). Every risk-averse investor chooses the point where their highest indifference curve is tangent to the efficient frontier.
+
+---
+
+## 3.2 Adding a Risk-Free Asset, Separation Theorem & CAPM
+
+Now introduce a risk-free asset returning $r_f$ with zero variance. Combining $r_f$ with any risky portfolio $T$ traces a straight ray in $(\sigma, E)$ space with slope equal to the **Sharpe Ratio** $(E_T - r_f)/\sigma_T$. The ray with maximum slope is tangent to the risky efficient frontier at the **Tangency (Market) Portfolio $M$** — defining the **Capital Market Line (CML)**:
+
+$$E_P = r_f + \left(\frac{E_M - r_f}{\sigma_M}\right)\sigma_P \qquad (\text{holds ONLY for efficient portfolios } P!).$$
+
+- **Tobin's Two-Fund Separation Theorem:** All mean–variance investors hold the **exact same** composition of risky assets (the market portfolio $M$), differing *only* in the proportion invested in $M$ versus the risk-free asset $r_f$.
+
+### Capital Asset Pricing Model (CAPM) & Security Market Line (SML)
+
+Under the standard CAPM assumptions (homogeneous expectations, single period, frictionless market, unlimited borrowing/lending at $r_f$, investors are mean–variance optimisers and price takers), market clearing forces the tangency portfolio to be the **value-weighted market portfolio $M$**.
+
+::: {.callout-note}
+## Theorem 3.2 (CAPM Security Market Line Derivation)
+In equilibrium, the expected return on **any** individual security or inefficient portfolio $i$ satisfies:
+$$E_i = r_f + \beta_i (E_M - r_f), \qquad \text{where } \beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\operatorname{Var}(R_M)} = \frac{\sigma_{iM}}{\sigma_M^2}.$$
+:::
+
+**Proof (Marginal Portfolio Perturbation):** Consider investing weight $w$ in security $i$ and $(1 - w)$ in the market portfolio $M$. Its return and volatility are:
+$$E(w) = w E_i + (1-w) E_M, \qquad \sigma(w) = \sqrt{w^2 \sigma_i^2 + (1-w)^2 \sigma_M^2 + 2w(1-w)\sigma_{iM}}.$$
+At $w = 0$, this curve passes through $M$ and must be **tangent to the CML** (otherwise it would cross above the CML, violating efficiency). Equating slopes at $w = 0$:
+$$\left.\frac{dE}{d\sigma}\right|_{w=0} = \frac{dE/dw|_{0}}{d\sigma/dw|_{0}} = \frac{E_i - E_M}{(\sigma_{iM} - \sigma_M^2)/\sigma_M} = \frac{E_M - r_f}{\sigma_M}.$$
+Multiplying both sides by $(\sigma_{iM} - \sigma_M^2)/\sigma_M$ gives $E_i - E_M = (E_M - r_f)\left(\frac{\sigma_{iM}}{\sigma_M^2} - 1\right)$, which rearranges immediately to $E_i = r_f + \beta_i(E_M - r_f)$. $\square$
+
+| Feature | Capital Market Line (CML) | Security Market Line (SML) |
+| :--- | :--- | :--- |
+| **Applies to** | **Efficient portfolios ONLY** | **All** individual securities & portfolios |
+| **Risk axis ($x$-axis)** | Total risk $\sigma_P$ | Systematic risk $\beta_i$ |
+| **Slope** | Sharpe Ratio $(E_M - r_f)/\sigma_M$ | Market Risk Premium $(E_M - r_f)$ |
+| **Vertical deviation** | Inefficient portfolios lie strictly *below* CML | **Jensen's alpha** $\alpha_i = E_i - [r_f + \beta_i(E_M - r_f)]$ (above = undervalued, below = overvalued) |
+
+---
+
+## 3.3 Single-Index & Multi-Factor Models (UCT Ch. 5)
+
+To avoid estimating $\frac{N(N-1)}{2}$ pairwise covariances (e.g. $4\,950$ covariances for $N=100$ stocks), **factor models** express returns via common risk drivers.
+
+### Sharpe's Single-Index Model
+
+$$R_i = \alpha_i + \beta_i R_M + \varepsilon_i, \qquad \mathbb{E}[\varepsilon_i] = 0, \quad \operatorname{Cov}(R_M, \varepsilon_i) = 0, \quad \operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0 \; (i \neq j).$$
+
+This immediately decomposes total risk into **systematic** and **specific (idiosyncratic)** variance, and simplifies pairwise covariance to a single product:
+$$\operatorname{Var}(R_i) = \underbrace{\beta_i^2 \sigma_M^2}_{\text{Systematic}} + \underbrace{\sigma_{\varepsilon_i}^2}_{\text{Specific}}, \qquad \operatorname{Cov}(R_i, R_j) = \beta_i \beta_j \sigma_M^2 \quad (i \neq j).$$
+
+For a portfolio with weights $x_i$, $\alpha_P = \sum x_i \alpha_i$, $\beta_P = \sum x_i \beta_i$, and:
+$$V_P = \beta_P^2 \sigma_M^2 + \sum_{i=1}^N x_i^2 \sigma_{\varepsilon_i}^2.$$
+For an equally weighted portfolio ($x_i = 1/N$) with bounded specific variances $\sigma_{\varepsilon_i}^2 \leq \bar{\sigma}^2$, $\sum x_i^2 \sigma_{\varepsilon_i}^2 \leq \bar{\sigma}^2 / N \to 0$ as $N \to \infty$: **specific risk diversifies away, systematic risk $\beta_P^2 \sigma_M^2$ remains**.
+
+### Multi-Factor Models & Arbitrage Pricing Theory (APT)
+
+A $K$-factor linear model writes:
+$$R_i = a_i + \sum_{k=1}^K b_{ik} I_k + c_i,$$
+where factors $I_k$ may be **macroeconomic** (inflation, GDP growth, credit spreads), **fundamental** (Fama–French size SMB, value HML, momentum), or **statistical** (PCA). Under **APT (Ross, 1976)**, in a large well-diversified frictionless market with no asymptotic arbitrage, expected returns are linear in factor sensitivities:
+$$E_i = \lambda_0 + \sum_{k=1}^K \lambda_k b_{ik},$$
+where $\lambda_0 = r_f$ and $\lambda_k$ is the risk premium for unit exposure to factor $k$. Unlike CAPM, APT does **not** require mean–variance preferences or a single observable market portfolio, though it does not identify *which* factors belong in the model.
+
+---
+
+## 3.4 Worked Example & Visualising the Frontier, CML & SML
+
+### Example 3.1 (Two-Asset Frontier, Tangency Portfolio & CAPM Betas)
+
+Consider two risky assets $A$ and $B$ and a risk-free rate $r_f = 4\%$:
+- Asset $A$: $E_A = 8\%$, $\sigma_A = 12\%$ ($V_A = 0.0144$)
+- Asset $B$: $E_B = 14\%$, $\sigma_B = 22\%$ ($V_B = 0.0484$)
+- Correlation $\rho_{AB} = 0.20 \implies C_{AB} = 0.20(0.12)(0.22) = 0.00528$.
+
+1. **Global Minimum Variance Portfolio (MVP):**
+   $$x_A^* = \frac{0.0484 - 0.00528}{0.0144 + 0.0484 - 2(0.00528)} = \frac{0.04312}{0.05224} = 0.8254, \qquad x_B^* = 0.1746.$$
+   This yields $E_{\text{MVP}} = 9.05\%$ and $\sigma_{\text{MVP}} = 11.32\%$ (strictly lower than *both* $\sigma_A = 12\%$ and $\sigma_B = 22\%$!).
+2. **Tangency Portfolio $M$:** Solving $\boldsymbol{\Sigma}\mathbf{z} = \mathbf{E} - r_f\mathbf{1}$ and normalising $w_i = z_i / \sum z_j$ gives $w_A = 0.5340$, $w_B = 0.4660$, with $E_M = 10.80\%$, $\sigma_M = 13.13\%$, and maximum Sharpe ratio $\text{SR}_M = 0.5175$.
+3. **CAPM Consistency Check:** Computing $\beta_i = \operatorname{Cov}(R_i, R_M)/\sigma_M^2$ yields $\beta_A = 0.5886$ and $\beta_B = 1.4714$. Checking the SML:
+   $$r_f + \beta_A(E_M - r_f) = 4\% + 0.5886(6.7961\%) = 8.00\% = E_A, \qquad r_f + \beta_B(E_M - r_f) = 14.00\% = E_B. \quad \checkmark$$
+
+```{python}
+#| label: fig-efficient-frontier-capm
+#| fig-cap: "Left: Two-asset opportunity set for varying correlations $\\rho \\in \\{-1, +0.2, +1\\}$, showing the Global MVP, Tangency Portfolio $M$, and the Capital Market Line (CML). Right: The Security Market Line (SML) plotting Assets $A, B, M$ and illustrating positive/negative Jensen's alpha."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+EA, sA = 0.08, 0.12
+EB, sB = 0.14, 0.22
+rf = 0.04
+rho = 0.20
+VA, VB, CAB = sA**2, sB**2, rho*sA*sB
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.4))
+
+# --- Panel 1: Opportunity Set & CML ---
+w = np.linspace(-0.2, 1.2, 300)
+for r_val, col, ls, lbl in [(-1.0, SLATE, ":", r"$\rho = -1$"),
+                            (1.0, SLATE, "--", r"$\rho = +1$"),
+                            (0.20, NAVY, "-", r"$\rho = +0.20$")]:
+    c_ab = r_val * sA * sB
+    ep = w * EA + (1 - w) * EB
+    sp = np.sqrt(np.maximum(w**2 * VA + (1-w)**2 * VB + 2*w*(1-w)*c_ab, 0.0))
+    ax1.plot(sp * 100, ep * 100, color=col, ls=ls, lw=2.4 if r_val==0.2 else 1.3, label=lbl)
+
+# MVP & Tangency
+xA_mvp = (VB - CAB) / (VA + VB - 2*CAB)
+E_mvp = xA_mvp*EA + (1-xA_mvp)*EB
+s_mvp = np.sqrt(xA_mvp**2*VA + (1-xA_mvp)**2*VB + 2*xA_mvp*(1-xA_mvp)*CAB)
+
+Sig = np.array([[VA, CAB], [CAB, VB]])
+w_t = np.linalg.solve(Sig, np.array([EA - rf, EB - rf]))
+w_t /= w_t.sum()
+E_t = w_t @ np.array([EA, EB])
+s_t = np.sqrt(w_t @ Sig @ w_t)
+SR = (E_t - rf) / s_t
+
+sig_cml = np.linspace(0, 26, 100)
+ax1.plot(sig_cml, (rf + SR * (sig_cml / 100)) * 100, color=CRIMSON, lw=2.2, label="Capital Market Line (CML)")
+
+ax1.scatter([sA*100, sB*100], [EA*100, EB*100], color=NAVY, s=48, zorder=5)
+ax1.scatter([s_mvp*100], [E_mvp*100], color=TEAL, s=65, marker="D", zorder=6, label="Global MVP")
+ax1.scatter([s_t*100], [E_t*100], color=CRIMSON, s=85, marker="*", zorder=6, label="Tangency Portfolio M")
+
+ax1.text(sA*100 + 0.6, EA*100 - 0.5, "A", fontsize=9, fontweight="bold", color=NAVY)
+ax1.text(sB*100 + 0.6, EB*100 - 0.3, "B", fontsize=9, fontweight="bold", color=NAVY)
+ax1.text(s_mvp*100 - 0.5, E_mvp*100 - 1.1, "MVP", fontsize=8.5, fontweight="bold", color=TEAL, ha="right")
+ax1.text(s_t*100 - 0.6, E_t*100 + 0.7, "M", fontsize=9.5, fontweight="bold", color=CRIMSON, ha="right")
+
+ax1.set_title("Markowitz Frontier & Capital Market Line", fontsize=10.5, fontweight="bold", color=NAVY)
+ax1.set_xlabel(r"Portfolio Volatility $\sigma_P$ (%)")
+ax1.set_ylabel(r"Expected Return $E_P$ (%)")
+ax1.set_xlim(0, 26)
+ax1.set_ylim(3, 17)
+ax1.grid(alpha=0.25)
+ax1.legend(loc="lower right", fontsize=7.6, frameon=True)
+
+# --- Panel 2: Security Market Line (SML) ---
+betas = (Sig @ w_t) / (s_t**2)
+b_grid = np.linspace(0, 1.8, 100)
+sml = (rf + b_grid * (E_t - rf)) * 100
+
+ax2.plot(b_grid, sml, color=NAVY, lw=2.4, label=r"SML: $E_i = r_f + \beta_i(E_M - r_f)$")
+ax2.scatter([0, betas[0], 1.0, betas[1]], [rf*100, EA*100, E_t*100, EB*100],
+            color=[SLATE, TEAL, CRIMSON, TEAL], s=60, zorder=5)
+ax2.text(betas[0]+0.04, EA*100-0.6, f"A ($\\beta={betas[0]:.2f}$)", fontsize=8.5, color=TEAL, fontweight="bold")
+ax2.text(1.0+0.04, E_t*100-0.6, r"M ($\beta=1$)", fontsize=8.8, color=CRIMSON, fontweight="bold")
+ax2.text(betas[1]-0.05, EB*100+0.5, f"B ($\\beta={betas[1]:.2f}$)", fontsize=8.5, color=TEAL, fontweight="bold", ha="right")
+
+# Mispriced stock with positive alpha
+b_u, E_u = 0.85, 11.8
+E_fair = (rf + b_u*(E_t - rf))*100
+ax2.scatter([b_u], [E_u], color=GOLD, s=70, marker="^", zorder=6, label=r"Undervalued ($\alpha > 0$)")
+ax2.vlines(b_u, E_fair, E_u, color=GOLD, lw=2.0, ls="--")
+ax2.text(b_u - 0.05, 0.5*(E_u + E_fair), r"$+\alpha$", color=GOLD, fontweight="bold", ha="right", fontsize=9.5)
+
+ax2.set_title("CAPM Security Market Line & Jensen's Alpha", fontsize=10.5, fontweight="bold", color=NAVY)
+ax2.set_xlabel(r"Systematic Risk $\beta_i$")
+ax2.set_ylabel(r"Expected Return $E_i$ (%)")
+ax2.set_xlim(0, 1.75)
+ax2.set_ylim(3, 17)
+ax2.grid(alpha=0.25)
+ax2.legend(loc="lower right", fontsize=8.0, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab — Ch. 3 Portfolio Optimisation & CAPM
+
+```{python}
+import numpy as np
+
+EA, sA, EB, sB, rho, rf = 0.08, 0.12, 0.14, 0.22, 0.20, 0.04
+VA, VB, CAB = sA**2, sB**2, rho * sA * sB
+Sig = np.array([[VA, CAB], [CAB, VB]])
+E_vec = np.array([EA, EB])
+
+# 1. Global Minimum Variance Portfolio
+xA_mvp = (VB - CAB) / (VA + VB - 2 * CAB)
+w_mvp = np.array([xA_mvp, 1 - xA_mvp])
+E_mvp = w_mvp @ E_vec
+s_mvp = np.sqrt(w_mvp @ Sig @ w_mvp)
+
+# 2. Tangency (Market) Portfolio
+z = np.linalg.solve(Sig, E_vec - rf)
+w_M = z / z.sum()
+E_M = w_M @ E_vec
+s_M = np.sqrt(w_M @ Sig @ w_M)
+SR_M = (E_M - rf) / s_M
+
+# 3. CAPM Betas & SML Check
+betas = (Sig @ w_M) / (s_M**2)
+sml_E = rf + betas * (E_M - rf)
+
+print(f"Global MVP -> w = ({w_mvp[0]:.4f}, {w_mvp[1]:.4f}) | E = {E_mvp:.4%} | sigma = {s_mvp:.4%}")
+print(f"Tangency M -> w = ({w_M[0]:.4f}, {w_M[1]:.4f}) | E = {E_M:.4%} | sigma = {s_M:.4%} | SR = {SR_M:.4f}")
+print(f"CAPM Betas -> beta_A = {betas[0]:.4f}, beta_B = {betas[1]:.4f}")
+print(f"SML Check  -> E_A_SML = {sml_E[0]:.4%} (exact {EA:.4%}), E_B_SML = {sml_E[1]:.4%} (exact {EB:.4%})")
 ```

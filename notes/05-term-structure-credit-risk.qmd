@@ -1,54 +1,206 @@
-# Interest-Rate Models & Credit Risk {#sec-05-term-structure-credit-risk}
+# Interest-Rate Models & Credit Risk {#sec-term-structure-credit}
 
 ::: {.chapter-meta}
-[ASSA A214 Syllabus 3.5 – 3.6]{.assa-pill}
-[CM2 / CT8]{.assa-pill .assa-pill-slate}
-[[Lecture Slides (PDF)](slides-pdf/L05_Term_Structure_Credit_Risk.pdf)]{.assa-pill .assa-pill-slate}
+**2027 ASSA Syllabus:** 3.5 – 3.6 (Part of Asset Valuations, 30%) · **UCT BUS4028F:** Ch. 15 (The Term Structure of Interest Rates) & Ch. 16 (Credit Risk) · **Slides:** [L05 PDF](slides-pdf/L05_Term_Structure_Credit_Risk.pdf)
 :::
+
+Fixed-income actuaries must model two distinct risks: **stochastic fluctuations in risk-free interest rates** (term-structure models) and the **probability and severity of counterparty default** (structural and intensity-based credit models). Notably, **CM2A September 2024 Q2** (Merton structural credit model) was flagged by the Chief Examiner as the single most challenging question on the entire paper — making conceptual mastery here a decisive pass/fail edge.
+
+---
+
+## 5.1 Term Structure of Interest Rates (UCT Ch. 15)
+
+Let $B(t, T)$ (or $P(t, T)$) denote the time-$t$ price of a default-free **zero-coupon bond (ZCB)** paying $1$ at maturity $T$. Under the risk-neutral measure $\mathbb{Q}$ with stochastic instantaneous **short rate** $r_t$:
+$$B(t, T) = \mathbb{E}_{\mathbb{Q}}\!\left[\exp\!\left(-\int_t^T r_u\,du\right) \;\middle|\; \mathcal{F}_t\right].$$
+
+Key rates (explicitly tested in **CM2A April 2025 Q3**):
+- **Spot (zero) yield:** $R(t, T) = -\dfrac{\ln B(t, T)}{T - t}$.
+- **Instantaneous forward rate:** $f(t, T) = -\dfrac{\partial}{\partial T}\ln B(t, T)$, with $r_t = f(t, t)$ and $B(t, T) = \exp\!\left(-\int_t^T f(t, u)\,du\right)$.
+
+### Comparing the Three One-Factor Models (Vasicek, CIR & Hull–White)
+
+| Model | Risk-Neutral Short-Rate SDE ($dr_t$) | Distribution of $r_t$ | Can $r_t < 0$? | Key Strength / Limitation |
+| :--- | :--- | :--- | :---: | :--- |
+| **Vasicek (1977)** | $dr_t = a(b - r_t)\,dt + \sigma\,d\tilde{W}_t$ | Normal (OU process) | **Yes** (positive prob.) | Closed-form ZCB & bond options; **cannot** fit today's initial yield curve exactly |
+| **Cox–Ingersoll–Ross (CIR, 1985)** | $dr_t = a(b - r_t)\,dt + \sigma\sqrt{r_t}\,d\tilde{W}_t$ | Non-central $\chi^2$ | **No** (strictly $>0$ if Feller $2ab \geq \sigma^2$) | Non-negative rates, vol scales with $\sqrt{r_t}$; still cannot match initial yield curve exactly |
+| **Hull–White (1990)** | $dr_t = \big(\theta(t) - a r_t\big)\,dt + \sigma\,d\tilde{W}_t$ | Normal | **Yes** | Time-varying drift $\theta(t)$ fits today's observed yield curve **exactly** |
+
+### Exact Affine Term Structure for Vasicek
 
 ::: {.callout-note}
-## Chapter Status: Ready for Content
-This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+## Theorem 5.1 (Vasicek Zero-Coupon Bond Pricing Formula)
+Under the Vasicek risk-neutral dynamics $dr_t = a(b - r_t)\,dt + \sigma\,d\tilde{W}_t$ ($a, \sigma > 0$), the ZCB price is exponential-affine in the current short rate $r_t$:
+$$B(t, T) = A(t, T)\exp\!\big(-B_0(t, T)\,r_t\big),$$
+where $\tau = T - t$ and:
+$$B_0(t, T) = \frac{1 - e^{-a\tau}}{a}, \qquad A(t, T) = \exp\!\left[\big(B_0(t, T) - \tau\big)\frac{a^2 b - \tfrac{1}{2}\sigma^2}{a^2} - \frac{\sigma^2 B_0(t, T)^2}{4a}\right].$$
 :::
 
-## 2027 Syllabus Objectives Checklist
+**Long-horizon limit:** As $\tau \to \infty$, $B_0(t,T) \to 1/a$, so the infinitely long spot rate converges to $R_\infty = b - \dfrac{\sigma^2}{2a^2}$ (strictly below the mean-reversion target $b$ due to **bond convexity**!).
 
-- [ ] **3.5.1–3.5.4 Term structure concepts, desirable model properties, risk-neutral bond & derivative pricing for 1-factor diffusions.**
-- [ ] **3.5.5 Vasicek, Cox–Ingersoll–Ross (CIR), and Hull–White models and their limitations.**
-- [ ] **3.6.1–3.6.4 Credit events & recovery rates; structural (Merton) vs. reduced-form / intensity-based & 2-state credit rating models.**
+### Limitations of One-Factor Models & the Heath–Jarrow–Morton (HJM) Framework
 
-## Core Theory, Definitions & Proofs
+- **One-Factor Limitation:** Because a single Brownian motion $d\tilde{W}_t$ drives the entire yield curve, changes in yields at **all maturities are instantaneously perfectly correlated** ($\rho = +1$) — preventing realistic twists, butterflies, or humped yield-curve shifts.
+- **HJM Framework (1992):** Instead of modelling only $r_t$, HJM models the **entire forward-rate curve** directly:
+  $$df(t, T) = \alpha(t, T)\,dt + \sum_{i=1}^n \sigma_i(t, T)\,d\tilde{W}_t^{(i)}.$$
+  No-arbitrage fixes the forward-rate drift uniquely from the volatility structure (**HJM Drift Condition**):
+  $$\alpha(t, T) = \sum_{i=1}^n \sigma_i(t, T)\int_t^T \sigma_i(t, u)\,du.$$
+  HJM automatically matches today's initial forward curve $f(0, T)$ and supports multi-factor curve deformations, at the cost that $r_t$ is generally **non-Markovian** (recombining trees fail; Monte Carlo is required).
 
-::: {#thm-05-term-structure-credit-risk-placeholder}
-## Key Result (To Be Completed)
-Add the foundational theorem or formula for **Interest-Rate Models & Credit Risk** here.
+---
+
+## 5.2 Credit Risk Models (UCT Ch. 16)
+
+Credit risk arises when a borrower fails to make promised coupon or principal payments. Credit events include bankruptcy, missed payment, restructuring, and credit-rating downgrade. Two modelling paradigms dominate A214:
+
+1. **Structural Models (Merton, 1974):** Default is driven *endogenously* by the firm's asset value $V_t$ falling below its debt obligation $L$ at maturity $T$.
+2. **Reduced-Form / Intensity Models (Two-State & Jarrow–Lando–Turnbull):** Default is modelled *exogenously* as the first jump of a Poisson / Markov transition process with hazard intensity $\lambda(t)$.
+
+### The Merton Structural Model (CM2A September 2024 Q2!)
+
+Consider a firm financed by equity $E_t$ and a single zero-coupon debt issue with face value $L$ maturing at time $T$. Total firm asset value $V_t = E_t + D_t$ follows GBM:
+$$dV_t = \mu_V V_t\,dt + \sigma_V V_t\,dW_t^{\mathbb{P}}, \qquad dV_t = r V_t\,dt + \sigma_V V_t\,d\tilde{W}_t^{\mathbb{Q}}.$$
+
+At maturity $T$:
+- **Shareholders (limited liability)** receive $E_T = \max(V_T - L,\, 0)$ — **identical to a European Call option** on the firm's assets $V$ with strike $L$!
+- **Bondholders** receive $D_T = \min(V_T, L) = L - \max(L - V_T,\, 0)$ — **identical to a risk-free ZCB of face $L$ MINUS a European Put option** on $V$ with strike $L$!
+
+::: {.callout-note}
+## Theorem 5.2 (Merton Equity, Debt, Credit Spread & Default Probabilities)
+Applying the Black–Scholes formula (Chapter 9) to the firm's assets $V_0$ with volatility $\sigma_V$, risk-free rate $r$, and maturity $T$:
+$$E_0 = V_0\Phi(d_1) - L e^{-rT}\Phi(d_2), \qquad D_0 = V_0 - E_0 = L e^{-rT}\Phi(d_2) + V_0\Phi(-d_1),$$
+where:
+$$d_1 = \frac{\ln(V_0 / L) + \left(r + \tfrac{1}{2}\sigma_V^2\right)T}{\sigma_V\sqrt{T}}, \qquad d_2 = d_1 - \sigma_V\sqrt{T}.$$
+
+Crucially, distinguish the **Risk-Neutral** vs. **Real-World** default probabilities:
+$$\text{PD}_{\mathbb{Q}} = \mathbb{Q}(V_T < L) = \Phi(-d_2), \qquad \text{PD}_{\mathbb{P}} = \mathbb{P}(V_T < L) = \Phi\!\left(-\frac{\ln(V_0/L) + \left(\mu_V - \tfrac{1}{2}\sigma_V^2\right)T}{\sigma_V\sqrt{T}}\right).$$
+The continuously compounded **credit spread** on the corporate ZCB is $s(0, T) = -\frac{1}{T}\ln(D_0/L) - r$.
 :::
-
-::: {.proof}
-Add step-by-step derivation or first-principles proof here.
-:::
-
-## Visual Intuition & Diagrams
-
-*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
-
-## Worked Exam-Style Examples
-
-::: {.exam-box}
-**Worked Example 5.1 (Template).**
-Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
-:::
-
-## Recurring Questions, Examiner Traps & MCQ Patterns
 
 ::: {.callout-warning}
-## ASSA / IFoA Examiner's Report Notes
-- Record high-frequency exam triggers for **Interest-Rate Models & Credit Risk** here.
-- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
+## Examiner's Report Deep Insight — Why Candidates Struggled on CM2A Sep 2024 Q2!
+Because equity is a **long call** ($E_0 = c(V_0, L)$) and risky debt is **risk-free bond minus a put** ($D_0 = L e^{-rT} - p(V_0, L)$):
+- **If asset volatility $\sigma_V$ increases** (e.g. management takes on a riskier project): the call option $E_0$ **increases in value** ($\mathcal{V} > 0$), while risky debt $D_0 = V_0 - E_0$ **falls in value** (credit spread widens!). Shareholders capture unlimited upside while bondholders absorb the downside — the classic *agency conflict / asset substitution* effect!
+- **Real-world vs. Risk-neutral PD:** For pricing debt/CDS, always use $r$ ($\text{PD}_{\mathbb{Q}}$). For actual default forecasting / solvency capital, use real-world drift $\mu_V$ ($\text{PD}_{\mathbb{P}}$). Normally $\mu_V > r \implies \text{PD}_{\mathbb{P}} < \text{PD}_{\mathbb{Q}}$.
 :::
 
-## Computational Lab (Python / R)
+### Reduced-Form / Intensity Models (Two-State & JLT)
 
-```python
-# Add reproducible numerical verification or Paper B simulation code here
+- **Two-State Model:** Default occurs at the first jump of a Poisson process with risk-neutral intensity $\tilde{\lambda}$ (time-homogeneous) or $\tilde{\lambda}(t)$, and fractional recovery $\delta \in [0, 1]$ of face value at maturity $T$ (recovery of treasury):
+  $$B_{\text{risky}}(0, T) = e^{-rT}\left[e^{-\tilde{\lambda} T} + \delta\big(1 - e^{-\tilde{\lambda} T}\big)\right].$$
+  When recovery $\delta = 0$, the credit spread equals the risk-neutral default intensity exactly: $s = \tilde{\lambda}$! (Recall **CM2A Sep 2024 Q8**: $B_{\text{risky}} = (100 - L)e^{-r}$, where expected loss $L = 100 \times \text{PD} \times \text{LGD}$.)
+- **Jarrow–Lando–Turnbull (JLT, 1997) Model:** Extends the two-state model to a **discrete- or continuous-time Markov chain across credit ratings** ($\text{AAA}, \text{AA}, \dots, \text{C}, D$), where $D$ (default) is an absorbing state. Real-world transition matrix $Q$ is mapped to risk-neutral transition matrix $\tilde{Q}_t = I + \Pi_t (Q - I)$ via risk-premium multipliers $\pi_i(t)$, allowing both **rating migrations** and default to be priced consistently.
+
+---
+
+## 5.3 Worked Examples & Visualising Vasicek Yield Curves and Merton Spreads
+
+### Example 5.1 (Vasicek ZCB Price & Yield)
+
+Suppose $a = 0.30$, $b = 6\%$, $\sigma = 2\%$, and $r_0 = 4\%$ for maturity $T = 5$ years:
+$$B_0(0, 5) = \frac{1 - e^{-1.5}}{0.30} = 2.589566, \qquad A(0, 5) = 0.868051, \qquad B(0, 5) = 0.868051\,e^{-2.589566(0.04)} = 0.782636.$$
+The 5-year spot yield is $R(0, 5) = -\frac{1}{5}\ln(0.782636) = 4.9017\%$ (upward-sloping because $r_0 = 4\% < b = 6\%$).
+
+### Example 5.2 (Merton Structural Model — Equity, Debt, Spread & Real vs. Risk-Neutral PD)
+
+A firm has current asset value $V_0 = \text{R}120\text{m}$, zero-coupon debt face value $L = \text{R}100\text{m}$ maturing in $T = 2$ years, asset volatility $\sigma_V = 25\%$, real-world asset drift $\mu_V = 8\%$, and risk-free rate $r = 5\%$:
+- $d_1 = \dfrac{\ln(120/100) + (0.05 + 0.03125)(2)}{0.25\sqrt{2}} = 0.9753$, $\quad d_2 = 0.9753 - 0.3536 = 0.6217$.
+- **Equity:** $E_0 = 120\Phi(0.9753) - 100 e^{-0.10}\Phi(0.6217) = \text{R}33.9156\text{m}$.
+- **Risky Debt:** $D_0 = V_0 - E_0 = \text{R}86.0844\text{m}$ (vs. risk-free value $100 e^{-0.10} = \text{R}90.4837\text{m}$; the credit put value is $\text{R}4.3993\text{m}$).
+- **Debt Yield & Credit Spread:** $y_{\text{debt}} = -\frac{1}{2}\ln(86.0844/100) = 7.4921\% \implies \text{Spread} = 249.21\text{ bps}$.
+- **Default Probabilities:** $\text{PD}_{\mathbb{Q}} = \Phi(-0.6217) = 26.71\%$, whereas real-world $\text{PD}_{\mathbb{P}} = \Phi(-0.7915) = 21.43\%$.
+
+```{python}
+#| label: fig-vasicek-merton
+#| fig-cap: "Left: Vasicek zero-coupon yield curves for three initial short rates ($r_0 = 2\\%, 4\\%, 9\\%$), all converging asymptotically to $R_\\infty = b - \\sigma^2/(2a^2) = 5.78\\%$. Right: Merton structural model showing how rising asset volatility $\\sigma_V$ transfers value from bondholders ($D_0$) to shareholders ($E_0$) while widening the credit spread."
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+# --- Panel 1: Vasicek Yield Curves ---
+a, b, sig = 0.30, 0.06, 0.02
+taus = np.linspace(0.1, 25, 250)
+B0 = (1 - np.exp(-a * taus)) / a
+A = np.exp((B0 - taus) * (a**2 * b - 0.5 * sig**2) / (a**2) - (sig**2 * B0**2) / (4 * a))
+R_inf = b - sig**2 / (2 * a**2)
+
+for r0_val, col, lbl in [(0.02, TEAL, r"$r_0 = 2\%$ (normal)"),
+                         (0.04, NAVY, r"$r_0 = 4\%$ (Example 5.1)"),
+                         (0.09, CRIMSON, r"$r_0 = 9\%$ (inverted)")]:
+    P = A * np.exp(-B0 * r0_val)
+    y = -np.log(P) / taus
+    ax1.plot(taus, y * 100, color=col, lw=2.3, label=lbl)
+
+ax1.axhline(R_inf * 100, color=GOLD, lw=1.8, ls="--", label=rf"$R_\infty = {R_inf*100:.2f}\%$")
+ax1.set_title("Vasicek Term Structure Shapes", fontsize=10.5, fontweight="bold", color=NAVY)
+ax1.set_xlabel(r"Maturity $\tau = T - t$ (years)")
+ax1.set_ylabel("Spot Yield $R(0, \\tau)$ (%)")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="best", fontsize=8.0, frameon=True)
+
+# --- Panel 2: Merton Asset Substitution (Volatility Impact) ---
+V0, L, r, T = 120.0, 100.0, 0.05, 2.0
+vols = np.linspace(0.08, 0.55, 200)
+d1 = (np.log(V0/L) + (r + 0.5*vols**2)*T) / (vols*np.sqrt(T))
+d2 = d1 - vols*np.sqrt(T)
+E0 = V0*norm.cdf(d1) - L*np.exp(-r*T)*norm.cdf(d2)
+D0 = V0 - E0
+spread_bps = (-np.log(D0/L)/T - r) * 10000
+
+ax2.plot(vols * 100, E0, color=TEAL, lw=2.5, label=r"Equity $E_0$ (Long Call)")
+ax2.plot(vols * 100, D0, color=NAVY, lw=2.5, label=r"Risky Debt $D_0$ (RF Bond $-$ Put)")
+ax2.axvline(25, color=SLATE, ls=":", lw=1.4)
+ax2.set_title("Merton Model: Volatility Transfers Wealth to Equity", fontsize=10.5, fontweight="bold", color=NAVY)
+ax2.set_xlabel(r"Asset Volatility $\sigma_V$ (%)")
+ax2.set_ylabel("Market Value (R millions)", color=NAVY)
+ax2.grid(alpha=0.25)
+
+ax2b = ax2.twinx()
+ax2b.plot(vols * 100, spread_bps, color=CRIMSON, lw=2.2, ls="--", label="Credit Spread (bps)")
+ax2b.set_ylabel("Credit Spread (bps)", color=CRIMSON)
+ax2b.tick_params(axis="y", labelcolor=CRIMSON)
+
+lines1, labels1 = ax2.get_legend_handles_labels()
+lines2, labels2 = ax2b.get_legend_handles_labels()
+ax2.legend(lines1 + lines2, labels1 + labels2, loc="center left", fontsize=7.6, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab — Ch. 5 Vasicek & Merton Models
+
+```{python}
+import numpy as np
+from scipy.stats import norm
+
+# 1. Vasicek verification
+a, b, sig, r0, T = 0.30, 0.06, 0.02, 0.04, 5.0
+B0 = (1 - np.exp(-a * T)) / a
+A  = np.exp((B0 - T) * (a**2 * b - 0.5 * sig**2) / (a**2) - (sig**2 * B0**2) / (4 * a))
+P05 = A * np.exp(-B0 * r0)
+y05 = -np.log(P05) / T
+print(f"Vasicek -> B0={B0:.6f} | A={A:.6f} | P(0,5)={P05:.6f} | y(0,5)={y05:.4%}")
+
+# 2. Merton verification
+V0, L, r, muV, sigV, Tm = 120.0, 100.0, 0.05, 0.08, 0.25, 2.0
+d1 = (np.log(V0 / L) + (r + 0.5 * sigV**2) * Tm) / (sigV * np.sqrt(Tm))
+d2 = d1 - sigV * np.sqrt(Tm)
+E0 = V0 * norm.cdf(d1) - L * np.exp(-r * Tm) * norm.cdf(d2)
+D0 = V0 - E0
+y_debt = -np.log(D0 / L) / Tm
+spread_bps = (y_debt - r) * 10_000
+PD_Q = norm.cdf(-d2)
+d2_P = (np.log(V0 / L) + (muV - 0.5 * sigV**2) * Tm) / (sigV * np.sqrt(Tm))
+PD_P = norm.cdf(-d2_P)
+
+print(f"Merton  -> d1={d1:.4f}, d2={d2:.4f} | E0=R{E0:.4f}m | D0=R{D0:.4f}m")
+print(f"           y_debt={y_debt:.4%} | Spread={spread_bps:.2f} bps | PD_Q={PD_Q:.4%} | PD_P={PD_P:.4%}")
 ```

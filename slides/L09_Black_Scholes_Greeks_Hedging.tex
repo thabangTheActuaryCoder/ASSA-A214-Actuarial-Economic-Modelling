@@ -1,31 +1,67 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{khalanga-assa-beamer}
 
-\setlecturefooter{Lecture 9: Black–Scholes PDE, Martingales \& Greeks}
+\setlecturefooter{Lecture 9: Black--Scholes PDE, Martingales \& The Greeks}
 
 \begin{document}
 
 \assatitleframe
   {PART IV: OPTION THEORY (30\%) \quad|\quad LECTURE 9 OF 10}
-  {Black–Scholes PDE, Martingales \& Greeks}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 5.3 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Black--Scholes PDE, Martingales \& The Greeks}
+  {Black--Scholes PDE proof, UCT 5-Step Continuous Method (Girsanov + MRT), Garman--Kohlhagen \& Delta-Gamma Hedging}
+  {ASSA A214 Syl 5.3 \quad|\quad UCT BUS4028F Ch. 11, Ch. 13 \& Ch. 14a}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 5.3}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
-    \begin{itemize}
-        \item 5.3.1–5.3.2 Martingale Representation Theorem; derivation of Black–Scholes and Garman–Kohlhagen PDEs.
-        \item 5.3.3–5.3.5 Martingale \& deflator pricing/hedging of derivatives; closed-form Black–Scholes valuation.
-        \item 5.3.6–5.3.7 Validity of Black–Scholes assumptions; Delta, Gamma, Vega, Theta, Rho (the Greeks).
-    \end{itemize}
-  \end{block}
+\begin{frame}[t]{Black--Scholes PDE \& UCT 5-Step Continuous Method \hfill \sylref{Syl 5.3 · UCT Ch. 13 \& 14a}}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{PDE Proof ($\Pi_t = -f + \Delta S_t$)}
+        Apply It\^o to $d\Pi_t = -df + \Delta dS_t + q\Delta S_t dt$. Choosing $\Delta = \frac{\partial f}{\partial S}$ removes $dW_t$, so $d\Pi_t = r\Pi_t dt$:
+        $$\frac{\partial f}{\partial t} + (r-q)S\frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 S^2\frac{\partial^2 f}{\partial S^2} = rf.$$
+        In Greeks ($q=0$): $\Theta + rS\Delta + \frac{1}{2}\sigma^2 S^2\Gamma = rf$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{block}{UCT 5-Step Method (Continuous Time)}
+        \begin{enumerate}
+          \item $Z_t = e^{-rt}S_t \implies dZ_t = Z_t[(\mu-r)dt + \sigma dW_t]$.
+          \item \textbf{Girsanov:} $\gamma=\frac{\mu-r}{\sigma}$, $\tilde{W}_t = W_t + \gamma t$ is $\mathbb{Q}$-BM $\implies dZ_t = \sigma Z_t d\tilde{W}_t$.
+          \item $E_t = \mathbb{E}_{\mathbb{Q}}[B_T^{-1}X \mid \mathcal{F}_t]$ ($\mathbb{Q}$-martingale).
+          \item \textbf{MRT:} $\exists$ previsible $\phi_t$ with $dE_t = \phi_t dZ_t$; set $\psi_t = E_t - \phi_t Z_t$.
+          \item Product rule confirms $dV_t = \phi_t dS_t + \psi_t dB_t$ (self-financing) $\implies V_t = e^{-r(T-t)}\mathbb{E}_{\mathbb{Q}}[X\mid\mathcal{F}_t]$.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
   \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \begin{block}{Black--Scholes / Garman--Kohlhagen Formula ($\tau = T-t$; FX: set $q = r_f$)}
+    $$c_t = S_t e^{-q\tau}\Phi(d_1) - Ke^{-r\tau}\Phi(d_2), \quad p_t = Ke^{-r\tau}\Phi(-d_2) - S_t e^{-q\tau}\Phi(-d_1), \quad d_{1,2} = \frac{\ln(S_t/K) + (r - q \pm \frac{1}{2}\sigma^2)\tau}{\sigma\sqrt{\tau}}.$$
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The Greeks, Parity Links \& Delta-Gamma Hedging \hfill \sylref{UCT Ch. 11}}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Greek} & \textbf{European Call ($q \ge 0$)} & \textbf{European Put ($q \ge 0$)} & \textbf{Long Sign} \\
+    \midrule
+    \textbf{Delta ($\Delta$)} & $e^{-q\tau}\Phi(d_1)$ & $e^{-q\tau}[\Phi(d_1)-1]$ & Call $>0$, Put $<0$ \\
+    \textbf{Gamma ($\Gamma$)} & $\dfrac{e^{-q\tau}\phi(d_1)}{S\sigma\sqrt{\tau}}$ & \textbf{Same as Call!} & \textbf{Both $>0$} \\
+    \textbf{Vega ($\mathcal{V}$)} & $Se^{-q\tau}\phi(d_1)\sqrt{\tau}$ & \textbf{Same as Call!} & \textbf{Both $>0$} \\
+    \textbf{Theta ($\Theta$)} & $-\frac{Se^{-q\tau}\phi(d_1)\sigma}{2\sqrt{\tau}} - rKe^{-r\tau}\Phi(d_2) + qSe^{-q\tau}\Phi(d_1)$ & (can be $>0$ for deep ITM put!) & Usually $<0$ \\
+    \textbf{Rho ($\rho$)} & $K\tau e^{-r\tau}\Phi(d_2)$ & $-K\tau e^{-r\tau}\Phi(-d_2)$ & Call $>0$, Put $<0$ \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{4pt}
+  \begin{exampleblock}{Worked Example ($S_0=100, K=105, r=6\%, q=2\%, \sigma=25\%, T=0.5$)}
+    $d_1 = \mathbf{-0.0745},\; d_2 = \mathbf{-0.2513} \implies c_0 = \mathbf{R5.7224},\; p_0 = \mathbf{R8.6142}$.\\
+    $\Delta_c = \mathbf{0.4656},\; \Delta_p = \mathbf{-0.5244},\; \Gamma = \mathbf{0.02228},\; \mathcal{V} = \mathbf{27.8514},\; \Theta_c = \mathbf{-8.4821},\; \rho_c = \mathbf{20.4206}$.
   \end{exampleblock}
+  \begin{alertblock}{Delta-Gamma Hedging Order of Operations}
+    Shares have $\Gamma = 0$! First trade $w_O = -\Gamma_{\mathrm{port}}/\Gamma_O$ of a \emph{second option} to neutralise Gamma, \textbf{then} trade $w_S = -(\Delta_{\mathrm{port}} + w_O\Delta_O)$ shares to neutralise Delta!
+  \end{alertblock}
 \end{frame}
 
 \end{document}

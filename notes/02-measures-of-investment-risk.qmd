@@ -1,54 +1,198 @@
-# Measures of Investment Risk & Insurance Economics {#sec-02-measures-of-investment-risk}
+# Measures of Investment Risk & Insurance Economics {#sec-risk-measures}
 
 ::: {.chapter-meta}
-[ASSA A214 Syllabus 2.1 – 2.2]{.assa-pill}
-[CM2 / CT8]{.assa-pill .assa-pill-slate}
-[[Lecture Slides (PDF)](slides-pdf/L02_Measures_of_Investment_Risk.pdf)]{.assa-pill .assa-pill-slate}
+**2027 ASSA Syllabus:** 2.1 – 2.2 (10%) · **UCT BUS4028F:** Ch. 3 (Measures of Investment Risk) · **Slides:** [L02 PDF](slides-pdf/L02_Measures_of_Investment_Risk.pdf)
 :::
+
+Evaluating an investment portfolio or setting solvency capital requires translating a full return distribution $R$ into a single scalar risk metric. This chapter covers the five core investment risk measures tested in A214 / BUS4028F Chapter 3, **coherent risk measures** (Artzner et al.), **stochastic dominance** (linking risk to utility without knowing the exact $U$), and the **economics of insurance** (maximum/minimum premiums, moral hazard, and adverse selection).
+
+---
+
+## 2.1 The Five Core Measures of Investment Risk
+
+Let $R$ be a random investment return (or portfolio P&L) with PDF $f(r)$, CDF $F(r)$, mean $\mu = \mathbb{E}[R]$, and a target benchmark return $L$.
+
+| Risk Measure | Mathematical Definition | Focus | Captures Tail Severity? |
+| :--- | :--- | :--- | :---: |
+| **Variance** | $\operatorname{Var}(R) = \mathbb{E}[(R - \mu)^2] = \int_{-\infty}^{\infty} (r - \mu)^2 f(r)\,dr$ | Symmetric dispersion around $\mu$ | Partially (penalises upside equally!) |
+| **Downside Semi-Variance** | $\operatorname{DSV}(L) = \mathbb{E}\!\left[\min(R - L,\, 0)^2\right] = \int_{-\infty}^{L} (L - r)^2 f(r)\,dr$ | Squared shortfall below benchmark $L$ | Yes (quadratic downside) |
+| **Shortfall Probability** | $P(R < L) = \int_{-\infty}^{L} f(r)\,dr = F(L)$ | Frequency of breaching $L$ | **No** (ignores how bad the breach is) |
+| **Value at Risk ($\text{VaR}_p$)** | $P(R < -\text{VaR}_p) = p \iff \text{VaR}_p = -F^{-1}(p)$ | Loss quantile at tail level $p$ (e.g. $p = 5\%, 1\%$) | **No** (blind beyond quantile $t$) |
+| **TailVaR ($\text{TVaR}_p$ / ES)** | $\text{TVaR}_p = -\mathbb{E}[R \mid R < -\text{VaR}_p] = -\dfrac{1}{p}\int_{-\infty}^{-\text{VaR}_p} r f(r)\,dr$ | Conditional expected loss in the worst $p\%$ tail | **Yes** (and coherent!) |
+
+::: {.callout-important}
+## Sign Convention Warning (Return vs. Loss)
+In ASSA A214 / IFoA CM2A (e.g. **CM2A September 2024 Q1**), $R$ is typically an **investment return** (negative $R$ = loss), while $\text{VaR}_p$ and $\text{TVaR}_p$ are reported as **positive loss numbers**:
+$$P(R < t) = p \implies \text{VaR}_p = -t.$$
+Always check whether a question defines $X$ as *profit/return* (left tail) or *claim/loss* (right tail) before assigning the sign!
+:::
+
+### Exact Closed-Form Proof for Normal Returns (CM2A September 2024 Q1!)
 
 ::: {.callout-note}
-## Chapter Status: Ready for Content
-This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+## Theorem 2.1 (Normal $\text{VaR}_p$ and $\text{TVaR}_p$)
+If investment return $R \sim \mathcal{N}(\mu, \sigma^2)$ and tail probability $p \in (0, 1)$, let $z_p = \Phi^{-1}(p) < 0$ (for example, $z_{0.05} = -1.64485$) and let $\phi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$ be the standard Normal PDF. Then:
+$$\text{VaR}_p = -\mu - \sigma z_p = |z_p|\sigma - \mu, \qquad \text{TVaR}_p = -\mu + \sigma \frac{\phi(z_p)}{p}.$$
 :::
 
-## 2027 Syllabus Objectives Checklist
+**Proof (Exam-Standard 5-Line Derivation):**
 
-- [ ] **2.1.1–2.1.3 Variance, downside semi-variance, shortfall probabilities, Value at Risk (VaR), and Tail VaR (TVaR).**
-- [ ] **2.1.2 & 2.1.4 Link to investor utility functions and sensitivity to tail thickness (heavy-tailed distributions).**
-- [ ] **2.2.1–2.2.2 How insurers pool/reduce risk; moral hazard and adverse selection.**
+1. **VaR:** Standardise $Z = (R - \mu)/\sigma \sim \mathcal{N}(0,1)$. Then $P(R < t) = P\!\left(Z < \frac{t-\mu}{\sigma}\right) = p \implies \frac{t-\mu}{\sigma} = z_p \implies t = \mu + \sigma z_p$. Hence $\text{VaR}_p = -t = -\mu - \sigma z_p$.
+2. **TVaR:** Substitute $r = \mu + \sigma z$ ($dr = \sigma\,dz$, $\sigma f(\mu+\sigma z) = \phi(z)$) with upper limit $z_p = (-\text{VaR}_p - \mu)/\sigma$:
+   $$\text{TVaR}_p = -\frac{1}{p}\int_{-\infty}^{z_p} (\mu + \sigma z)\,\phi(z)\,dz = -\frac{1}{p}\left[\mu\int_{-\infty}^{z_p}\phi(z)\,dz + \sigma\int_{-\infty}^{z_p} z\phi(z)\,dz\right].$$
+3. Use the key Normal identity $\dfrac{d}{dz}\phi(z) = -z\phi(z) \implies z\phi(z) = -\phi'(z)$:
+   $$\int_{-\infty}^{z_p} z\phi(z)\,dz = \Big[-\phi(z)\Big]_{-\infty}^{z_p} = -\phi(z_p) - 0 = -\phi(z_p).$$
+4. Since $\int_{-\infty}^{z_p}\phi(z)\,dz = \Phi(z_p) = p$, substituting back yields:
+   $$\text{TVaR}_p = -\frac{1}{p}\big(\mu p - \sigma\phi(z_p)\big) = -\mu + \sigma\frac{\phi(z_p)}{p}. \quad \square$$
 
-## Core Theory, Definitions & Proofs
+::: {.callout-note}
+## Coherence of Risk Measures (Artzner et al., 1999)
+A risk measure $\rho(\cdot)$ on losses/payoffs is **coherent** if it satisfies four axioms:
+1. **Translation invariance:** Adding risk-free cash $c$ reduces capital required by $c$: $\rho(X + c) = \rho(X) - c$.
+2. **Positive homogeneity:** Scaling a portfolio by $\lambda > 0$ scales risk by $\lambda$: $\rho(\lambda X) = \lambda \rho(X)$.
+3. **Monotonicity:** If $X \leq Y$ in all states, then $\rho(X) \geq \rho(Y)$.
+4. **Sub-additivity (Diversification):** $\rho(X + Y) \leq \rho(X) + \rho(Y)$ — merging two portfolios cannot create extra risk.
 
-::: {#thm-02-measures-of-investment-risk-placeholder}
-## Key Result (To Be Completed)
-Add the foundational theorem or formula for **Measures of Investment Risk & Insurance Economics** here.
+**Crucial Exam Result:** **$\text{VaR}_p$ is NOT coherent** because it can violate **sub-additivity** for skewed or discrete-default portfolios (e.g. two independent corporate bonds each with 4% default probability have $\text{VaR}_{5\%} = 0$ individually, yet their sum has $1 - 0.96^2 = 7.84\% > 5\%$ chance of at least one default, giving $\text{VaR}_{5\%}(X+Y) > 0 = \text{VaR}_{5\%}(X) + \text{VaR}_{5\%}(Y)$!). **$\text{TVaR}_p$ IS coherent** for all continuous distributions.
 :::
 
-::: {.proof}
-Add step-by-step derivation or first-principles proof here.
+---
+
+## 2.2 Stochastic Dominance (First- and Second-Order)
+
+Stochastic dominance ranks two risky portfolios $A$ and $B$ (with CDFs $F_A(x)$ and $F_B(x)$) **without needing to know the investor's exact utility function**:
+
+1. **First-Order Stochastic Dominance (FSD):** $A$ FSD $B$ if and only if:
+   $$F_A(x) \leq F_B(x) \quad \forall x \in \mathbb{R}, \qquad \text{with strict inequality for at least one } x.$$
+   - *Economic equivalent:* **Every non-satiated investor** ($U'(w) > 0$, regardless of risk attitude) prefers $A$ to $B$. Graphically, $F_A$ never crosses above $F_B$.
+2. **Second-Order Stochastic Dominance (SSD):** $A$ SSD $B$ if and only if:
+   $$\int_{-\infty}^{x} \big[F_B(t) - F_A(t)\big]\,dt \geq 0 \quad \forall x \in \mathbb{R}, \qquad \text{with strict inequality for at least one } x.$$
+   - *Economic equivalent:* **Every non-satiated, risk-averse investor** ($U'(w) > 0, U''(w) < 0$) prefers $A$ to $B$. Graphically, $F_A$ and $F_B$ may cross, provided the cumulative area where $F_B > F_A$ (to the left) always exceeds or equals the area where $F_A > F_B$.
+   - *Nesting:* $\text{FSD} \implies \text{SSD}$, and if $A$ SSD $B$ then necessarily $\mathbb{E}[A] \geq \mathbb{E}[B]$ (and the left-tail minimum of $A$ cannot be strictly worse than the left-tail minimum of $B$!).
+
+---
+
+## 2.3 Economics of Insurance, Moral Hazard & Adverse Selection
+
+Consider an individual with initial wealth $W_0$ and utility $U_I$ facing a random loss $X \geq 0$, and an insurer with initial capital $W_{\text{ins}}$ and utility $U_{\text{ins}}$ offering full indemnity cover for premium $P$:
+
+- **Maximum premium $P_{\max}$ the policyholder will pay:**
+  $$U_I(W_0 - P_{\max}) = \mathbb{E}\!\left[U_I(W_0 - X)\right].$$
+- **Minimum premium $P_{\min}$ the insurer will accept:**
+  $$U_{\text{ins}}(W_{\text{ins}}) = \mathbb{E}\!\left[U_{\text{ins}}(W_{\text{ins}} + P_{\min} - X)\right].$$
+- **Feasible trade condition:** Mutual insurance trade occurs whenever $P_{\min} \leq P \leq P_{\max}$. If the policyholder is risk-averse and the insurer is risk-neutral (or effectively diversified via the Law of Large Numbers), then $P_{\min} = \mathbb{E}[X] < P_{\max}$, creating a positive surplus $(P_{\max} - \mathbb{E}[X])$.
+
+::: {.callout-tip}
+## Recurring Exam Question — CM2A April 2025 Q2 (Insurability, Moral Hazard & Adverse Selection)
+Examiners repeatedly test the practical boundaries of insurance markets:
+
+1. **Moral Hazard:** Having insurance reduces the policyholder's incentive to take care, increasing claim frequency or severity (mitigated by **excesses/deductibles**, **co-insurance**, **no-claims discounts**, and **policy limits**).
+2. **Adverse Selection (Anti-Selection):** High-risk individuals know their own risk better than the insurer and disproportionately buy cover at pooled rates, driving premiums up in a "death spiral" (mitigated by **underwriting**, **risk classification**, **waiting periods**, and **compulsory cover**).
+3. **Criteria for an Insurable Risk:** To earn full marks when evaluating novel risks (e.g. cyber risk, pandemic, cryptocurrency theft), evaluate **all four dimensions**: (i) *Independence & pooling* (low correlation across policyholders), (ii) *Quantifiable frequency & severity* (reliable historical data, finite maximum loss), (iii) *Exposure to moral hazard*, and (iv) *Exposure to adverse selection*.
 :::
 
-## Visual Intuition & Diagrams
+---
 
-*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+## 2.4 Worked Example & Visualising Tail Risk vs. Stochastic Dominance
 
-## Worked Exam-Style Examples
+### Example 2.1 (Normal Return Tail Risk — Inspired by CM2A Sep 2024 Q1)
 
-::: {.exam-box}
-**Worked Example 2.1 (Template).**
-Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
-:::
+An equity portfolio has annual return $R \sim \mathcal{N}(\mu = 8\%, \sigma = 18\%)$ with benchmark $L = 0\%$. Compute:
+1. $95\%$ Value at Risk ($\text{VaR}_{0.05}$) and $95\%$ TailVaR ($\text{TVaR}_{0.05}$),
+2. Shortfall probability $P(R < 0)$,
+3. Unconditional expected shortfall below $L = 0$, $\mathbb{E}[\max(0 - R, 0)]$.
 
-## Recurring Questions, Examiner Traps & MCQ Patterns
+**Solution:**
+With $z_{0.05} = -1.64485$ and $\phi(-1.64485) = 0.103136$:
 
-::: {.callout-warning}
-## ASSA / IFoA Examiner's Report Notes
-- Record high-frequency exam triggers for **Measures of Investment Risk & Insurance Economics** here.
-- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
-:::
+$$\text{VaR}_{0.05} = 1.64485(0.18) - 0.08 = 21.61\%, \qquad \text{TVaR}_{0.05} = -0.08 + 0.18\frac{0.103136}{0.05} = 29.13\%.$$
 
-## Computational Lab (Python / R)
+For benchmark $L = 0$, $z_0 = (0 - 0.08)/0.18 = -0.44444$, giving shortfall probability $\Phi(-0.44444) = 32.84\%$ and unconditional expected shortfall below zero $-\mu\Phi(z_0) + \sigma\phi(z_0) = 3.88\%$.
 
-```python
-# Add reproducible numerical verification or Paper B simulation code here
+```{python}
+#| label: fig-risk-measures
+#| fig-cap: "Left: Return density $R \\sim \\mathcal{N}(8\\%, 18\\%^2)$ highlighting the 5% tail, $\\mathrm{VaR}_{95\\%}$, and $\\mathrm{TVaR}_{95\\%}$. Right: Crossing CDFs demonstrating Second-Order Stochastic Dominance (Portfolio A SSD Portfolio B, even though FSD fails)."
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3))
+
+# --- Panel 1: VaR vs TVaR on Normal Return Density ---
+mu, sig, p = 0.08, 0.18, 0.05
+z_p = norm.ppf(p)
+var_t = mu + sig * z_p              # -0.216074
+tvar_t = mu - sig * norm.pdf(z_p)/p # -0.291288
+
+r = np.linspace(-0.55, 0.65, 500)
+pdf = norm.pdf(r, mu, sig)
+ax1.plot(r * 100, pdf, color=NAVY, lw=2.4, label=r"$R \sim \mathcal{N}(8\%, 18\%^2)$")
+
+r_tail = r[r <= var_t]
+ax1.fill_between(r_tail * 100, norm.pdf(r_tail, mu, sig), color=CRIMSON, alpha=0.28, label="Worst 5% tail")
+ax1.axvline(var_t * 100, color=CRIMSON, lw=2.0, ls="--", label=rf"$-\mathrm{{VaR}}_{{95\%}} = {var_t*100:.2f}\%$")
+ax1.axvline(tvar_t * 100, color=GOLD, lw=2.2, ls="-.", label=rf"$-\mathrm{{TVaR}}_{{95\%}} = {tvar_t*100:.2f}\%$")
+ax1.axvline(0, color=TEAL, lw=1.2, ls=":", label=r"Benchmark $L = 0\%$")
+
+ax1.annotate("Conditional mean\nof shaded tail", xy=(tvar_t*100, 0.45), xytext=(-52, 1.35),
+             arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.5),
+             fontsize=8.3, color=GOLD, fontweight="bold")
+ax1.set_title("Normal Return Density: VaR vs. TailVaR", fontsize=10.5, fontweight="bold", color=NAVY)
+ax1.set_xlabel("Portfolio Return $r$ (%)")
+ax1.set_ylabel("Density $f(r)$")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="upper right", fontsize=7.8, frameon=True)
+
+# --- Panel 2: Second-Order Stochastic Dominance ---
+x = np.linspace(-20, 40, 400)
+FA = norm.cdf(x, 10, 6)   # Higher mean (10%), lower vol (6%)
+FB = norm.cdf(x, 10, 12)  # Same mean (10%), higher vol (12%) -> mean-preserving spread!
+
+ax2.plot(x, FA, color=TEAL, lw=2.5, label=r"Portfolio A: $\mathcal{N}(10\%, 6\%^2)$")
+ax2.plot(x, FB, color=CRIMSON, lw=2.3, ls="--", label=r"Portfolio B: $\mathcal{N}(10\%, 12\%^2)$")
+ax2.fill_between(x, FA, FB, where=(FB >= FA), color=TEAL, alpha=0.20, label=r"Area $F_B \geq F_A$ (left gain)")
+ax2.fill_between(x, FA, FB, where=(FA > FB), color=CRIMSON, alpha=0.16, label=r"Area $F_A > F_B$ (right offset)")
+
+ax2.set_title("Crossing CDFs: A Dominates B by SSD (Not FSD)", fontsize=10.5, fontweight="bold", color=NAVY)
+ax2.set_xlabel("Return $x$ (%)")
+ax2.set_ylabel("Cumulative Distribution $F(x)$")
+ax2.grid(alpha=0.25)
+ax2.legend(loc="lower right", fontsize=7.8, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab — Ch. 2 Risk Measures & VaR Sub-Additivity Counterexample
+
+```{python}
+import numpy as np
+from scipy.stats import norm
+
+# 1. Exact verification of Example 2.1 (CM2A Sep 2024 Q1 structure)
+mu, sig, p = 0.08, 0.18, 0.05
+z_p = norm.ppf(p)
+VaR_95  = -(mu + sig * z_p)
+TVaR_95 = -mu + sig * norm.pdf(z_p) / p
+z0 = (0 - mu) / sig
+P_shortfall = norm.cdf(z0)
+ES_below_0  = -mu * norm.cdf(z0) + sig * norm.pdf(z0)
+
+print(f"z_0.05 = {z_p:.5f} | VaR_95% = {VaR_95:.4%} | TVaR_95% = {TVaR_95:.4%}")
+print(f"Shortfall Prob P(R<0) = {P_shortfall:.4%} | Uncond. ES(L=0) = {ES_below_0:.4%}")
+
+# 2. Classic counterexample proving VaR violates sub-additivity (not coherent)
+# Two independent bonds: each defaults with prob 4% losing R100, else loses R0.
+# For 1 bond: P(Loss <= 0) = 0.96 >= 0.95 => VaR_95%(X) = R0
+# For 2 bonds: P(Loss = 0) = 0.96^2 = 0.9216 < 0.95; P(Loss <= 100) = 0.9984 => VaR_95%(X+Y) = R100
+p_def = 0.04
+p_zero_two = (1 - p_def)**2
+print(f"\nSub-additivity Counterexample (two i.i.d. 4%-default bonds):")
+print(f"  VaR_95%(Bond 1) = R0 | VaR_95%(Bond 2) = R0")
+print(f"  P(Total Loss = 0) = {p_zero_two:.4f} < 0.95  ==>  VaR_95%(Bond 1 + Bond 2) = R100 > R0 + R0!")
 ```

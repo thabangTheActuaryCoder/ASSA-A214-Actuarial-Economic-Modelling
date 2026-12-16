@@ -1,30 +1,69 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage{khalanga-assa-beamer}
 
-\setlecturefooter{Lecture 3: Mean-Variance Portfolio Theory, CAPM \& Factor Models}
+\setlecturefooter{Lecture 3: Mean--Variance Portfolio Theory, CAPM \& Factor Models}
 
 \begin{document}
 
 \assatitleframe
   {PART II: ASSET VALUATIONS (30\%) \quad|\quad LECTURE 3 OF 10}
-  {Mean-Variance Portfolio Theory, CAPM \& Factor Models}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 3.1 – 3.3 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Mean--Variance Portfolio Theory, CAPM \& Factor Models}
+  {Markowitz frontier, two-asset MVP, CML vs. SML derivation, Single-Index model \& APT}
+  {ASSA A214 Syl 3.1--3.3 \quad|\quad UCT BUS4028F Ch. 4, Ch. 5 \& Ch. 6}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 3.1 – 3.3}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
-    \begin{itemize}
-        \item 3.1.1–3.1.4 Mean-variance assumptions, efficient frontier, multi-asset portfolio risk/return, and diversification.
-        \item 3.2.1–3.2.4 Sharpe–Lintner–Mossin CAPM, CML/SML calculations, limitations, extensions, and parameter estimation.
-        \item 3.3.1–3.3.5 Single-index model, diversifiable vs. systematic risk, macroeconomic/fundamental/statistical multifactor models.
-    \end{itemize}
+\begin{frame}[t]{Markowitz Mean--Variance Optimisation \hfill \sylref{Syl 3.1 · UCT Ch. 4}}
+  \footnotesize
+  Exact under \textbf{jointly Normal returns} or \textbf{quadratic utility}. For weights $\sum_{i=1}^N x_i = 1$:
+  $$E_P = \mathbf{x}^\top \mathbf{E}, \qquad V_P = \mathbf{x}^\top \boldsymbol{\Sigma}\mathbf{x} = \sum_i\sum_j x_i x_j C_{ij}.$$
+  \begin{block}{Two-Asset Global Minimum Variance Portfolio (Theorem 3.1)}
+    $$x_A^* = \frac{V_B - C_{AB}}{V_A + V_B - 2C_{AB}}, \qquad x_B^* = 1 - x_A^*, \qquad C_{AB} = \rho\sqrt{V_A V_B}.$$
   \end{block}
+  \begin{alertblock}{Examiner Trap: $\rho = +1$ With Short-Selling Permitted (CM2A Sep 2024 Q6!)}
+    When $V_B = 4V_A$ and $\rho = +1$, $C_{AB} = 2V_A \implies x_A^* = 2,\; x_B^* = -1 \implies \mathbf{V_P^* = 0}$!\\
+    Whenever $\rho = \pm 1$ and $\sigma_A \neq \sigma_B$, short-selling enables a \textbf{zero-variance} portfolio!
+  \end{alertblock}
+  \begin{block}{$N$-Asset Lagrangian First-Order Conditions}
+    Minimise $\frac{1}{2}\mathbf{x}^\top\boldsymbol{\Sigma}\mathbf{x} - \lambda(\mathbf{x}^\top\mathbf{E}-E_P) - \mu(\mathbf{x}^\top\mathbf{1}-1) \implies \sum_j x_j C_{ij} - \lambda E_i - \mu = 0\;(i=1,\dots,N)$.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{CML, Two-Fund Separation \& CAPM (SML) \hfill \sylref{Syl 3.3 · UCT Ch. 6}}
+  \footnotesize
+  Adding a risk-free asset $r_f$ produces the \textbf{Capital Market Line (CML)} tangent at the market portfolio $M$:
+  $$E_P = r_f + \left(\frac{E_M - r_f}{\sigma_M}\right)\sigma_P \qquad (\text{efficient portfolios ONLY!}).$$
+  By marginal perturbation of $w$ in security $i$ and $(1-w)$ in $M$, tangency to the CML at $w=0$ proves the \textbf{CAPM Security Market Line (SML)} for \emph{every} security $i$:
+  $$E_i = r_f + \beta_i(E_M - r_f), \qquad \beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\operatorname{Var}(R_M)}.$$
   \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Property} & \textbf{Capital Market Line (CML)} & \textbf{Security Market Line (SML)} \\
+    \midrule
+    Scope & Efficient portfolios only & All individual securities \& portfolios \\
+    Risk Axis & Total volatility $\sigma_P$ & Systematic risk $\beta_i$ \\
+    Slope & Sharpe Ratio $(E_M - r_f)/\sigma_M$ & Market Risk Premium $(E_M - r_f)$ \\
+    Off-line Meaning & Below CML = inefficient & Vertical gap = Jensen's alpha $\alpha_i$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[t]{Single-Index Model, Multi-Factor Models \& APT \hfill \sylref{Syl 3.2 · UCT Ch. 5}}
+  \footnotesize
+  \begin{block}{Sharpe's Single-Index Model}
+    $R_i = \alpha_i + \beta_i R_M + \varepsilon_i$ with $\mathbb{E}[\varepsilon_i]=0$, $\operatorname{Cov}(R_M, \varepsilon_i)=0$, $\operatorname{Cov}(\varepsilon_i,\varepsilon_j)=0$ ($i\neq j$):
+    $$\operatorname{Var}(R_i) = \underbrace{\beta_i^2 \sigma_M^2}_{\text{Systematic}} + \underbrace{\sigma_{\varepsilon_i}^2}_{\text{Specific}}, \qquad \operatorname{Cov}(R_i, R_j) = \beta_i \beta_j \sigma_M^2, \qquad V_P = \beta_P^2\sigma_M^2 + \sum_{i=1}^N x_i^2 \sigma_{\varepsilon_i}^2.$$
+    For an equally weighted portfolio ($x_i=1/N$), specific variance vanishes as $O(1/N) \to 0$.
+  \end{block}
+  \begin{block}{Multi-Factor Models \& Arbitrage Pricing Theory (APT)}
+    $R_i = a_i + \sum_{k=1}^K b_{ik} I_k + c_i \implies$ under no asymptotic arbitrage: $E_i = \lambda_0 + \sum_{k=1}^K \lambda_k b_{ik}$ ($\lambda_0 = r_f$).
+  \end{block}
+  \begin{exampleblock}{Worked Example (Two-Asset MVP, Tangency $M$ \& CAPM Consistency)}
+    $E_A=8\%, \sigma_A=12\%$; $E_B=14\%, \sigma_B=22\%$; $\rho=0.20$; $r_f=4\%$:
+    \begin{itemize}
+      \item \textbf{Global MVP:} $x_A^* = \mathbf{0.8254},\; x_B^* = \mathbf{0.1746} \implies E_{\mathrm{MVP}} = \mathbf{9.05\%},\; \sigma_{\mathrm{MVP}} = \mathbf{11.32\%}$.
+      \item \textbf{Tangency $M$:} $w_A = \mathbf{0.5340},\; w_B = \mathbf{0.4660} \implies E_M = \mathbf{10.80\%},\; \sigma_M = \mathbf{13.13\%},\; \mathrm{SR} = \mathbf{0.5175}$.
+      \item \textbf{Betas:} $\beta_A = \mathbf{0.5886},\; \beta_B = \mathbf{1.4714} \implies$ SML reproduces $E_A=8.00\%, E_B=14.00\%$ exactly!
+    \end{itemize}
   \end{exampleblock}
 \end{frame}
 

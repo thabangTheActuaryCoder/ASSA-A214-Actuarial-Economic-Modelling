@@ -1,54 +1,212 @@
-# Black–Scholes PDE, Martingales & Greeks {#sec-09-black-scholes-greeks-hedging}
+# Black–Scholes PDE, Martingales & The Greeks {#sec-black-scholes-greeks}
 
 ::: {.chapter-meta}
-[ASSA A214 Syllabus 5.3]{.assa-pill}
-[CM2 / CT8]{.assa-pill .assa-pill-slate}
-[[Lecture Slides (PDF)](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf)]{.assa-pill .assa-pill-slate}
+**2027 ASSA Syllabus:** 5.3 (Part of Option Theory, 30%) · **UCT BUS4028F:** Ch. 11 (The Greeks), Ch. 13 (Black–Scholes Formula) & Ch. 14a (5-Step Method in Continuous Time) · **Slides:** [L09 PDF](slides-pdf/L09_Black_Scholes_Greeks_Hedging.pdf)
 :::
+
+This chapter bridges discrete-time replication into continuous time, presenting **both** exam-tested derivations of the Black–Scholes formula — the **PDE / Delta-Hedging approach** (Black & Scholes, 1973) and the **UCT 5-Step Martingale Method** (Harrison & Pliska / Cameron–Martin–Girsanov) — followed by the **Garman–Kohlhagen dividend/FX extension** and full **Greek sensitivity & delta-gamma hedging mechanics** [@blackscholes1973; @hull2022options; @bjork2020arbitrage].
+
+---
+
+## 9.1 Black–Scholes Assumptions & PDE Derivation (UCT Ch. 13)
+
+Under the **Black–Scholes–Merton market model**:
+1. The underlying share follows GBM $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ with constant drift $\mu$ and constant volatility $\sigma > 0$, paying continuous dividend yield $q$ (with $q=0$ for non-dividend shares).
+2. Constant continuously compounded risk-free rate $r$ for unlimited borrowing and lending.
+3. Frictionless market: no taxes, no transaction costs, continuous trading, infinitely divisible shares, unlimited short-selling with full use of proceeds.
+4. No arbitrage opportunities exist.
 
 ::: {.callout-note}
-## Chapter Status: Ready for Content
-This chapter is scaffolded directly from the **2027 ASSA Subject A214 (Actuarial Economic Modelling) Syllabus** [@assa2027a214]. Add your derivations, worked examples, past-paper notes, and R/Python labs below.
+## Theorem 9.1 (The Black–Scholes Partial Differential Equation)
+Let $f(t, S_t)$ be the time-$t$ price of any European derivative on a share paying continuous dividend yield $q$. Then $f \in C^{1,2}$ satisfies the **Black–Scholes PDE**:
+$$\frac{\partial f}{\partial t} + (r - q)S\frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 S^2\frac{\partial^2 f}{\partial S^2} = r f,$$
+with boundary condition $f(T, S_T) = \Phi(S_T)$ (e.g. $\max(S_T - K, 0)$ for a call).
 :::
 
-## 2027 Syllabus Objectives Checklist
+**Proof (Instantaneous Riskless Delta-Hedged Portfolio):**
+Construct a portfolio $\Pi_t$ consisting of **short 1 derivative** and **long $\Delta$ shares**: $\Pi_t = -f(t, S_t) + \Delta S_t$.
+Over an infinitesimal interval $dt$, including continuous dividend income $q\Delta S_t\,dt$ earned on the share position, Itô's Lemma gives:
+$$d\Pi_t = -df + \Delta\,dS_t + q\Delta S_t\,dt = \left(-\frac{\partial f}{\partial t} - \frac{1}{2}\sigma^2 S_t^2\frac{\partial^2 f}{\partial S^2} + q\Delta S_t\right)dt + \left(\Delta - \frac{\partial f}{\partial S}\right)dS_t.$$
+Choose $\Delta = \dfrac{\partial f}{\partial S}$ to annihilate the stochastic $dS_t$ (and hence $dW_t$) term completely! Since the portfolio is now instantaneously **risk-free**, no-arbitrage requires $d\Pi_t = r\Pi_t\,dt = r\big(-f + S_t\frac{\partial f}{\partial S}\big)dt$. Equating the $dt$ coefficients gives:
+$$-\frac{\partial f}{\partial t} - \frac{1}{2}\sigma^2 S^2\frac{\partial^2 f}{\partial S^2} + q S\frac{\partial f}{\partial S} = -rf + rS\frac{\partial f}{\partial S} \implies \frac{\partial f}{\partial t} + (r - q)S\frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 S^2\frac{\partial^2 f}{\partial S^2} = rf. \quad \square$$
 
-- [ ] **5.3.1–5.3.2 Martingale Representation Theorem; derivation of Black–Scholes and Garman–Kohlhagen PDEs.**
-- [ ] **5.3.3–5.3.5 Martingale & deflator pricing/hedging of derivatives; closed-form Black–Scholes valuation.**
-- [ ] **5.3.6–5.3.7 Validity of Black–Scholes assumptions; Delta, Gamma, Vega, Theta, Rho (the Greeks).**
+**Greek Representation of the Black–Scholes PDE ($q = 0$):**
+$$\Theta + r S \Delta + \frac{1}{2}\sigma^2 S^2 \Gamma = r f.$$
+For a **delta-neutral** portfolio ($\Delta = 0$), $\Theta + \frac{1}{2}\sigma^2 S^2 \Gamma = r f$: **positive Gamma is always paid for by negative Theta** (time decay)!
 
-## Core Theory, Definitions & Proofs
+---
 
-::: {#thm-09-black-scholes-greeks-hedging-placeholder}
-## Key Result (To Be Completed)
-Add the foundational theorem or formula for **Black–Scholes PDE, Martingales & Greeks** here.
+## 9.2 The UCT 5-Step Method in Continuous Time (UCT Ch. 14a)
+
+While the PDE proof is fast, UCT BUS4028F Chapter 14a and ASSA A214 Syllabus 5.3 explicitly test the **Martingale / 5-Step Construction** of continuous-time pricing:
+
+1. **Discounted Share Process $Z_t$:** Let $B_t = e^{rt}$ be the cash account and $Z_t = B_t^{-1} S_t = e^{-rt} S_t$ (for $q=0$; if $q>0$, use the total-return share $e^{qt}S_t$, so $Z_t = e^{-(r-q)t}S_t$). By Itô's Lemma:
+   $$dZ_t = Z_t\big[(\mu - r)\,dt + \sigma\,dW_t\big].$$
+2. **Equivalent Martingale Measure $\mathbb{Q}$ (Cameron–Martin–Girsanov Theorem):** Define the **market price of risk** $\gamma = \dfrac{\mu - r}{\sigma}$ and change measure via Radon–Nikodym derivative $\dfrac{d\mathbb{Q}}{d\mathbb{P}}\Big|_{\mathcal{F}_T} = \exp\!\left(-\gamma W_T - \frac{1}{2}\gamma^2 T\right)$. By Girsanov's Theorem, $\tilde{W}_t = W_t + \gamma t$ is a standard **$\mathbb{Q}$-Brownian motion**, under which:
+   $$dZ_t = \sigma Z_t\,d\tilde{W}_t \quad (\text{driftless }\mathbb{Q}\text{-martingale!}), \qquad dS_t = r S_t\,dt + \sigma S_t\,d\tilde{W}_t.$$
+3. **Claim Value Martingale $E_t$:** For any square-integrable terminal payoff $X$, define $E_t = \mathbb{E}_{\mathbb{Q}}\!\left[B_T^{-1} X \;\middle|\; \mathcal{F}_t\right]$. By the Tower Property, $\{E_t\}$ is a $\mathbb{Q}$-martingale.
+4. **Previsible Replicating Strategy (Martingale Representation Theorem):** Since $Z_t$ and $E_t$ are both $\mathbb{Q}$-martingales driven by the same $\tilde{W}_t$, the **Martingale Representation Theorem (MRT)** guarantees a unique previsible process $\phi_t$ such that:
+   $$dE_t = \phi_t\,dZ_t.$$
+   Set the share holding to $\phi_t$ and cash units to $\psi_t = E_t - \phi_t Z_t$.
+5. **Verify Self-Financing & Replication:** The portfolio value is $V_t = \phi_t S_t + \psi_t B_t = B_t(\phi_t Z_t + \psi_t) = B_t E_t$. Applying the Itô product rule:
+   $$dV_t = B_t\,dE_t + E_t\,dB_t = B_t(\phi_t\,dZ_t) + (\phi_t Z_t + \psi_t)dB_t = \phi_t(B_t\,dZ_t + Z_t\,dB_t) + \psi_t\,dB_t = \phi_t\,dS_t + \psi_t\,dB_t!$$
+   Hence $(\phi_t, \psi_t)$ is **self-financing** and replicates $V_T = B_T E_T = X$, proving the **Risk-Neutral Valuation Formula**:
+   $$V_t = e^{-r(T - t)}\,\mathbb{E}_{\mathbb{Q}}[X \mid \mathcal{F}_t].$$
+
+**Continuous-Time State-Price Deflator:** $A_t = e^{-rt}\exp\!\left(-\gamma W_t - \frac{1}{2}\gamma^2 t\right)$ satisfies $dA_t = -r A_t\,dt - \gamma A_t\,dW_t$, so $V_t = A_t^{-1}\mathbb{E}_{\mathbb{P}}[A_T X \mid \mathcal{F}_t]$ gives the exact same price under $\mathbb{P}$!
+
+---
+
+## 9.3 Black–Scholes & Garman–Kohlhagen Pricing Formulae
+
+Evaluating $e^{-r\tau}\mathbb{E}_{\mathbb{Q}}[\max(S_T - K, 0) \mid S_t]$ where $\tau = T - t$ and $\ln(S_T/S_t) \sim_{\mathbb{Q}} \mathcal{N}\!\left((r - q - \frac{1}{2}\sigma^2)\tau,\; \sigma^2\tau\right)$ yields the **Black–Scholes / Garman–Kohlhagen formulae**:
+
+$$c_t = S_t e^{-q\tau}\Phi(d_1) - K e^{-r\tau}\Phi(d_2), \qquad p_t = K e^{-r\tau}\Phi(-d_2) - S_t e^{-q\tau}\Phi(-d_1),$$
+
+where:
+$$d_1 = \frac{\ln(S_t / K) + \left(r - q + \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}, \qquad d_2 = d_1 - \sigma\sqrt{\tau} = \frac{\ln(S_t / K) + \left(r - q - \tfrac{1}{2}\sigma^2\right)\tau}{\sigma\sqrt{\tau}}.$$
+
+- **Foreign Exchange (Garman–Kohlhagen):** Replace the continuous dividend yield $q$ with the **foreign risk-free interest rate $r_f$** and $S_t$ with the spot exchange rate (domestic per 1 unit of foreign currency).
+- **Risk-Neutral Interpretation of $d_2$ and $d_1$:** $\Phi(d_2) = \mathbb{Q}(S_T > K)$ is the risk-neutral probability that the call finishes in the money; $e^{-q\tau}\Phi(d_1) = \Delta_c$ is the exact replicating share holding!
+
+---
+
+## 9.4 The Greeks & Dynamic Hedging (UCT Ch. 11)
+
+The **Greeks** measure partial derivatives of the option price with respect to underlying price ($S$), volatility ($\sigma$), time ($t$), and interest rate ($r$). Letting $\tau = T - t$ and $\phi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$:
+
+| Greek | Definition | European Call ($q \geq 0$) | European Put ($q \geq 0$) | Sign (Long Option) |
+| :--- | :--- | :--- | :--- | :---: |
+| **Delta ($\Delta$)** | $\dfrac{\partial V}{\partial S}$ | $e^{-q\tau}\Phi(d_1)$ | $e^{-q\tau}\big[\Phi(d_1) - 1\big]$ | Call $> 0$, Put $< 0$ |
+| **Gamma ($\Gamma$)** | $\dfrac{\partial^2 V}{\partial S^2}$ | $\dfrac{e^{-q\tau}\phi(d_1)}{S\sigma\sqrt{\tau}}$ | **Identical to Call!** | **Both $> 0$** |
+| **Vega ($\mathcal{V}$)** | $\dfrac{\partial V}{\partial \sigma}$ | $S e^{-q\tau}\phi(d_1)\sqrt{\tau}$ | **Identical to Call!** | **Both $> 0$** |
+| **Theta ($\Theta$)** | $\dfrac{\partial V}{\partial t}$ | $-\dfrac{S e^{-q\tau}\phi(d_1)\sigma}{2\sqrt{\tau}} - rKe^{-r\tau}\Phi(d_2) + qSe^{-q\tau}\Phi(d_1)$ | $-\dfrac{S e^{-q\tau}\phi(d_1)\sigma}{2\sqrt{\tau}} + rKe^{-r\tau}\Phi(-d_2) - qSe^{-q\tau}\Phi(-d_1)$ | Usually $< 0$ (Put can be $>0$ if deep ITM!) |
+| **Rho ($\rho$)** | $\dfrac{\partial V}{\partial r}$ | $K\tau e^{-r\tau}\Phi(d_2)$ | $-K\tau e^{-r\tau}\Phi(-d_2)$ | Call $> 0$, Put $< 0$ |
+
+::: {.callout-tip}
+## Instant Exam Shortcut — Put–Call Parity Greek Identities!
+Differentiating $c - p = S e^{-q\tau} - K e^{-r\tau}$ immediately gives **all five** put-vs-call Greek links without memorising separate put formulas:
+1. $\Delta_c - \Delta_p = e^{-q\tau}$ (equals $1$ when $q=0$).
+2. $\Gamma_c = \Gamma_p$ and $\mathcal{V}_c = \mathcal{V}_p$ (both derivatives of the linear right-hand side vanish!).
+3. $\rho_c - \rho_p = K\tau e^{-r\tau} > 0$.
+4. **Delta-Gamma Hedging:** A share has $\Delta = 1, \Gamma = 0$, so shares alone can only neutralise $\Delta$. To achieve **both $\Delta = 0$ and $\Gamma = 0$**, first trade $w_O = -\Gamma_{\text{port}}/\Gamma_O$ units of a second traded option $O$ to zero out Gamma, and *then* trade shares $w_S = -(\Delta_{\text{port}} + w_O\Delta_O)$ to zero out Delta!
 :::
 
-::: {.proof}
-Add step-by-step derivation or first-principles proof here.
-:::
+---
 
-## Visual Intuition & Diagrams
+## 9.5 Worked Example & Visualising Black–Scholes Greeks Profiles
 
-*Insert cashflow number lines, distribution plots, phase diagrams, or lattice visualisations here.*
+### Example 9.1 (Black–Scholes Pricing & All Five Greeks with Dividend Yield)
 
-## Worked Exam-Style Examples
+A stock trades at $S_0 = 100$ with continuous dividend yield $q = 2\%$, volatility $\sigma = 25\%$, risk-free rate $r = 6\%$, strike $K = 105$, and maturity $T = 0.5$ years:
 
-::: {.exam-box}
-**Worked Example 9.1 (Template).**
-Add an ASSA A214 / CM2 / CT8 past-paper worked example here, showing full exam-speed steps.
-:::
+- $d_1 = \dfrac{\ln(100/105) + (0.06 - 0.02 + 0.03125)(0.5)}{0.25\sqrt{0.5}} = -0.0745$, $\quad d_2 = -0.0745 - 0.1768 = -0.2513$.
+- **Prices:** $c_0 = \text{R}5.7224$, $\quad p_0 = \text{R}8.6142$.
+- **Greeks:**
+  - $\Delta_c = 0.4656$, $\quad \Delta_p = -0.5244$ (check: $\Delta_c - \Delta_p = 0.99005 = e^{-0.02\times 0.5}$ $\checkmark$),
+  - $\Gamma_c = \Gamma_p = 0.02228$, $\quad \mathcal{V}_c = \mathcal{V}_p = 27.8514$ (i.e. $+0.2785$ per $+1\%$ vol move),
+  - $\Theta_c = -8.4821$/year ($\approx -\text{R}0.0232$/day), $\quad \rho_c = +20.4206$ (i.e. $+0.2042$ per $+1\%$ rate move).
 
-## Recurring Questions, Examiner Traps & MCQ Patterns
+```{python}
+#| label: fig-bs-greeks
+#| fig-cap: "Black–Scholes Greek profiles across spot price $S$ ($K=105, r=6\\%, q=2\\%, \\sigma=25\\%$) for $T=0.5$y vs. $T=0.1$y, illustrating how Delta approaches a step function and Gamma spikes sharply at the strike $K$ as expiry approaches."
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
 
-::: {.callout-warning}
-## ASSA / IFoA Examiner's Report Notes
-- Record high-frequency exam triggers for **Black–Scholes PDE, Martingales & Greeks** here.
-- List engineered MCQ distractors and zero-partial-credit traps to watch out for.
-:::
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
 
-## Computational Lab (Python / R)
+K, r, q, sig = 105.0, 0.06, 0.02, 0.25
+S = np.linspace(65, 145, 350)
 
-```python
-# Add reproducible numerical verification or Paper B simulation code here
+def bs_greeks(S_arr, T):
+    d1 = (np.log(S_arr/K) + (r - q + 0.5*sig**2)*T)/(sig*np.sqrt(T))
+    d2 = d1 - sig*np.sqrt(T)
+    delta_c = np.exp(-q*T)*norm.cdf(d1)
+    delta_p = np.exp(-q*T)*(norm.cdf(d1) - 1)
+    gamma   = np.exp(-q*T)*norm.pdf(d1)/(S_arr*sig*np.sqrt(T))
+    vega    = S_arr*np.exp(-q*T)*norm.pdf(d1)*np.sqrt(T)
+    theta_c = -(S_arr*np.exp(-q*T)*norm.pdf(d1)*sig)/(2*np.sqrt(T)) - r*K*np.exp(-r*T)*norm.cdf(d2) + q*S_arr*np.exp(-q*T)*norm.cdf(d1)
+    return delta_c, delta_p, gamma, vega, theta_c
+
+fig, axes = plt.subplots(2, 2, figsize=(11.4, 6.8))
+dc_long, dp_long, g_long, v_long, th_long = bs_greeks(S, 0.5)
+dc_shrt, dp_shrt, g_shrt, v_shrt, th_shrt = bs_greeks(S, 0.1)
+
+# 1. Delta
+axes[0,0].plot(S, dc_long, color=TEAL, lw=2.3, label=r"Call $\Delta$ ($T=0.5$y)")
+axes[0,0].plot(S, dc_shrt, color=TEAL, lw=1.6, ls="--", label=r"Call $\Delta$ ($T=0.1$y)")
+axes[0,0].plot(S, dp_long, color=CRIMSON, lw=2.3, label=r"Put $\Delta$ ($T=0.5$y)")
+axes[0,0].axvline(K, color=SLATE, ls=":", lw=1.3)
+axes[0,0].axhline(0, color=NAVY, lw=0.8, alpha=0.5)
+axes[0,0].set_title(r"Delta ($\Delta = \partial V / \partial S$)", fontsize=10.2, fontweight="bold", color=NAVY)
+axes[0,0].set_ylabel(r"$\Delta$")
+axes[0,0].grid(alpha=0.25)
+axes[0,0].legend(fontsize=7.6)
+
+# 2. Gamma
+axes[0,1].plot(S, g_long, color=NAVY, lw=2.3, label=r"$\Gamma$ ($T=0.5$y)")
+axes[0,1].plot(S, g_shrt, color=CRIMSON, lw=2.2, ls="--", label=r"$\Gamma$ ($T=0.1$y — ATM pin spike!)")
+axes[0,1].axvline(K, color=SLATE, ls=":", lw=1.3)
+axes[0,1].set_title(r"Gamma ($\Gamma = \partial^2 V / \partial S^2$, Same for Call & Put)", fontsize=10.2, fontweight="bold", color=NAVY)
+axes[0,1].set_ylabel(r"$\Gamma$")
+axes[0,1].grid(alpha=0.25)
+axes[0,1].legend(fontsize=7.6)
+
+# 3. Vega
+axes[1,0].plot(S, v_long, color=GOLD, lw=2.4, label=r"$\mathcal{V}$ ($T=0.5$y)")
+axes[1,0].plot(S, v_shrt, color=SLATE, lw=2.0, ls="--", label=r"$\mathcal{V}$ ($T=0.1$y)")
+axes[1,0].axvline(K, color=SLATE, ls=":", lw=1.3)
+axes[1,0].set_title(r"Vega ($\mathcal{V} = \partial V / \partial \sigma$, Peaks ATM)", fontsize=10.2, fontweight="bold", color=NAVY)
+axes[1,0].set_xlabel("Share Price $S$")
+axes[1,0].set_ylabel(r"$\mathcal{V}$")
+axes[1,0].grid(alpha=0.25)
+axes[1,0].legend(fontsize=7.6)
+
+# 4. Theta
+axes[1,1].plot(S, th_long, color=NAVY, lw=2.3, label=r"Call $\Theta$ ($T=0.5$y)")
+axes[1,1].plot(S, th_shrt, color=CRIMSON, lw=2.2, ls="--", label=r"Call $\Theta$ ($T=0.1$y — rapid ATM decay)")
+axes[1,1].axvline(K, color=SLATE, ls=":", lw=1.3)
+axes[1,1].set_title(r"Call Theta ($\Theta = \partial c / \partial t$, Negative Time Decay)", fontsize=10.2, fontweight="bold", color=NAVY)
+axes[1,1].set_xlabel("Share Price $S$")
+axes[1,1].set_ylabel(r"$\Theta$ (per year)")
+axes[1,1].grid(alpha=0.25)
+axes[1,1].legend(fontsize=7.6)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab — Ch. 9 Black–Scholes, Greeks & PDE Identity Check
+
+```{python}
+import numpy as np
+from scipy.stats import norm
+
+S, K, r, q, sig, T = 100.0, 105.0, 0.06, 0.02, 0.25, 0.5
+d1 = (np.log(S / K) + (r - q + 0.5 * sig**2) * T) / (sig * np.sqrt(T))
+d2 = d1 - sig * np.sqrt(T)
+
+c = S * np.exp(-q * T) * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2)
+p = K * np.exp(-r * T) * norm.cdf(-d2) - S * np.exp(-q * T) * norm.cdf(-d1)
+
+delta_c = np.exp(-q * T) * norm.cdf(d1)
+delta_p = np.exp(-q * T) * (norm.cdf(d1) - 1)
+gamma   = np.exp(-q * T) * norm.pdf(d1) / (S * sig * np.sqrt(T))
+vega    = S * np.exp(-q * T) * norm.pdf(d1) * np.sqrt(T)
+theta_c = -(S * np.exp(-q * T) * norm.pdf(d1) * sig) / (2 * np.sqrt(T)) \
+          - r * K * np.exp(-r * T) * norm.cdf(d2) + q * S * np.exp(-q * T) * norm.cdf(d1)
+rho_c   = K * T * np.exp(-r * T) * norm.cdf(d2)
+
+# Verify Black-Scholes PDE holds identically: Theta + (r-q)*S*Delta + 0.5*sig^2*S^2*Gamma - r*c == 0
+pde_residual = theta_c + (r - q) * S * delta_c + 0.5 * sig**2 * S**2 * gamma - r * c
+
+print(f"d1 = {d1:.4f}, d2 = {d2:.4f} | Call c = R{c:.4f} | Put p = R{p:.4f}")
+print(f"Delta_c = {delta_c:.4f} | Delta_p = {delta_p:.4f} | Gamma = {gamma:.5f}")
+print(f"Vega = {vega:.4f} | Theta_c = {theta_c:.4f} | Rho_c = {rho_c:.4f}")
+print(f"Black-Scholes PDE Residual = {pde_residual:.2e} (exact zero!)")
 ```

@@ -8,24 +8,75 @@
 \assatitleframe
   {PART I: RATIONAL ECONOMIC THEORY \& INVESTMENT RISK (20\%) \quad|\quad LECTURE 2 OF 10}
   {Measures of Investment Risk \& Insurance Economics}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 2.1 – 2.2 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Variance, Downside Semi-Variance, Shortfall, VaR, TailVaR, Coherence, Stochastic Dominance \& Insurability}
+  {ASSA A214 Syl 2.1--2.2 \quad|\quad UCT BUS4028F Ch. 3}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 2.1 – 2.2}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
-    \begin{itemize}
-        \item 2.1.1–2.1.3 Variance, downside semi-variance, shortfall probabilities, Value at Risk (VaR), and Tail VaR (TVaR).
-        \item 2.1.2 \& 2.1.4 Link to investor utility functions and sensitivity to tail thickness (heavy-tailed distributions).
-        \item 2.2.1–2.2.2 How insurers pool/reduce risk; moral hazard and adverse selection.
-    \end{itemize}
-  \end{block}
+\begin{frame}[t]{Five Core Measures of Investment Risk \hfill \sylref{Syl 2.1 · UCT Ch. 3}}
+  \footnotesize
+  For random portfolio return $R$ with PDF $f(r)$, CDF $F(r)$, mean $\mu$, and benchmark $L$:
   \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \scriptsize
+  \begin{tabular}{@{}p{2.6cm}p{5.5cm}p{4.6cm}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Definition} & \textbf{Key Property / Limitation} \\
+    \midrule
+    \textbf{Variance} & $\int_{-\infty}^\infty (r-\mu)^2 f(r)\,dr$ & Symmetric; penalises upside gains \\
+    \textbf{Downside Semi-Var} & $\int_{-\infty}^L (L-r)^2 f(r)\,dr$ & Quadratic focus on shortfall below $L$ \\
+    \textbf{Shortfall Prob.} & $P(R < L) = F(L)$ & Frequency only; blind to tail severity \\
+    \textbf{VaR ($\mathrm{VaR}_p$)} & $P(R < -\mathrm{VaR}_p) = p \iff \mathrm{VaR}_p = -F^{-1}(p)$ & Quantile; \textbf{NOT coherent} (fails sub-additivity) \\
+    \textbf{TailVaR ($\mathrm{TVaR}_p$)} & $-\mathbb{E}[R \mid R < -\mathrm{VaR}_p] = -\frac{1}{p}\int_{-\infty}^{-\mathrm{VaR}_p} r f(r)\,dr$ & Captures tail severity; \textbf{IS coherent!} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{6pt}
+  \begin{alertblock}{Why VaR Fails Sub-Additivity (Coherence Axiom 4)}
+    Two independent corporate bonds each have $4\%$ default probability (loss R100 if default, else R0). Individually, $\mathrm{VaR}_{95\%}(X_i) = \mathrm{R}0$ (since $96\% > 95\%$). Combined, $P(\text{zero loss}) = 0.96^2 = 92.16\% < 95\%$, so $\mathrm{VaR}_{95\%}(X_1 + X_2) = \mathrm{R}100 > 0 + 0$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Exact Normal VaR \& TailVaR Proof \hfill \sylref{CM2A Sep 2024 Q1}}
+  \footnotesize
+  \begin{block}{Theorem 2.1 (Normal Return $R \sim \mathcal{N}(\mu, \sigma^2)$)}
+    Let $z_p = \Phi^{-1}(p) < 0$ (e.g. $z_{0.05} = -1.64485$) and $\phi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$. Then:
+    $$\mathrm{VaR}_p = -\mu - \sigma z_p = |z_p|\sigma - \mu, \qquad \mathrm{TVaR}_p = -\mu + \sigma\frac{\phi(z_p)}{p}.$$
+  \end{block}
+  \begin{block}{Exam-Standard Derivation (Using $\phi'(z) = -z\phi(z)$)}
+    Substitute $r = \mu + \sigma z$ ($dr = \sigma\,dz$, $\sigma f(\mu+\sigma z) = \phi(z)$):
+    $$\mathrm{TVaR}_p = -\frac{1}{p}\int_{-\infty}^{z_p} (\mu + \sigma z)\phi(z)\,dz = -\frac{1}{p}\left[\mu\Phi(z_p) + \sigma\Big[-\phi(z)\Big]_{-\infty}^{z_p}\right] = -\mu + \sigma\frac{\phi(z_p)}{p}.$$
+  \end{block}
+  \begin{exampleblock}{Numerical Verification ($\mu = 8\%, \sigma = 18\%, p = 5\%, L = 0\%$)}
+    $\mathrm{VaR}_{95\%} = 1.64485(0.18) - 0.08 = \mathbf{21.61\%}$, \quad $\mathrm{TVaR}_{95\%} = -0.08 + 0.18\frac{0.103136}{0.05} = \mathbf{29.13\%}$.\\
+    Shortfall prob $P(R<0) = \Phi(-0.4444) = \mathbf{32.84\%}$, \quad Unconditional ES$(L=0) = \mathbf{3.88\%}$.
   \end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]{Stochastic Dominance \& Economics of Insurance \hfill \sylref{Syl 2.2 · CM2A Apr 2025 Q2}}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Stochastic Dominance}
+        \begin{itemize}
+          \item \textbf{FSD:} $F_A(x) \le F_B(x)\;\forall x$ (strict somewhere) $\iff$ preferred by \emph{all non-satiated} investors ($U'>0$).
+          \item \textbf{SSD:} $\int_{-\infty}^x [F_B(t) - F_A(t)]\,dt \ge 0\;\forall x$ $\iff$ preferred by \emph{all non-satiated, risk-averse} investors ($U'>0, U''<0$).
+          \item $\text{FSD} \implies \text{SSD} \implies \mathbb{E}[A] \ge \mathbb{E}[B]$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Insurance Pricing \& Market Failures}
+        \begin{itemize}
+          \item \textbf{Max buyer premium:} $U_I(W_0 - P_{\max}) = \mathbb{E}[U_I(W_0 - X)]$.
+          \item \textbf{Min insurer premium:} $U_{\mathrm{ins}}(W) = \mathbb{E}[U_{\mathrm{ins}}(W + P_{\min} - X)]$.
+          \item \textbf{Moral Hazard:} Less care after buying cover $\to$ mitigate with excesses, co-insurance, NCD.
+          \item \textbf{Adverse Selection:} High risks buy at pooled rates $\to$ mitigate with underwriting, risk rating.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{5pt}
+  \begin{alertblock}{CM2A April 2025 Q2 Checklist for Evaluating Insurability}
+    Always assess all four dimensions: (1) independence/pooling, (2) quantifiable frequency \& finite severity, (3) moral hazard exposure, and (4) adverse selection exposure --- tied directly to the scenario!
+  \end{alertblock}
 \end{frame}
 
 \end{document}

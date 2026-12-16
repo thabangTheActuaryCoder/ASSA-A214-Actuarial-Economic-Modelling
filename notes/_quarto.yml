@@ -50,6 +50,8 @@ book:
 
 bibliography: references.bib
 
+jupyter: python3
+
 execute:
   freeze: auto
   warning: false

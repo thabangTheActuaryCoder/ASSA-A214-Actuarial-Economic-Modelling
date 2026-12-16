@@ -8,24 +8,63 @@
 \assatitleframe
   {PART II: ASSET VALUATIONS (30\%) \quad|\quad LECTURE 5 OF 10}
   {Interest-Rate Models \& Credit Risk}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 3.5 – 3.6 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {Vasicek, CIR, Hull--White, HJM drift condition, Merton structural model \& JLT intensity models}
+  {ASSA A214 Syl 3.5--3.6 \quad|\quad UCT BUS4028F Ch. 15 \& Ch. 16}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 3.5 – 3.6}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
+\begin{frame}[t]{Term Structure Models: Vasicek, CIR, Hull--White \& HJM \hfill \sylref{Syl 3.5 · CM2A Apr 2025 Q3}}
+  \footnotesize
+  ZCB price: $B(t,T) = \mathbb{E}_{\mathbb{Q}}[\exp(-\int_t^T r_u\,du)\mid \mathcal{F}_t]$, spot rate $R(t,T)=-\frac{\ln B(t,T)}{T-t}$, forward rate $f(t,T)=-\frac{\partial}{\partial T}\ln B(t,T)$.
+  \vspace{3pt}
+  \scriptsize
+  \begin{tabular}{@{}p{2.0cm}p{4.3cm}p{2.1cm}p{4.4cm}@{}}
+    \toprule
+    \textbf{Model} & \textbf{Risk-Neutral SDE ($dr_t$)} & \textbf{$r_t < 0$?} & \textbf{Key Feature / Limitation} \\
+    \midrule
+    \textbf{Vasicek} & $a(b - r_t)\,dt + \sigma\,d\tilde{W}_t$ & Yes (Normal) & Affine closed form $A e^{-B_0 r_t}$; doesn't fit initial curve \\
+    \textbf{CIR} & $a(b - r_t)\,dt + \sigma\sqrt{r_t}\,d\tilde{W}_t$ & No ($2ab\ge\sigma^2$) & Non-negative rates; vol scales with $\sqrt{r_t}$ \\
+    \textbf{Hull--White} & $(\theta(t) - a r_t)\,dt + \sigma\,d\tilde{W}_t$ & Yes (Normal) & Time-varying $\theta(t)$ fits today's curve \emph{exactly} \\
+    \textbf{HJM} & $df(t,T) = \alpha\,dt + \sum\sigma_i\,d\tilde{W}_t^{(i)}$ & Depends & Multi-factor; drift fixed by $\alpha=\sum\sigma_i\int_t^T\sigma_i$; non-Markov \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \begin{exampleblock}{Vasicek Worked Example ($a=0.30, b=6\%, \sigma=2\%, r_0=4\%, T=5$)}
+    $B_0(0,5)=\frac{1-e^{-1.5}}{0.30}=\mathbf{2.589566}$, \quad $A(0,5)=\mathbf{0.868051} \implies B(0,5)=\mathbf{0.782636}$, \quad $R(0,5)=\mathbf{4.9017\%}$.\\
+    Long-end limit: $R_\infty = b - \frac{\sigma^2}{2a^2} = 5.78\% < b$ (convexity drag!). One-factor models force perfect correlation across all tenors.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]{Merton Structural Credit Model \hfill \sylref{Syl 3.6 · CM2A Sep 2024 Q2 (Hardest Q!)}}
+  \footnotesize
+  Firm assets $V_t = E_t + D_t$ follow GBM; single zero-coupon debt of face $L$ matures at $T$:
+  \begin{itemize}
+    \item \textbf{Equity} $E_T = \max(V_T - L, 0)$ = \textbf{Long European Call} on $V$ with strike $L$: $E_0 = V_0\Phi(d_1) - L e^{-rT}\Phi(d_2)$.
+    \item \textbf{Risky Debt} $D_T = \min(V_T, L) = L - \max(L - V_T, 0)$ = \textbf{Risk-Free Bond $-$ Put}: $D_0 = V_0 - E_0$.
+    \item \textbf{Risk-Neutral vs. Real-World PD:} $\mathrm{PD}_{\mathbb{Q}} = \Phi(-d_2)$ (uses $r$); $\mathrm{PD}_{\mathbb{P}} = \Phi(-d_2^{\mathbb{P}})$ (uses $\mu_V$).
+  \end{itemize}
+  \begin{alertblock}{Agency Conflict (Why Candidates Lost Marks on CM2A Sep 2024 Q2!)}
+    If asset volatility $\sigma_V$ \textbf{increases} (holding $V_0$ fixed), Call value $E_0$ \textbf{INCREASES} ($\mathcal{V}>0$), while risky debt $D_0 = V_0 - E_0$ \textbf{FALLS} and the credit spread \textbf{WIDENS} (wealth transfer from bondholders to shareholders!).
+  \end{alertblock}
+  \begin{exampleblock}{Merton Worked Example ($V_0=120, L=100, r=5\%, \mu_V=8\%, \sigma_V=25\%, T=2$)}
+    $d_1 = \mathbf{0.9753},\; d_2 = \mathbf{0.6217} \implies E_0 = \mathbf{R33.92m},\; D_0 = \mathbf{R86.08m}$.\\
+    Debt yield $= \mathbf{7.4921\%}$ (spread $= \mathbf{249.21\text{ bps}}$); $\mathrm{PD}_{\mathbb{Q}} = \mathbf{26.71\%}$ vs. $\mathrm{PD}_{\mathbb{P}} = \mathbf{21.43\%}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]{Reduced-Form / Intensity Models (Two-State \& JLT) \hfill \sylref{UCT Ch. 16 · CM2A Sep 2024 Q8}}
+  \footnotesize
+  \begin{block}{Two-State Poisson Default Intensity Model}
+    Default occurs at the first jump of a Poisson process with risk-neutral intensity $\tilde{\lambda}$ and recovery fraction $\delta$:
+    $$B_{\mathrm{risky}}(0,T) = e^{-rT}\!\left[e^{-\tilde{\lambda} T} + \delta\big(1 - e^{-\tilde{\lambda} T}\big)\right].$$
+    When $\delta = 0$, credit spread $s = \tilde{\lambda}$ exactly. Discrete expected-loss version (CM2A Sep 2024 Q8): $B_{\mathrm{risky}} = (100 - L)e^{-r}$ where $L = 100 \times \mathrm{PD} \times \mathrm{LGD}$.
+  \end{block}
+  \begin{block}{Jarrow--Lando--Turnbull (JLT) Credit Rating Migration Model}
     \begin{itemize}
-        \item 3.5.1–3.5.4 Term structure concepts, desirable model properties, risk-neutral bond \& derivative pricing for 1-factor diffusions.
-        \item 3.5.5 Vasicek, Cox–Ingersoll–Ross (CIR), and Hull–White models and their limitations.
-        \item 3.6.1–3.6.4 Credit events \& recovery rates; structural (Merton) vs. reduced-form / intensity-based \& 2-state credit rating models.
+      \item Models credit ratings ($\mathrm{AAA}, \dots, \mathrm{C}, D$) as a Markov chain with absorbing default state $D$.
+      \item Maps real-world transition matrix $Q$ to risk-neutral $\tilde{Q}_t = I + \Pi_t(Q - I)$ via risk-premium multipliers $\pi_i(t)$ calibrated to market credit spreads.
+      \item Captures \textbf{downgrade/migration risk} as well as outright default; assumes independence of default from risk-free rates.
     \end{itemize}
   \end{block}
-  \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
-  \end{exampleblock}
 \end{frame}
 
 \end{document}

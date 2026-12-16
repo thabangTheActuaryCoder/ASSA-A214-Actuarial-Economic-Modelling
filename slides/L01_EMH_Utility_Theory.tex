@@ -8,24 +8,102 @@
 \assatitleframe
   {PART I: RATIONAL ECONOMIC THEORY \& INVESTMENT RISK (20\%) \quad|\quad LECTURE 1 OF 10}
   {Efficient Markets \& Expected Utility Theory}
-  {Structured study deck aligned to the 2027 ASSA Subject A214 syllabus (ready for notes \& worked examples)}
-  {ASSA Subject A214 --- Objectives 1.1 – 1.2 (CM2 / CT8)}
-  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga Actuarial Series (2027)}
+  {EMH nesting, Joint Hypothesis Problem, Prospect Theory, vNM axioms \& Arrow--Pratt risk aversion}
+  {ASSA A214 Syl 1.1--1.2 \quad|\quad UCT BUS4028F Ch. 1 \& Ch. 2}
+  {ASSA Subject A214: Actuarial Economic Modelling \quad|\quad Khalanga --- The Actuary Coder (2027)}
 
-\begin{frame}[t]{Syllabus objectives \& study checklist \hfill \sylref{Syl 1.1 – 1.2}}
-  \begin{block}{2027 ASSA A214 Objectives}
-    \footnotesize
+\begin{frame}[t]{The Efficient Markets Hypothesis (EMH) \hfill \sylref{Syl 1.1 · UCT Ch. 1}}
+  \scriptsize
+  \begin{tabular}{@{}p{1.9cm}p{3.9cm}p{3.8cm}p{3.1cm}@{}}
+    \toprule
+    \textbf{EMH Form} & \textbf{Information Set $\mathcal{I}_t$} & \textbf{Cannot Beat Market Using} & \textbf{Empirical Tests} \\
+    \midrule
+    \textbf{Weak} & Historical prices, returns, volumes & Technical analysis, momentum, calendar rules & Runs, autocorrelation, filter rules \\
+    \textbf{Semi-Strong} & All \emph{publicly available} information & Fundamental analysis, published accounts, news & Event studies, PEAD, value/size \\
+    \textbf{Strong} & \emph{All} info (public + private/inside) & Insider trading, active fund managers & Insider trades, mutual fund $\alpha$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{5pt}
+  \footnotesize
+  \begin{alertblock}{Nesting \& The Joint Hypothesis Problem (BUS4028F 2024/2025 Test 1)}
     \begin{itemize}
-        \item 1.1.1–1.1.2 Three forms of the Efficient Markets Hypothesis (weak, semi-strong, strong) and empirical evidence.
-        \item 1.2.1–1.2.3 Utility functions, expected utility axioms, non-satiation, risk aversion/neutrality/seeking, ARA \& RRA.
-        \item 1.2.4–1.2.7 Common utility functions (quadratic, log, power, exponential), state-dependent utility, and insurance pricing via utility.
+      \item \textbf{Strict Nesting:} $\text{Strong} \implies \text{Semi-Strong} \implies \text{Weak}$. Violating weak form (net of costs) refutes \emph{all} forms!
+      \item \textbf{Joint Hypothesis Problem:} Every EMH test simultaneously tests \emph{market efficiency} AND the \emph{benchmark equilibrium pricing model} (e.g. CAPM). Rejecting $H_0$ cannot separate market inefficiency from model misspecification.
+      \item \textbf{Behavioural Critiques:} Shiller excessive volatility; Prospect Theory S-shaped value function $v(x)$ --- \emph{concave over gains} (risk-averse), \emph{convex over losses} (risk-seeking), and steeper for losses (\emph{loss aversion}).
     \end{itemize}
-  \end{block}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Expected Utility Theory \& Jensen's Inequality \hfill \sylref{Syl 1.2 · UCT Ch. 2}}
+  \scriptsize
+  Under the 4 vNM axioms (\textbf{Comparability, Transitivity, Independence, Certainty Equivalence}), $A \succeq B \iff \mathbb{E}[U(W_A)] \ge \mathbb{E}[U(W_B)]$ ($U$ unique up to $aU+b$, $a>0$).
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Curvature \& Risk Attitudes ($U'(w)>0$)}
+        \begin{itemize}
+          \item \textbf{Risk-Averse:} $U''<0 \implies \mathbb{E}[U(W)] < U(\mathbb{E}[W])$ (rejects fair gambles).
+          \item \textbf{Risk-Neutral:} $U''=0 \implies \mathbb{E}[U(W)] = U(\mathbb{E}[W])$.
+          \item \textbf{Risk-Seeking:} $U''>0 \implies \mathbb{E}[U(W)] > U(\mathbb{E}[W])$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Certainty Equivalent \& Arrow--Pratt}
+        \vspace{-4pt}
+        \begin{align*}
+          U(C_W) &= \mathbb{E}[U(W)], \quad \pi_W = \mathbb{E}[W] - C_W \\
+          A(w) &= -U''(w)/U'(w) \quad (\text{Rand amount}) \\
+          R(w) &= -w\,U''(w)/U'(w) \quad (\text{Proportion})
+        \end{align*}
+        \vspace{-10pt}
+      \end{block}
+    \end{column}
+  \end{columns}
   \vspace{4pt}
-  \begin{exampleblock}{Next additions}
-    \footnotesize
-    Add core theorems, diagrams, worked past-paper walkthroughs, and Paper B code snippets here.
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    \textbf{Family} & $U(w)$ & \textbf{Domain} & $A(w)$ & $R(w)$ \\
+    \midrule
+    Quadratic & $bw + cw^2$ ($c<0$) & $w < -b/(2c)$ & $-2c/(b+2cw)$ (IARA) & $-2cw/(b+2cw)$ (IRRA) \\
+    Logarithmic & $\ln(w)$ & $w > 0$ & $1/w$ (DARA) & $1$ (CRRA) \\
+    Power & $(w^\gamma - 1)/\gamma$ ($\gamma<1$) & $w > 0$ & $(1-\gamma)/w$ (DARA) & $1-\gamma$ (CRRA) \\
+    Exponential & $-e^{-aw}$ ($a>0$) & $w \in \mathbb{R}$ & $a$ (CARA) & $aw$ (IRRA) \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}[t]{Worked Example: Exponential Utility (BUS4028F 2024 Test 1 Q2)}
+  \footnotesize
+  \begin{exampleblock}{Problem}
+    An investor has $U(w) = -e^{-aw}$ with $a = 10^{-4}$ and wealth $w_0 = \mathrm{R}100\,000$.
+    (i) Find the certainty equivalent $C_W$ and risk premium $\pi_W$ of a 50/50 gamble yielding $\mathrm{R}80\,000$ or $\mathrm{R}120\,000$.
+    (ii) Risk-free cash pays $1$; a risky asset pays $e^{-0.20}$ or $e^{0.25}$ (50/50). Find optimal Rand investment $x^*$.
   \end{exampleblock}
+  \vspace{3pt}
+  \begin{block}{Solution}
+    \begin{enumerate}
+      \item $\mathbb{E}[U(W)] = -\tfrac{1}{2}(e^{-8}+e^{-12}) \implies C_W = -\frac{1}{10^{-4}}\ln\!\big(\tfrac{1}{2}(e^{-8}+e^{-12})\big) = \mathbf{R86\,749.97}$.\\
+      Risk premium: $\pi_W = 100\,000 - 86\,749.97 = \mathbf{R13\,250.03}$.
+      \item Let $r_d = e^{-0.20}-1 = -0.181269$ and $r_u = e^{0.25}-1 = +0.284025$. Then:
+      $$\mathbb{E}[U(w_0 + xR_{\mathrm{net}})] = -e^{-aw_0}\cdot\tfrac{1}{2}\big(e^{-axr_d} + e^{-axr_u}\big).$$
+      Because $-e^{-aw_0}$ factors out, $x^*$ is \textbf{independent of $w_0$} (CARA!). Setting $\frac{d}{dx}=0$:
+      $$x^* = \frac{\ln(-r_u/r_d)}{a(r_u - r_d)} = \mathbf{R9\,651.52}.$$
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Examiner's Report Traps \hfill \sylref{CM2A Apr 2025 Q1 · Sep 2024 Q5/Q9}}
+  \footnotesize
+  \begin{alertblock}{Watch Out For These Recurring Exam Pitfalls}
+    \begin{itemize}
+      \item \textbf{Power Utility Sign (CM2A Apr 2025 Q1):} For $U(w) = w^\alpha/\alpha$, $A(w) = (1-\alpha)/w$. Given $A(2500)=0.00032$, $\alpha = 1 - 0.00032(2500) = 0.20$. Always keep the leading minus sign in $A(w)=-U''/U'$!
+      \item \textbf{Quadratic Satiation Cap (CM2A Sep 2024 Q5):} $U(w)=60w - 0.1w^2$ is only valid for $w < 300$. At $w=150$: $U(150)=6750$, $A(150)=0.006667$, $R(150)=1.0000$.
+      \item \textbf{Piecewise Regulatory Floor (CM2A Sep 2024 Q9):} Always test non-satiation ($U'>0$) and risk aversion ($U''<0$) on \emph{every} wealth region ($w < x$ and $w > x$).
+      \item \textbf{Prospect Theory (BUS4028F 2020 Q1):} Risk-\emph{seeking} in the loss domain (prefers 50/50 chance of $-20$ or $0$ over certain $-10$); risk-\emph{averse} + loss-averse over gains.
+    \end{itemize}
+  \end{alertblock}
 \end{frame}
 
 \end{document}
