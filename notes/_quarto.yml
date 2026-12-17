@@ -5,6 +5,7 @@ project:
     - "slides-pdf/*.pdf"
 
 book:
+  favicon: images/khalanga-favicon.png
   title: "ASSA Subject A214: Actuarial Economic Modelling"
   subtitle: "Intermediate Technical Study Notes & Python/Excel Lab · Khalanga Actuarial Series"
   author: "Thabang Bongani Junior Baloyi"
