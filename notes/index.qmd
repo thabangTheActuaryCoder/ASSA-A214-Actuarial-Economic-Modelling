@@ -11,6 +11,13 @@
 :::
 :::
 
+
+::: {.chapter-epigraph}
+"The impediment to action advances action. What stands in the way becomes the way."
+
+[— Marcus Aurelius]{.epigraph-author}
+:::
+
 Welcome to the complete study notes, formal proofs, visual intuition diagrams, and executable Python verification lab for **Subject A214 — Actuarial Economic Modelling** (aligned to the **2019 ActEd CM2 CMP**, and **IFoA CM2A/B**), structured 100% to the **2027 ASSA Syllabus** [@assa2027a214; @acted2019cm2; @ifoa_cm2_reports].
 
 ::: {.callout-note}

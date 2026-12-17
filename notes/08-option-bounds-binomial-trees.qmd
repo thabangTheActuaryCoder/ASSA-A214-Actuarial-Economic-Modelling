@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 5.1 – 5.2 (Part of Option Theory, 30%) · **2019 CM2 CMP:** Ch. 12, 14 & 16 · **Slides:** [L08 PDF](slides-pdf/L08_Option_Bounds_Binomial_Trees.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"In mathematics, the art of proposing a question must be held of higher value than solving it."
+
+[— Georg Cantor]{.epigraph-author}
+:::
+
 Option Theory carries **30%** of the entire A214 syllabus. Everything rests on one economic principle — **No Arbitrage** — which pins down forward prices, put-call parity, model-free European/American option bounds, and discrete-time binomial tree valuation via **risk-neutral pricing** and the **5-Step Martingale Method** [@hull2022options; @bjork2020arbitrage].
 
 ::: {.callout-tip}

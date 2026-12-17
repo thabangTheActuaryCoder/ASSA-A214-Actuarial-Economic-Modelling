@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** Complete Exam Synthesis (CM2A + CM2B) · **2019 CM2 CMP (Ch. 1–21 & X1–X4) · IFoA CM2A/B (2023–2025)** · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Hard work beats talent when talent fails to work hard."
+
+[— Kevin Durant / Tim Notke]{.epigraph-author}
+:::
+
 Knowing the formulas in Chapters 1–9 is only half the battle in **ASSA Subject A214 / IFoA CM2**. Pass marks hover around **60–61%** (with fewer than half of candidates passing each diet: e.g. 483/1,012 in CM2A April 2025 and 661/1,426 in CM2A September 2024), and the difference between a 56% fail and a 72% pass comes down to **spotting examiner traps, adapting textbook models to unfamiliar twists, and crushing Paper B Excel/Python implementation** [@ifoa_cm2_reports].
 
 ---

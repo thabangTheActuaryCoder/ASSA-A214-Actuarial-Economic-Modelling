@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.4 (Part of Asset Valuations, 30%) · **2019 CM2 CMP:** Ch. 5, 9, 10 & 11 · **Slides:** [L04 PDF](slides-pdf/L04_Stochastic_Asset_Models_Ito.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Mathematics is the art of giving the same name to different things."
+
+[— Henri Poincare]{.epigraph-author}
+:::
+
 Asset modelling in A214 / CM2 spans both **discrete-time stochastic interest-rate return models** (2019 CM2 Chapter 5) and **continuous-time stochastic differential equations (SDEs)** driven by **standard Brownian motion** (2019 CM2 Chapters 9–11). Because Brownian sample paths are continuous everywhere yet differentiable *nowhere* (infinite first variation, finite quadratic variation), ordinary calculus breaks down and must be replaced by **Itô's Lemma** [@acted2019cm2; @bjork2020arbitrage; @hull2022options].
 
 ::: {.callout-tip}

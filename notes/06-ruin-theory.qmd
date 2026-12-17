@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 4.1 (Part of Liability Valuations, 20%) · **2019 CM2 CMP:** Ch. 20 (Ruin Theory) · **Slides:** [L06 PDF](slides-pdf/L06_Ruin_Theory.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"To finish first, you must first finish."
+
+[— Rick Mears]{.epigraph-author}
+:::
+
 Ruin theory models the solvency dynamics of a general insurer's surplus over time. Rather than looking at a single static one-year loss, the **Cramér–Lundberg classical surplus process** tracks continuous premium inflow against random claim arrivals to bound the probability of insolvency and optimise **proportional** versus **excess-of-loss (XoL)** reinsurance [@dickson2016insurance].
 
 ::: {.callout-tip}

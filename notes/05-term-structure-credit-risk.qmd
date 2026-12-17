@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.5 – 3.6 (Part of Asset Valuations, 30%) · **2019 CM2 CMP:** Ch. 18 & Ch. 19 · **Slides:** [L05 PDF](slides-pdf/L05_Term_Structure_Credit_Risk.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Trust takes years to build, seconds to break, and forever to repair."
+
+[— Proverb]{.epigraph-author}
+:::
+
 Fixed-income actuaries must model two distinct risks: **stochastic fluctuations in risk-free interest rates** (term-structure models) and the **probability and severity of counterparty default** (structural and intensity-based credit models). Notably, **CM2A September 2024 Q2** (Merton structural credit model) was flagged by the Chief Examiner as the single most challenging question on the entire paper — making conceptual mastery here a decisive pass/fail edge.
 
 ::: {.callout-tip}

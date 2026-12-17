@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 1.1 – 1.2 (10%) · **2019 CM2 CMP:** Ch. 1, 2 & 3.2 · **Slides:** [L01 PDF](slides-pdf/L01_EMH_Utility_Theory.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"The first principle is that you must not fool yourself — and you are the easiest person to fool."
+
+[— Richard P. Feynman]{.epigraph-author}
+:::
+
 Financial economics begins with two foundational pillars: how **markets aggregate information** into prices (the Efficient Markets Hypothesis and behavioural critiques) and how **rational agents rank uncertain wealth** (Expected Utility Theory). Together, these two chapters account for roughly 10% of the A214 / CM2A paper and are frequently tested in ASSA A214 / CM2A Paper A.
 
 ::: {.callout-tip}

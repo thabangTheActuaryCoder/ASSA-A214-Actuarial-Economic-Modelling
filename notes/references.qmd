@@ -1,4 +1,10 @@
 # References {.unnumbered}
 
+::: {.chapter-epigraph}
+"An investment in knowledge pays the best interest."
+
+[— Benjamin Franklin]{.epigraph-author}
+:::
+
 ::: {#refs}
 :::

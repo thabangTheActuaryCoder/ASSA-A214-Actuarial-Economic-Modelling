@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 4.2 – 4.3 (Part of Liability Valuations, 20%) · **2019 CM2 CMP:** Ch. 21 (Run-Off Triangles) · **Slides:** [L07 PDF](slides-pdf/L07_RunOff_Triangles_Guarantees.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Patience is bitter, but its fruit is sweet."
+
+[— Aristotle]{.epigraph-author}
+:::
+
 Because general insurance claims can take years to report and settle (**IBNR** — Incurred But Not Reported, and **RBNS** — Reported But Not Settled), actuaries project unpaid liabilities using **run-off triangles**. This chapter masters all four A214 reserving methods — Basic Chain Ladder, Inflation-Adjusted Chain Ladder (**CM2A April 2025 Q4**), Average Cost Per Claim (ACPC), and Bornhuetter–Ferguson — alongside **option-pricing and stochastic simulation of life insurance benefit guarantees**.
 
 ::: {.callout-tip}
