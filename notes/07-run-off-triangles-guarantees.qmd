@@ -130,6 +130,105 @@ Consider a 6-year **Cumulative Claims Incurred** triangle (2017–2022, dev year
   - **BF Total Reserve:** $16\,670.28 - 14\,500 = \mathbf{2\,170.28}$ (Case Estimates $808.50 + \text{IBNR } 1\,361.78$).
 - **Why is BCL $>$ BF by $72.89$?** Because BCL projects loss ratios of $85.9\%\text{–}91.6\%$ across 2018–2022, well above the prior $85\%$ ELR! Setting the BF assumed ELR to the **breakeven loss ratio $\text{ELR}^* = 89.55\%$** makes the BF reserve match the BCL reserve identically.
 
+```{python}
+#| label: fig-bf-visual-mastery
+#| fig-cap: "Visual Anatomy of Bornhuetter–Ferguson vs. Basic Chain Ladder (6×6 Incurred Claims Case Study): Left — decomposition of Latest Incurred vs. Emerging IBNR across origin years (highlighting 2018 negative emergence from f_4->5 < 1 and why Total Reserve = Ultimate − Total Paid); Right — BF Reserve sensitivity to prior ELR crossing BCL at the exact breakeven ELR* = 89.55%."
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+NAVY, CRIMSON, TEAL, GOLD, SLATE = "#1B365D", "#A61C3C", "#0D7377", "#C98A2B", "#64748B"
+
+inc6 = np.array([
+    [1433.0, 1667.0, 1751.5, 1812.0, 1859.5, 1858.5],
+    [1679.5, 1944.5, 2016.5, 2115.5, 2159.0, np.nan],
+    [1924.0, 2251.5, 2389.5, 2473.0, np.nan, np.nan],
+    [2336.5, 2711.0, 2838.0, np.nan, np.nan, np.nan],
+    [2684.5, 3071.0, np.nan, np.nan, np.nan, np.nan],
+    [2909.0, np.nan, np.nan, np.nan, np.nan, np.nan]
+])
+years = np.array([2017, 2018, 2019, 2020, 2021, 2022])
+prem6 = np.array([2243., 2512., 2840., 3295., 3741., 4251.])
+paid_total = 14500.0
+n6 = 6
+f6 = [np.nansum(inc6[:n6-1-j, j+1]) / np.nansum(inc6[:n6-1-j, j]) for j in range(n6-1)]
+F6 = [1.0]*n6
+for j in range(n6-2, -1, -1): F6[j] = f6[j] * F6[j+1]
+diag6 = np.array([inc6[i, n6-1-i] for i in range(n6)])
+cdf6  = np.array([F6[n6-1-i] for i in range(n6)])
+
+ult_bcl = diag6 * cdf6
+ibnr_bf = prem6 * 0.85 * (1.0 - 1.0/cdf6)
+ult_bf  = diag6 + ibnr_bf
+res_bcl = ult_bcl.sum() - paid_total
+res_bf  = ult_bf.sum() - paid_total
+elr_be  = (ult_bcl.sum() - diag6.sum()) / np.sum(prem6 * (1.0 - 1.0/cdf6))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.5), dpi=150)
+fig.patch.set_facecolor("white")
+
+# Left Panel: Latest Incurred + BF IBNR vs BCL Ultimate
+x = np.arange(len(years))
+w = 0.36
+ax1.bar(x - w/2, diag6, w, color=NAVY, alpha=0.88, label="Latest Incurred (Paid + Case Est.)")
+ax1.bar(x - w/2, np.maximum(ibnr_bf, 0), w, bottom=diag6, color=TEAL, alpha=0.90, label="BF Emerging Liability (IBNR)")
+ax1.bar(x + w/2, ult_bcl, w, color=GOLD, alpha=0.85, edgecolor="#8A5E1A", lw=0.8, label="BCL Projected Ultimate")
+
+ax1.annotate("2018: $f_{4\\to 5}=0.9995<1$\nNegative IBNR ($-1.15$)",
+             xy=(1 - w/2, diag6[1]), xytext=(0.45, 3150),
+             arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.3),
+             fontsize=7.8, fontweight="bold", color=CRIMSON,
+             bbox=dict(boxstyle="round,pad=0.3", fc="#FFF5F5", ec=CRIMSON, lw=0.9))
+
+ax1.text(0.02, 0.96,
+         f"Total Paid = 14,500 | Case Est. = 808.5\nBCL Res = {res_bcl:,.1f} | BF Res = {res_bf:,.1f}",
+         transform=ax1.transAxes, va="top", fontsize=7.9, fontweight="bold", color=NAVY,
+         bbox=dict(boxstyle="round,pad=0.35", fc="#F8FAFC", ec=NAVY, lw=0.8))
+
+ax1.set_xticks(x)
+ax1.set_xticklabels(years, fontsize=8.8)
+ax1.set_ylabel("Claims (R thousands)", fontsize=9.0, fontweight="bold", color=NAVY)
+ax1.set_title("BCL vs. BF Ultimate & Incurred Decomposition", fontsize=10.2, fontweight="bold", color=NAVY)
+ax1.set_ylim(0, 4400)
+ax1.grid(axis="y", alpha=0.25)
+ax1.legend(loc="lower right", fontsize=7.6, frameon=True)
+
+# Right Panel: BF Reserve vs ELR crossing BCL + Credibility Weights
+elr_grid = np.linspace(0.70, 1.00, 100)
+bf_res_grid = (diag6.sum() - paid_total) + elr_grid * np.sum(prem6 * (1.0 - 1.0/cdf6))
+
+ax2.plot(elr_grid * 100, bf_res_grid, color=TEAL, lw=2.5, label="BF Total Reserve(ELR)")
+ax2.axhline(res_bcl, color=GOLD, lw=2.2, ls="--", label=f"BCL Reserve = {res_bcl:,.1f}")
+ax2.scatter([85.0, elr_be*100], [res_bf, res_bcl], color=[NAVY, CRIMSON], s=55, zorder=5)
+
+ax2.annotate(f"Assumed ELR = 85%\nBF Res = {res_bf:,.1f}",
+             xy=(85.0, res_bf), xytext=(73.0, 2240),
+             arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.2),
+             fontsize=8.0, fontweight="bold", color=NAVY)
+ax2.annotate(f"Breakeven ELR* = {elr_be*100:.2f}%\n(BF = BCL = {res_bcl:,.1f})",
+             xy=(elr_be*100, res_bcl), xytext=(86.5, 1980),
+             arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.3),
+             fontsize=8.0, fontweight="bold", color=CRIMSON,
+             bbox=dict(boxstyle="round,pad=0.3", fc="#FFF5F5", ec=CRIMSON, lw=0.9))
+
+# Small credibility inset bar legend note
+ax2.text(0.03, 0.05,
+         "BF Credibility Blend:  U_BF = (1/CDF)·U_CL + (1 - 1/CDF)·IEL\n"
+         "• 2022 (Dev 0): 77.4% CL / 22.6% Prior ELR\n"
+         "• 2019 (Dev 3): 97.8% CL /  2.2% Prior ELR",
+         transform=ax2.transAxes, va="bottom", fontsize=7.6, color="#1E293B",
+         bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDFA", ec=TEAL, lw=0.8))
+
+ax2.set_xlabel("Assumed Prior Expected Loss Ratio — ELR (%)", fontsize=9.0, fontweight="bold", color=NAVY)
+ax2.set_ylabel("Total Claims Reserve = Ultimate − Paid", fontsize=9.0, fontweight="bold", color=NAVY)
+ax2.set_title("BF Sensitivity to Prior ELR & Breakeven Crossover", fontsize=10.2, fontweight="bold", color=NAVY)
+ax2.grid(alpha=0.25)
+ax2.legend(loc="upper left", fontsize=8.0, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
 ::: {.callout-tip}
 ## Copy-Paste Excel Blueprints for All Four Run-Off Methods (CM2B Ready!)
 ```excel

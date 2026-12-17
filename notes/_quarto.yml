@@ -3,6 +3,7 @@ project:
   output-dir: _book
   resources:
     - "slides-pdf/*.pdf"
+    - "excel-solutions/*.xlsx"
 
 book:
   favicon: images/khalanga-favicon.png
@@ -48,6 +49,8 @@ book:
       chapters:
         - 10-past-papers-and-paper-b.qmd
         - 11-mcq-patterns-and-speed-tricks.qmd
+        - 12-written-question-bank-40.qmd
+        - 13-excel-cm2b-question-bank-40.qmd
     - references.qmd
 
 bibliography: references.bib
