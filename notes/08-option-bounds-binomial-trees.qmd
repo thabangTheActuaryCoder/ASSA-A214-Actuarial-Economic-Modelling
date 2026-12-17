@@ -131,6 +131,29 @@ Equivalently, we can price under the **real-world measure $\mathbb{P}$** by defi
 $$V_t = \frac{1}{A_t}\,\mathbb{E}_{\mathbb{P}}[A_T X \mid \mathcal{F}_t].$$
 Both $A_t S_t$ and $A_t B_t$ are $\mathbb{P}$-martingales! State-price deflators are especially popular in actuarial stochastic modelling (Paper B) because they value cashflows directly on real-world simulated scenarios.
 
+### Mathematical Backbone of the 5-Step Method: Radon–Nikodym, Martingale Transforms & Doob Decomposition *(STA3045F — Order out of Chaos II, Ch. 4.4 & Ch. 8.1–8.2)*
+
+Why does changing probability measure from $\mathbb{P}$ to $\mathbb{Q}$ work, and why can no trading strategy beat a martingale? **Mavuso's *Order out of Chaos II*** [@mavuso2019chaos] gives the three exact discrete-time theorems sitting behind ASSA A214 Syllabus 5.2:
+
+1. **Radon–Nikodym Measure Change & Equivalence ($\mathbb{Q} \sim \mathbb{P}$, Theorems 4.4.1–4.4.2 & Proposition 4.4.1):**
+   Two probability measures $\mathbb{Q}$ and $\mathbb{P}$ are **equivalent** ($\mathbb{Q} \equiv \mathbb{P}$, written $\mathbb{Q} \sim \mathbb{P}$ in finance) when they agree on all zero-probability events ($\mathbb{P}(A) = 0 \iff \mathbb{Q}(A) = 0$ — i.e. both worlds agree on what is impossible!). By the **Radon–Nikodym Theorem**, $\mathbb{Q} \ll \mathbb{P}$ guarantees a unique non-negative density $L = \dfrac{d\mathbb{Q}}{d\mathbb{P}}$ with $\mathbb{E}_{\mathbb{P}}[L] = 1$ (and $L > 0$ a.s. when $\mathbb{Q} \sim \mathbb{P}$, with inverse $\frac{d\mathbb{P}}{d\mathbb{Q}} = L^{-1}$), converting expectations between worlds:
+   $$\mathbb{E}_{\mathbb{Q}}[g] = \mathbb{E}_{\mathbb{P}}\!\left[g\,\frac{d\mathbb{Q}}{d\mathbb{P}}\right] \qquad \text{(Change of Measure Formula, Theorem 4.4.2)}.$$
+   On an $n$-step binomial tree with real-world up probability $p \in (0,1)$ and risk-neutral probability $q \in (0,1)$, a path with $k$ up-moves has Radon–Nikodym density $L(\omega) = \left(\frac{q}{p}\right)^k \left(\frac{1-q}{1-p}\right)^{n-k} > 0$, directly defining the state-price deflator $A_T = e^{-rT} L$!
+
+2. **Previsible Strategies & Martingale Transforms (Definitions 8.1.1–8.1.2 & Theorem 8.1.1):**
+   A trading strategy $\phi = \{\phi_n\}_{n \ge 1}$ is **previsible (predictable)** if $\phi_n$ is $\mathcal{F}_{n-1}$-measurable — you must lock in your share holding *before* period $n$'s price move $\Delta Z_n = Z_n - Z_{n-1}$ occurs (no insider trading!). The cumulative discounted trading gain is the **martingale transform** (discrete stochastic integral):
+   $$(\phi \bullet Z)_n := \sum_{k=1}^n \phi_k (Z_k - Z_{k-1}).$$
+   **Theorem 8.1.1 (No Free Lunch from Trading a Martingale):** If $Z$ is a $\mathbb{Q}$-martingale and $\phi$ is bounded and previsible, then $(\phi \bullet Z)$ is **also a $\mathbb{Q}$-martingale**! Proof in two lines using "taking out what is known":
+   $$\mathbb{E}_{\mathbb{Q}}\!\left[(\phi \bullet Z)_{n+1} \mid \mathcal{F}_n\right] = (\phi \bullet Z)_n + \phi_{n+1}\,\underbrace{\mathbb{E}_{\mathbb{Q}}[Z_{n+1} - Z_n \mid \mathcal{F}_n]}_{0} = (\phi \bullet Z)_n.$$
+   That is *why* every self-financing replicating portfolio $V_t / B_t = V_0 + (\phi \bullet Z)_t$ is a $\mathbb{Q}$-martingale and why no bounded trading strategy can create arbitrage! *(Remark — Example 8.1.2: The doubling-down casino "Martingale" strategy $\phi_{n+1} = 2\phi_n \mathbf{1}_{\{X_n=-1\}}$ is unbounded, which is why real-world credit/wealth limits prevent riskless doubling strategies.)*
+
+3. **Doob Decomposition & Discrete Integration by Parts (Theorem 8.2.1 & Exercise 8.2.4):**
+   Every adapted integrable process $X_n$ splits **uniquely** as:
+   $$X_n = X_0 + \underbrace{A_n}_{\text{predictable compensator (expected drift)}} + \underbrace{M_n}_{\text{martingale (surprises)}}, \qquad A_n = \sum_{k=1}^n \mathbb{E}[X_k - X_{k-1} \mid \mathcal{F}_{k-1}].$$
+   - $X_n$ is a **submartingale** $\iff A_n$ is increasing; **supermartingale** $\iff A_n$ is decreasing (e.g., discounted American option Snell envelope!).
+   - Applying Doob Decomposition to $M_n^2$ defines the **predictable quadratic variation** $\langle M \rangle_n = \sum_{k=1}^n \mathbb{E}[(\Delta M_k)^2 \mid \mathcal{F}_{k-1}]$, while the **actual quadratic covariation** $[X, Y]_n = \sum_{k=1}^n \Delta X_k \Delta Y_k$ obeys the **Discrete Product Rule** (exact discrete ancestor of Itô's Product Rule in Ch. 4.2!):
+     $$\Delta(X_n Y_n) = X_{n-1}\Delta Y_n + Y_{n-1}\Delta X_n + \Delta[X, Y]_n.$$
+
 ---
 
 ## 8.4 Worked Example & Visualising Binomial Trees and Option Payoffs

@@ -72,6 +72,15 @@ While the PDE proof is fast, ASSA A214 Syllabus 5.3 and 2019 CM2 Chapter 17 expl
 
 **5-Step Extension with Continuous Dividend Yield $q$ (2019 CM2 Ch. 17.3):** Work with the **total-return reinvested share** $\tilde{S}_t = e^{qt}S_t$ (so discounted total return is $D_t = e^{-rt}\tilde{S}_t = e^{-(r-q)t}S_t$). Under $\mathbb{P}$, $dD_t = D_t[(\mu + q - r)\,dt + \sigma\,dW_t]$, so Girsanov uses market price of risk $\gamma = \dfrac{\mu + q - r}{\sigma}$, giving $\mathbb{Q}$-dynamics $dS_t = (r - q)S_t\,dt + \sigma S_t\,d\tilde{W}_t$!
 
+::: {.callout-note}
+## Unifying the 5 Steps Through Measure Theory & Stochastic Calculus *(STA3045F — Order out of Chaos II)*
+Every single step in the continuous-time 5-Step Martingale Method above is a direct continuous-time uplift of a core theorem from **Mavuso's *Order out of Chaos II*** [@mavuso2019chaos]:
+- **Step 2 (Girsanov)** uses the **Radon–Nikodym Theorem (Ch. 4.4)** with strictly positive exponential martingale density $L_T = \exp(-\gamma W_T - \frac{1}{2}\gamma^2 T) > 0$ ($\mathbb{E}_{\mathbb{P}}[L_T] = 1$), ensuring $\mathbb{Q} \sim \mathbb{P}$ and removing the excess drift $(\mu - r)dt$.
+- **Step 3 ($E_t = \mathbb{E}_{\mathbb{Q}}[B_T^{-1} X \mid \mathcal{F}_t]$)** is guaranteed to be a $\mathbb{Q}$-martingale by **Theorem 7.2.3** (Tower Property of Conditional Expectation).
+- **Step 4 ($dE_t = \phi_t\,dZ_t$)** expresses discounted portfolio wealth as an **Itô stochastic integral** $(\phi \bullet Z)_t$ (Ch. 9.2 — the continuous-time martingale transform of Ch. 8.1!), which is automatically a driftless $\mathbb{Q}$-martingale whenever $\phi \in \mathcal{I}$ (Theorem 9.2.3).
+- **Step 5 (Self-Financing Check)** relies on the **Itô Product Rule** (continuous-time limit of Exercise 8.2.4's discrete integration by parts), noting that $dB_t = r B_t\,dt$ has **finite variation** so the cross-quadratic-variation term $dB_t \cdot dE_t = 0$ vanishes cleanly!
+:::
+
 ---
 
 ## 9.3 Black–Scholes, Garman–Kohlhagen & Implied Volatility

@@ -67,6 +67,28 @@ $$\mathbb{E}\!\left[e^{-R(cW_n - X_n)}\right] = \mathbb{E}[e^{-RcW_n}]\,\mathbb{
 by definition of $R$! Thus $Z_n$ is a martingale with $\mathbb{E}[Z_n] = e^{-RU}$. By the Optional Stopping Theorem at the ruin time $\tau$ (where $U(\tau) < 0 \implies e^{-R U(\tau)} > 1$):
 $$e^{-RU} = \mathbb{E}[e^{-RU(\tau)} \mid \text{ruin}]\psi(U) + \mathbb{E}[e^{-RU(\infty)} \mid \text{no ruin}](1 - \psi(U)) \geq 1 \cdot \psi(U) + 0 \implies \psi(U) \leq e^{-RU}. \quad \square$$
 
+### Stopping Times, Doob's Optional Stopping Theorem & Gambler's Ruin *(STA3045F — Order out of Chaos II, Ch. 7–8)*
+
+Why are we legally allowed to plug the **random ruin time $\tau$** into a martingale expectation in the proof above — and when does that fail? **Mavuso's *Order out of Chaos II* (Ch. 7.1, 7.2.1 & 8.3)** [@mavuso2019chaos] makes the machinery crystal clear:
+
+1. **The Surplus Process as a Lévy Process:** $U(t) - U = ct - \sum_{k=1}^{N_t} X_k$ is a càdlàg **Lévy process** (deterministic drift minus compound Poisson, Example 7.2.1), so it is automatically Markov (Theorem 7.2.1), and the **compensated Poisson process** $N_t - \lambda t$ is a martingale (Example 7.2.3).
+2. **Stopping Time & Stopped Process (Definition 7.1.3 & Theorem 8.3.1):** A random time $\tau$ is a **stopping time** if $\{\tau \le t\} \in \mathcal{F}_t$ for all $t$ (you can tell *at time $t$* whether ruin has already occurred without peeking into the future!). In discrete time, every first-hitting time $\tau_B = \inf\{n : X_n \in B\}$ is a stopping time (Theorem 7.1.1). Defining the **stopped process** $X_n^\tau := X_{\tau \wedge n}$ corresponds to a bounded previsible trading strategy $\phi_n^\tau = \mathbf{1}_{\{n \le \tau\}}$, so **stopping a martingale ALWAYS produces a martingale** (Theorem 8.3.1): $\mathbb{E}[X_{\tau \wedge n}] = \mathbb{E}[X_0]$ for every finite $n$.
+3. **Why $\mathbb{E}[X_\tau] = \mathbb{E}[X_0]$ Requires Extra Conditions (Classic Counterexample — Mavuso Example 8.3.1):** Let $S_n$ be a symmetric $\pm 1$ random walk starting at $S_0 = 0$ and stop at $\tau = \inf\{n : S_n = 1\}$. Even though $\tau < \infty$ a.s. and $\mathbb{E}[S_{\tau \wedge n}] = 0$ for all $n$, we have $\mathbb{E}[S_\tau] = 1 \neq 0 = \mathbb{E}[S_0]$! Taking the limit $n \to \infty$ inside the expectation requires the **Dominated Convergence Theorem** — which is exactly what **Doob's Optional Stopping Theorem (Theorem 8.3.2)** guarantees whenever **any one** of the following holds:
+   - $\tau \le N$ is bounded a.s.; **or**
+   - $\tau < \infty$ a.s. and $|X_{\tau \wedge n}| \le C$ is uniformly bounded; **or**
+   - $\mathbb{E}[\tau] < \infty$ and increments $|X_n^\tau - X_{n-1}^\tau| \le C$ are bounded.
+   *(In Lundberg's proof above, we avoid any unbounded limit by applying $\mathbb{E}[Z_{\tau \wedge n}] = e^{-RU}$ at finite $n$ first, using $Z_{\tau \wedge n} \ge \mathbf{1}_{\{\tau \le n\}} \cdot 1$, and taking $n \to \infty$ via monotone convergence on $\mathbb{P}(\tau \le n) \uparrow \psi(U)$!)*
+
+::: {.callout-tip}
+## Discrete Ruin Prototype — Gambler's Ruin & Expected Ruin Time via OST *(Mavuso Examples 8.3.2–8.3.3)*
+Let $S_n$ be a symmetric $\pm 1$ random walk starting at $S_0 = 0$ with lower ruin barrier $a < 0$ and upper target $b > 0$, and let $\tau = \inf\{n : S_n \in \{a, b\}\}$ (so $|S_{\tau \wedge n}| \le \max(|a|, b)$ is bounded and $\mathbb{E}[\tau] < \infty$).
+1. **Ruin probability $p = \mathbb{P}(S_\tau = a)$:** Apply OST to the martingale $S_n$:
+   $$0 = \mathbb{E}[S_0] = \mathbb{E}[S_\tau] = p\,a + (1 - p)\,b \implies p = \frac{b}{b - a}.$$
+2. **Expected time to exit $\mathbb{E}[\tau]$:** Apply OST to the quadratic martingale $W_n = S_n^2 - n$:
+   $$0 = \mathbb{E}[W_0] = \mathbb{E}[S_\tau^2] - \mathbb{E}[\tau] = p\,a^2 + (1 - p)\,b^2 - \mathbb{E}[\tau] \implies \mathbb{E}[\tau] = \frac{b a^2 - a b^2}{b - a} = -ab > 0.$$
+   *(For a biased walk with up-step prob $p_u \neq q_u = 1 - p_u$, replace $S_n$ with the **exponential martingale** $(q_u/p_u)^{S_n}$ from Mavuso Example 8.1.1 — the exact discrete twin of Lundberg's $e^{-R U(t)}$!)*
+:::
+
 ### Special Closed-Form Cases & Approximations
 
 1. **Exponential Claims $X \sim \text{Exp}(\beta)$** ($m_1 = 1/\beta$, $M_X(r) = \beta/(\beta - r)$ for $r < \beta$):

@@ -77,17 +77,69 @@ Let $B_t$ be a standard $\mathbb{P}$-Brownian motion. Each of the following is a
 3. **For $e^{\sigma B_t - \frac{1}{2}\sigma^2 t}$:** Factor out the $\mathcal{F}_s$-measurable term $e^{\sigma B_s - \frac{1}{2}\sigma^2 s}$ and apply the Normal MGF $\mathbb{E}[e^{\sigma Z}] = e^{\frac{1}{2}\sigma^2 (t-s)}$ to $Z = B_t - B_s \sim \mathcal{N}(0, t-s)$:
    $$\mathbb{E}\!\left[e^{\sigma B_t - \frac{1}{2}\sigma^2 t} \mid \mathcal{F}_s\right] = e^{\sigma B_s - \frac{1}{2}\sigma^2 s}\,\mathbb{E}\!\left[e^{\sigma(B_t - B_s) - \frac{1}{2}\sigma^2(t-s)}\right] = e^{\sigma B_s - \frac{1}{2}\sigma^2 s}\cdot 1. \quad \square$$
 
+### First-Principles Rigour: Conditional Expectation, Filtrations & The Three Great Process Families *(STA3045F — Order out of Chaos II)*
+
+Many candidates memorise martingale manipulations without seeing *why* conditional expectation behaves the way it does. Following **Melusi Mavuso's *Order out of Chaos II* (STA3045F, Ch. 6–7)** [@mavuso2019chaos], three foundational pillars make every A214 stochastic proof effortless:
+
+1. **Conditional Expectation as Best Partial-Information Guess (Kolmogorov, 1933):**
+   Think of estimating the age $X(\omega)$ of a randomly chosen South African when the *only* information you are given is their province $Y(\omega) \in \{1,\dots,9\}$ (generating $\mathcal{G} = \sigma(Y)$). Your best $\mathcal{G}$-measurable guess is the provincial mean $\mathbb{E}[X \mid \mathcal{G}]$ — constant on every province block $A_y$ and satisfying **Kolmogorov's Partial Averaging Property**:
+   $$\int_A \mathbb{E}[X \mid \mathcal{G}]\,d\mathbb{P} = \int_A X\,d\mathbb{P} \qquad \text{for every event } A \in \mathcal{G}.$$
+   Existence and a.s.-uniqueness follow directly from the **Radon–Nikodym Theorem** (see Ch. 8.3.1). In exams, you only ever need these **Seven Rules of Conditional Expectation** (for $X, Y \in L^1$, sub-$\sigma$-algebras $\mathcal{H} \subseteq \mathcal{G} \subseteq \mathcal{F}$):
+
+   | Property | Formula | Why It Matters in ASSA A214 |
+   | :--- | :--- | :--- |
+   | **1. Total Expectation** | $\mathbb{E}\!\left[\mathbb{E}[X \mid \mathcal{G}]\right] = \mathbb{E}[X]$ | Proves martingales have constant mean $\mathbb{E}[M_t] = \mathbb{E}[M_0]$ |
+   | **2. Measurability** | $X \in m\mathcal{G} \implies \mathbb{E}[X \mid \mathcal{G}] = X$ | Known prices $S_s, B_s$ pass straight through $\mathbb{E}[\cdot \mid \mathcal{F}_s]$ |
+   | **3. Positivity** | $X \ge 0 \implies \mathbb{E}[X \mid \mathcal{G}] \ge 0$ | Non-negative payoffs have non-negative no-arbitrage prices |
+   | **4. Linearity** | $\mathbb{E}[aX + bY \mid \mathcal{G}] = a\mathbb{E}[X \mid \mathcal{G}] + b\mathbb{E}[Y \mid \mathcal{G}]$ | Splits sums of discounted cashflows and portfolios |
+   | **5. Taking Out What Is Known** | $Y \in m\mathcal{G} \implies \mathbb{E}[YX \mid \mathcal{G}] = Y\,\mathbb{E}[X \mid \mathcal{G}]$ | Key step in proving $B_t^2 - t$ and $e^{\sigma B_t - \frac{1}{2}\sigma^2 t}$ are martingales |
+   | **6. Tower Property** | $\mathcal{H} \subseteq \mathcal{G} \implies \mathbb{E}\!\left[\mathbb{E}[X \mid \mathcal{G}] \mid \mathcal{H}\right] = \mathbb{E}[X \mid \mathcal{H}]$ | Proves $E_t = \mathbb{E}_{\mathbb{Q}}[e^{-rT}X \mid \mathcal{F}_t]$ is *always* a martingale! |
+   | **7. Independence** | $\sigma(X) \perp \mathcal{G} \implies \mathbb{E}[X \mid \mathcal{G}] = \mathbb{E}[X]$ | Evaluates independent future Brownian/Poisson increments $(B_t - B_s)$ |
+
+2. **Conditional Jensen's Inequality & Automatic Submartingales (Mavuso Theorem 7.2.2 & 7.2.3):**
+   If $\phi : \mathbb{R} \to \mathbb{R}$ is **convex** (e.g., $x^2$, $|x|$, $e^x$, $-\ln x$) and $M_t$ is a martingale, then:
+   $$\mathbb{E}[\phi(M_t) \mid \mathcal{F}_s] \;\ge\; \phi\!\left(\mathbb{E}[M_t \mid \mathcal{F}_s]\right) = \phi(M_s),$$
+   so $M_t^2$, $|M_t|$, and $e^{M_t}$ are **automatically submartingales** (upward drift!). That is *exactly why* you must subtract $-t$ from $B_t^2$ and multiply $e^{\sigma B_t}$ by $e^{-\frac{1}{2}\sigma^2 t}$ to restore the martingale property! Conversely, if $\phi$ is **concave**, $\phi(M_t)$ is a **supermartingale**. Furthermore, for *any* integrable payoff $H \in L^1$, the process $X_t := \mathbb{E}[H \mid \mathcal{F}_t]$ is **always a martingale** by the Tower Property:
+   $$\mathbb{E}[X_t \mid \mathcal{F}_s] = \mathbb{E}\!\left[\mathbb{E}[H \mid \mathcal{F}_t] \mid \mathcal{F}_s\right] = \mathbb{E}[H \mid \mathcal{F}_s] = X_s \qquad (s \le t).$$
+
+3. **Unifying the Three Great Process Families (Mavuso Ch. 7.2):**
+   - **Lévy Processes:** Càdlàg (right-continuous with left limits, jump $\Delta X_t = X_t - X_{t-}$) processes starting at $X_0 = 0$ with **stationary, independent increments**. Every building block in ASSA A214 — linear drift $bt$, Brownian motion $\sigma B_t$, Poisson $N_t$, and Compound Poisson $\sum_{k=1}^{N_t} Y_k$ — is a Lévy process!
+   - **Independent Increments $\implies$ Markov (Theorem 7.2.1):** Because $X_t = X_s + (X_t - X_s)$ where $X_s \in m\mathcal{F}_s^X$ and $(X_t - X_s) \perp \mathcal{F}_s^X$, **every Lévy process (Brownian motion, Poisson, Compound Poisson) is automatically Markov** — the future depends on history only through the current state $X_s$.
+   - **Martingale Trap (Remark 7.2.2):** Every martingale has constant mean $\mathbb{E}[M_t] = \mathbb{E}[M_0]$, **but constant mean alone does NOT prove a process is a martingale** — you must always check the conditional expectation $\mathbb{E}[M_t \mid \mathcal{F}_s] = M_s$!
+
 ---
 
 ## 4.2 Itô Processes, Quadratic Variation & Itô's Lemma
+
+### Why Classical Calculus Fails for Brownian Motion *(STA3045F Ch. 9.1–9.2)*
+
+From **Mavuso's *Order out of Chaos II* (Proposition 9.1.1, Theorems 9.1.3 & 9.2.1–9.2.3)** [@mavuso2019chaos]:
+
+- **Covariance & Scaling of Brownian Motion:** For $0 \le s \le t$, splitting $B_t = B_s + (B_t - B_s)$ gives $\operatorname{Cov}(B_s, B_t) = \operatorname{Var}(B_s) + 0 = s = s \wedge t$, and for any $\alpha > 0$, the rescaled process $X_t^\alpha = \frac{1}{\alpha} B_{\alpha^2 t}$ is again a standard Brownian motion.
+- **Lévy's Characterisation (Theorem 9.1.3):** Conversely, *any* continuous martingale $M_t$ with $M_0 = 0$ such that $M_t^2 - t$ is also a martingale **must** be a Standard Brownian Motion!
+- **Infinite First Variation, Finite Quadratic Variation (Theorem 9.2.1):** Although $t \mapsto B_t(\omega)$ is continuous everywhere, it is nowhere differentiable and has **almost surely infinite total variation** on every interval $[0, t]$ ($t > 0$). Consequently, $\int_0^t \phi_s\,dB_s$ **cannot** be defined as a pathwise Riemann–Stieltjes integral!
+- **Construction of the Itô Integral:** Instead, start with **simple (elementary) previsible processes** $\phi_t(\omega) = \sum_{i=1}^n H_i(\omega)\,\mathbf{1}_{(t_{i-1}, t_i]}(t)$ where $H_i$ is $\mathcal{F}_{t_{i-1}}$-measurable (chosen *before* the increment $B_{t_i} - B_{t_{i-1}}$ is revealed — the continuous-time analogue of a **martingale transform** in Ch. 8.3.1):
+  $$(\phi \bullet B)_t := \int_0^t \phi_s\,dB_s := \sum_{i=1}^n H_i\!\left(B_{t_i \wedge t} - B_{t_{i-1} \wedge t}\right).$$
+  Extending by $L^2$-limits to all adapted left-continuous processes $\phi \in \mathcal{I} = \mathcal{L} \cap L^2(B)$ (with $\|\phi\|_B = \big(\mathbb{E}[\int_0^T \phi_s^2\,ds]\big)^{1/2} < \infty$) yields the **Four Pillars of the Itô Integral (Theorem 9.2.3)**:
+  1. **Zero mean:** $\mathbb{E}\!\left[\int_0^t \phi_s\,dB_s\right] = 0$.
+  2. **Itô Isometry:** $\operatorname{Var}\!\left(\int_0^t \phi_s\,dB_s\right) = \mathbb{E}\!\left[\left(\int_0^t \phi_s\,dB_s\right)^2\right] = \int_0^t \mathbb{E}[\phi_s^2]\,ds$.
+  3. **Martingale property:** $\left\{\int_0^t \phi_s\,dB_s : 0 \le t \le T\right\}$ is a continuous martingale!
+  4. **Exact Gaussianity for deterministic integrands:** If $\phi_s$ is non-random, then $\int_0^t \phi_s\,dB_s \sim \mathcal{N}\!\left(0,\; \int_0^t \phi_s^2\,ds\right)$.
+
+::: {.callout-tip}
+## Worked Micro-Examples from STA3045F (Itô Isometry & Deterministic Integrands — Example 9.2.1)
+1. **Deterministic integrand:** Find the exact distribution of $Y = \int_0^1 s^2\,dB_s$.
+   Since $\phi_s = s^2$ is deterministic, Pillar 4 gives $Y \sim \mathcal{N}\!\left(0,\; \int_0^1 s^4\,ds\right) = \mathcal{N}\!\left(0,\; \frac{1}{5}\right)$!
+2. **Stochastic integrand:** Find $\mathbb{E}[I_t]$ and $\operatorname{Var}(I_t)$ for $I_t = \int_0^t B_s^2\,dB_s$.
+   By Pillars 1 & 3, $I_t$ is a martingale with $\mathbb{E}[I_t] = 0$. Since $B_s \sim \mathcal{N}(0, s)$ has fourth moment $\mathbb{E}[B_s^4] = 3s^2$, **Itô Isometry** immediately gives:
+   $$\operatorname{Var}(I_t) = \mathbb{E}[I_t^2] = \int_0^t \mathbb{E}[B_s^4]\,ds = \int_0^t 3s^2\,ds = t^3!$$
+:::
 
 Because $\operatorname{Var}(dB_t) = dt$, the infinitesimal increment $dB_t$ is of order $\sqrt{dt}$. In the **Itô multiplication table**, terms smaller than $dt$ vanish in mean-square:
 
 $$(dt)^2 = 0, \qquad dt \cdot dB_t = 0, \qquad (dB_t)^2 = dt.$$
 
-An **Itô process** $\{X_t\}$ satisfies the SDE $dX_t = \mu(t, X_t)\,dt + \sigma(t, X_t)\,dB_t$, meaning $X_t = X_0 + \int_0^t \mu_s\,ds + \int_0^t \sigma_s\,dB_s$. Key properties of the Itô stochastic integral $I_t = \int_0^t \sigma_s\,dB_s$ (for previsible square-integrable $\sigma_s$):
-- **Zero-mean martingale:** $\mathbb{E}[I_t] = 0$,
-- **Itô Isometry:** $\operatorname{Var}(I_t) = \mathbb{E}\!\left[\left(\int_0^t \sigma_s\,dB_s\right)^2\right] = \int_0^t \mathbb{E}[\sigma_s^2]\,ds$.
+An **Itô process** $\{X_t\}$ satisfies the SDE $dX_t = \mu(t, X_t)\,dt + \sigma(t, X_t)\,dB_t$, meaning $X_t = X_0 + \int_0^t \mu_s\,ds + \int_0^t \sigma_s\,dB_s$ (with $\sigma \in \mathcal{I}$ and $\int_0^t |\mu_s|\,ds < \infty$). Because the stochastic integral is always a martingale, **$X_t$ is a martingale if and only if its drift $\mu_t \equiv 0$**.
 
 ::: {.callout-note}
 ## Theorem 4.2 (Itô's Lemma — 1D & General Form)
