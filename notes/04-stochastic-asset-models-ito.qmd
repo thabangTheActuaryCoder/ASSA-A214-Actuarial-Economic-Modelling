@@ -278,7 +278,29 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 4 Exact GBM vs. Monte Carlo & Itô Isometry
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Exact Geometric Brownian Motion (S0=100, mu=0.09, sig=0.25, T=2)
+E[S_2]:                    =100 * EXP(0.09 * 2)                         -->  R 119.7217
+Median(S_2):               =100 * EXP((0.09 - 0.5*0.25^2) * 2)          -->  R 112.4682
+P(S_2 > 120):              =1 - NORM.S.DIST((LN(120/100) - (0.09 - 0.5*0.25^2)*2) / (0.25*SQRT(2)), TRUE)
+                           -->  42.73%
+
+' 2. Monte Carlo Path Draw (one standard normal shock Z = NORM.S.INV(RAND()))
+Simulated S_T:             =100 * EXP((0.09 - 0.5*0.25^2)*2 + 0.25*SQRT(2)*NORM.S.INV(RAND()))
+
+' 3. Discrete Lognormal Lump Sum S_5 (CM2 Ch. 5: mu=0.06, sig=0.12, n=5)
+j (mean return):           =EXP(0.06 + 0.5*0.12^2) - 1                  -->  6.9509%
+E[S_5]:                    =1000 * (1 + B10)^5                          -->  R 1,399.06
+P(S_5 > 1500):             =1 - NORM.S.DIST((LN(1.5) - 5*0.06)/(SQRT(5)*0.12), TRUE) --> 34.71%
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -311,3 +333,5 @@ for _ in range(n_yr):
 print(f"\nCM2 Ch.5 Lump Sum S5 -> E = R{ES5:,.2f} | SD = R{SDS5:,.2f} | P(S5>1500) = {P_S5:.4%}")
 print(f"CM2 Ch.5 Annuity  A5 -> E = R{1000*EA:,.2f} | SD = R{1000*np.sqrt(EA2 - EA**2):,.2f}")
 ```
+
+:::

@@ -216,7 +216,26 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 9 Black–Scholes, Greeks & PDE Identity Check
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: S=B1=100, K=B2=105, r=B3=0.06, q=B4=0.02, sig=B5=0.25, T=B6=0.5
+d1 (B8):                   =(LN(B1/B2) + (B3 - B4 + 0.5*B5^2)*B6) / (B5*SQRT(B6))  --> -0.0746
+d2 (B9):                   =B8 - B5*SQRT(B6)                                       --> -0.2514
+
+Call Price c (B11):        =B1*EXP(-B4*B6)*NORM.S.DIST(B8,TRUE) - B2*EXP(-B3*B6)*NORM.S.DIST(B9,TRUE) --> R 5.7224
+Put Price  p (B12):        =B2*EXP(-B3*B6)*NORM.S.DIST(-B9,TRUE) - B1*EXP(-B4*B6)*NORM.S.DIST(-B8,TRUE)--> R 8.6134
+Delta_c / Delta_p:         =EXP(-B4*B6)*NORM.S.DIST(B8,TRUE)                       -->  0.4656 / -0.5245
+Gamma:                     =EXP(-B4*B6)*NORM.S.DIST(B8,FALSE) / (B1*B5*SQRT(B6))   -->  0.02226
+Vega:                      =B1*EXP(-B4*B6)*NORM.S.DIST(B8,FALSE)*SQRT(B6)          -->  27.8266
+Implied Vol (c_mkt=6.50):  Goal Seek: Set B11 to 6.50 by changing B5 (sig)         -->  sigma_imp = 27.79%
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -255,3 +274,5 @@ iv = brentq(lambda v: bs_call(v) - 6.50, 0.01, 2.0)
 print(f"Implied Volatility (for c_mkt = R6.50) -> sigma_imp = {iv:.4%}")
 print(f"CM2A Sep 2023 Q10 Power Payoff S_1^2 (S0=100, r=5%, sig=20%) -> V0 = R{100**2 * np.exp(0.05 + 0.20**2):,.2f}")
 ```
+
+:::

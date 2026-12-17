@@ -250,7 +250,26 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 8 Binomial Pricing, Parity & Additive Tree
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. 2-Step Recombining Binomial Tree (S0=100, u=1.15, d=0.90, r=0.05, dt=0.5, K=100)
+q (Risk-Neutral Prob):     =(EXP(0.05 * 0.5) - 0.90) / (1.15 - 0.90)    -->  0.501260
+Node Discounting Formula:  =EXP(-0.05*0.5) * ($B$5 * UpVal + (1 - $B$5) * DownVal)
+European Call c0:          =EXP(-0.025) * (q*17.4690 + (1-q)*1.7111)    -->  R 9.3726
+European Put p0:           =EXP(-0.025) * (q*0.0000  + (1-q)*9.2421)    -->  R 4.4956  (PCP check = 4.4956!)
+American Put at S_d = 90:  =MAX(100 - 90, 9.2421)                       -->  R 10.0000 (Early exercise! => P0 = R 4.8643)
+
+' 2. Additive Tree Trap (CM2A Apr 2025 Q8: steps +15 / -10) — q(S) CHANGES AT EVERY NODE!
+q(S_node):                 =(S_node * (EXP(0.025) - 1) + 10) / (15 + 10)
+                           -->  q(100)=0.5013 | q(115)=0.5164 | q(90)=0.4911
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -283,3 +302,5 @@ for S_node in [100.0, 115.0, 90.0]:
     q_node = (S_node * (er - 1) + 10.0) / (15.0 + 10.0)
     print(f"Additive tree (+15/-10) at S={S_node:5.1f} -> q(S) = {q_node:.4f}")
 ```
+
+:::

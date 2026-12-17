@@ -227,7 +227,26 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 3 Portfolio Optimisation & CAPM
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: EA=0.08, sA=0.12, EB=0.14, sB=0.22, rho=0.20, rf=0.04
+' Cov Matrix Sigma in B2:C3: VA=0.0144, VB=0.0484, CAB=0.20*0.12*0.22=0.00528
+wA (Global MVP):           =(C3 - B3) / (B2 + C3 - 2*B3)                -->  0.8254  (wB = 0.1746)
+E_MVP & Sigma_MVP:         =0.8254*0.08 + 0.1746*0.14                   -->  E = 9.05%,  sigma = 11.31%
+
+' Tangency (Market) Portfolio via Matrix Algebra (Excel Ctrl+Shift+Enter / Dynamic Arrays)
+z = Sigma^-1 (E - rf):     =MMULT(MINVERSE(B2:C3), E2:E3 - 0.04)
+w_M (Normalised):          =G2:G3 / SUM(G2:G3)                          -->  (0.5582, 0.4418)
+E_M, Sigma_M & Sharpe:     E_M = 10.65%,  sigma_M = 12.84%,  SR = 0.5178
+CAPM Betas:                =MMULT(B2:C3, H2:H3) / (0.1284^2)            -->  beta_A = 0.6015, beta_B = 1.5037
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -259,3 +278,5 @@ print(f"Tangency M -> w = ({w_M[0]:.4f}, {w_M[1]:.4f}) | E = {E_M:.4%} | sigma =
 print(f"CAPM Betas -> beta_A = {betas[0]:.4f}, beta_B = {betas[1]:.4f}")
 print(f"SML Check  -> E_A_SML = {sml_E[0]:.4%} (exact {EA:.4%}), E_B_SML = {sml_E[1]:.4%} (exact {EB:.4%})")
 ```
+
+:::

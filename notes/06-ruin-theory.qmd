@@ -233,7 +233,30 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 6 Exact $R$, XoL Root-Finding & Lundberg Bound
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: lam=5, beta=0.01 (m1=100), theta=0.25, xi=0.35, U=1000
+' 1. Gross Exponential Claims (exact closed form)
+R_gross:                   =(0.01 * 0.25) / (1 + 0.25)                  -->  0.002000
+Exact psi(1000):           =(1 / (1 + 0.25)) * EXP(-0.002 * 1000)       -->  10.83%  (Lundberg = 13.53%)
+
+' 2. Proportional Reinsurance (alpha = 0.80)
+theta_net:                 =(0.25 - 0.35*(1 - 0.80)) / 0.80             -->  22.50%
+R_prop(0.80):              =(0.01 / 0.80) * B6 / (1 + B6)               -->  0.002296
+
+' 3. Excess of Loss (M = 150) — Solve with Excel Goal Seek!
+E[Y] = retained mean:      =(1 - EXP(-0.01 * 150)) / 0.01               -->  77.69
+c_net (retained prem):     =625 - 1.35 * 5 * (100 - 77.69)              -->  474.39
+Lundberg Eq (guess r=B12): =5*((0.01/(0.01-B12))*(1-EXP(-(0.01-B12)*150))+EXP(-(0.01-B12)*150)-1) - 474.39*B12
+--> Data > What-If Analysis > Goal Seek: Set Eq to 0 by changing B12    -->  R_XoL = 0.003382 (Lundberg = 3.40%)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -271,3 +294,5 @@ print(f"Gross   -> R = {R_gross:.6f} | Exact psi(1000) = {psi_exact:.4%} | Lundb
 print(f"Prop .8 -> R = {R_prop_ex:.6f} | Optimal Prop alpha* = {alphas[i_max]:.4f} => R_max = {Rp[i_max]:.6f}")
 print(f"XoL 150 -> E[Y] = {E_Y:.2f} | c_net = {c_xol:.2f} | R_XoL = {R_xol:.6f} | Lundberg = {np.exp(-R_xol*U):.4%}")
 ```
+
+:::

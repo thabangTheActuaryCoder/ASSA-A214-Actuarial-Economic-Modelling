@@ -195,7 +195,28 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 5 Vasicek & Merton Models
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Vasicek Zero-Coupon Bond P(0, 5) (a=0.30, b=0.06, sig=0.02, r0=0.04, T=5)
+B(0,5) (B6):               =(1 - EXP(-0.30 * 5)) / 0.30                 -->  2.589566
+A(0,5) (B7):               =EXP((B6-5)*(0.3^2*0.06 - 0.5*0.02^2)/0.3^2 - (0.02^2*B6^2)/(4*0.3))
+                           -->  0.869148
+P(0,5) & Spot y(0,5):      =B7 * EXP(-B6 * 0.04)                        -->  0.783623  (y = -LN(B8)/5 = 4.8768%)
+
+' 2. Merton Credit Risk Model (V0=120, L=100, r=0.05, muV=0.08, sigV=0.25, T=2)
+d1 (E2):                   =(LN(120/100) + (0.05 + 0.5*0.25^2)*2) / (0.25*SQRT(2))  -->  0.9753
+d2 (E3):                   =E2 - 0.25*SQRT(2)                                       -->  0.6217
+Equity E0:                 =120*NORM.S.DIST(E2,TRUE) - 100*EXP(-0.10)*NORM.S.DIST(E3,TRUE) --> R 33.86m
+Risky Debt D0 & Spread:    =120 - E4                                    -->  R 86.14m (Spread = 246.4 bps)
+Risk-Neutral PD_Q:         =NORM.S.DIST(-E3, TRUE)                      -->  26.71%
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -224,3 +245,5 @@ PD_P = norm.cdf(-d2_P)
 print(f"Merton  -> d1={d1:.4f}, d2={d2:.4f} | E0=R{E0:.4f}m | D0=R{D0:.4f}m")
 print(f"           y_debt={y_debt:.4%} | Spread={spread_bps:.2f} bps | PD_Q={PD_Q:.4%} | PD_P={PD_P:.4%}")
 ```
+
+:::

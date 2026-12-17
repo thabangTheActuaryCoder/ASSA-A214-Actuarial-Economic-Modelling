@@ -193,7 +193,26 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 2 Risk Measures & VaR Sub-Additivity Counterexample
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Analytical Normal Risk Measures (mu = B1 = 0.08, sig = B2 = 0.18, p = B3 = 0.05)
+z_0.05 (B4):               =NORM.S.INV(B3)                              --> -1.64485
+VaR_95%:                   =-(B1 + B2 * B4)                             -->  21.61%
+TVaR_95% (ES):             =-B1 + B2 * NORM.S.DIST(B4, FALSE) / B3      -->  29.13%
+Shortfall Prob P(R < 0):   =NORM.S.DIST((0 - B1) / B2, TRUE)            -->  32.84%
+Uncond. ES below L = 0:    =-B1*NORM.S.DIST(-B1/B2,TRUE) + B2*NORM.S.DIST(-B1/B2,FALSE) -->  4.00%
+
+' 2. Empirical Simulation Equivalent (for simulated returns in A2:A10001)
+Empirical VaR_95%:         =-PERCENTILE.INC(A2:A10001, 0.05)
+Empirical TVaR_95%:        =-AVERAGEIF(A2:A10001, "<=" & (-E2))
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -221,3 +240,5 @@ print(f"\nSub-additivity Counterexample (two i.i.d. 4%-default bonds):")
 print(f"  VaR_95%(Bond 1) = R0 | VaR_95%(Bond 2) = R0")
 print(f"  P(Total Loss = 0) = {p_zero_two:.4f} < 0.95  ==>  VaR_95%(Bond 1 + Bond 2) = R100 > R0 + R0!")
 ```
+
+:::

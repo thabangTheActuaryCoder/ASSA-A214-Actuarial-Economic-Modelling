@@ -191,7 +191,27 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 7 Reserving Engine (BCL, BF & IACL)
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Basic Chain-Ladder & Bornhuetter-Ferguson (cumulative triangle in B2:E5)
+f0 (Dev 0->1):             =SUM(C2:C4) / SUM(B2:B4)                     -->  1.6133
+f1 (Dev 1->2):             =SUM(D2:D3) / SUM(C2:C3)                     -->  1.1475
+f2 (Dev 2->3):             =E2 / D2                                     -->  1.0400
+CDFs to Ultimate:          1.0000,  f2,  f1*f2,  f0*f1*f2
+BCL Reserve per AY:        =Paid_i * (CDF_i - 1)                        -->  Total BCL = 2,175.86
+BF Reserve (ELR = 72%):    =Prem_i * 0.72 * (1 - 1 / CDF_i)             -->  Total BF  = 2,158.95
+
+' 2. Inflation-Adjusted Chain Ladder (CM2A April 2025 Q4)
+Real Incremental Cell:     =Inc_ij * ($H$4 / Index_{year_i+j})          ' Bring all diagonals to 2023 prices!
+Future Nominal Cashflow:   =Real_Future_Inc * (1.04 ^ k)                -->  Total Nominal Reserve = 985.39
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -235,3 +255,5 @@ fut_23_1 = (cum[2, 0] * fa0 - cum[2, 0]) * 1.04**1
 fut_23_2 = (cum[2, 0] * fa0 * fa1 - cum[2, 0] * fa0) * 1.04**2
 print(f"IACL (CM2A Apr 2025 Q4) -> f_real=({fa0:.4f}, {fa1:.4f}) | Total Nominal Reserve = {fut_22_2 + fut_23_1 + fut_23_2:.2f}")
 ```
+
+:::

@@ -275,7 +275,28 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab — Ch. 1 Worked Examples
+### Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Exponential Utility U(w) = -EXP(-a*w) with a = B1 = 0.0001
+E[U] of 50/50 (80k, 120k): =-0.5*EXP(-B1*80000) - 0.5*EXP(-B1*120000)
+Certainty Equivalent CE:   =-LN(-B2) / B1                  -->  R 98,013.27  (Risk Premium = R 1,986.73)
+Optimal Risky Stake x*:    =LN(-(EXP(0.25)-1)/(EXP(-0.20)-1)) / (B1*(EXP(0.25)-EXP(-0.20)))
+                           -->  R 9,011.21  (Independent of initial wealth w0!)
+
+' 2. Power Utility (CM2A Apr 2025 Q1): A(2500) = (1 - alpha)/2500 = 0.00032
+alpha:                     =1 - 0.00032 * 2500             -->  0.2000  (risk-averse since alpha < 1)
+
+' 3. Quadratic Utility U(w) = 60w - 0.1w^2 at w = 150 (CM2A Sep 2024 Q5)
+U(150):                    =60*150 - 0.1*150^2             -->  6,750.0
+A(150) = -U''/U':          =0.2 / (60 - 0.2*150)           -->  0.006667  (R(150) = 150*A(150) = 1.0000)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -303,3 +324,5 @@ print(f"Optimal Risky Allocation -> x* = R{x_star:,.2f} (independent of w0)")
 print(f"CM2A Apr 2025 Q1 -> alpha = {alpha_cm2:.4f} (risk-averse since alpha < 1)")
 print(f"CM2A Sep 2024 Q5 -> U(150) = {U_150:,.1f} | A(150) = {A_150:.6f} | R(150) = {R_150:.4f}")
 ```
+
+:::
