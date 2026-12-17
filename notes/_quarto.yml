@@ -47,7 +47,7 @@ book:
     - part: "Part V: Past-Paper & Exam Mastery"
       chapters:
         - 10-past-papers-and-paper-b.qmd
-        - 11-r-worked-solutions-and-code-lab.qmd
+        - 11-mcq-patterns-and-speed-tricks.qmd
     - references.qmd
 
 bibliography: references.bib
